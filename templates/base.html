@@ -6,7 +6,7 @@
   <title>{% block title %}FlexDesk{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'css/deskly.css' %}">
 </head>
-<body>
+<body class="{% block body_class %}{% endblock %}">
   <header>
     <h1><a href="/">FlexDesk</a></h1>
   </header>

@@ -71,3 +71,34 @@ main {
   margin: 0 auto;
   padding: 1.5rem 1rem 4rem;
 }
+
+/* Strona główna */
+.page-home main {
+  text-align: center;
+  padding-top: 4rem;
+}
+
+.page-home main h2 {
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+}
+
+.page-home main p {
+  color: #5b6676;
+  font-size: 1.1rem;
+}
+
+.page-home main p a {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.6rem 1.3rem;
+  border-radius: 999px;
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.page-home main p a:hover {
+  background: #1d4ed8;
+  color: #ffffff;
+}

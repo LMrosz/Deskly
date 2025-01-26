@@ -7,6 +7,8 @@
   <ul class="card-list">
     {% for desk in desks %}
       <li>{{ desk.code }}</li>
+    {% empty %}
+      <li>Brak stanowisk.</li>
     {% endfor %}
   </ul>
 {% endblock %}

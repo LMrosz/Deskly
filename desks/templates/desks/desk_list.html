@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Stanowiska – FlexDesk{% endblock %}
+
+{% block content %}
+  <h2>Stanowiska</h2>
+  <ul>
+    {% for desk in desks %}
+      <li>{{ desk.code }}</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

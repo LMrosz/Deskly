@@ -103,6 +103,33 @@ main {
   color: #ffffff;
 }
 
+/* Nawigacja */
+body > header nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+body > header nav a {
+  color: #5b6676;
+  text-decoration: none;
+  padding: 0.35rem 0.65rem;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+body > header nav a:hover {
+  color: #1a2230;
+  background: #eef1f5;
+}
+
+body > header nav a[aria-current="page"] {
+  color: #2563eb;
+  background: #e3ecfd;
+}
+
 /* Lista jako zestaw kart */
 .card-list {
   list-style: none;

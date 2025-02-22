@@ -10,3 +10,19 @@ kontenera z pliku `.env` (wzór: `.env.example`), lokalnie można je ustawić w 
 | `DJANGO_SECRET_KEY` | wartość tylko do developmentu | klucz podpisów sesji i tokenów – w produkcji **musi** być ustawiony |
 | `DJANGO_DEBUG` | `1` | `0` wyłącza tryb debugowania |
 | `DJANGO_ALLOWED_HOSTS` | `localhost,127.0.0.1` | dozwolone nazwy hosta, oddzielone przecinkami |
+
+## Baza danych
+
+Bez zmiennej `POSTGRES_DB` aplikacja używa SQLite (wygodne do szybkich testów).
+Gdy jest ustawiona, łączy się z PostgreSQL:
+
+| Zmienna | Domyślnie |
+|---|---|
+| `POSTGRES_DB` | – (włącza PostgreSQL) |
+| `POSTGRES_USER` | `postgres` |
+| `POSTGRES_PASSWORD` | puste |
+| `POSTGRES_HOST` | `localhost` (w Dockerze `db`) |
+| `POSTGRES_PORT` | `5432` |
+
+Docelową bazą jest PostgreSQL – część gwarancji (np. częściowe ograniczenia
+unikalności, wyzwalacze) działa w pełni tylko na nim.

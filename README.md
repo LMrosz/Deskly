@@ -10,3 +10,23 @@ Szczegółowa dokumentacja techniczna: [docs/](docs/README.md).
 
 Projekt realizowany w ramach przedmiotu Inżynieria Oprogramowania
 (Politechnika Krakowska, Informatyka, semestr V).
+
+## Uruchomienie (Docker)
+
+Wymagania: Docker z Docker Compose.
+
+```sh
+cp .env.example .env
+docker compose up --build
+```
+
+Aplikacja jest dostępna pod adresem http://localhost:8000.
+Migracje bazy danych wykonują się automatycznie przy starcie kontenera.
+
+Testy:
+
+```sh
+docker compose exec web python -m pytest
+```
+
+Technologie: Python 3.9, Django 4.2 LTS, PostgreSQL 17.

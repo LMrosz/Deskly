@@ -6,4 +6,9 @@ from .models import User
 
 @admin.register(User)
 class UserAdmin(BaseUserAdmin):
-    pass
+    list_display = ["username", "email", "first_name", "last_name", "role"]
+    list_filter = ["role", "is_staff", "is_active"]
+    fieldsets = BaseUserAdmin.fieldsets + (("FlexDesk", {"fields": ["role"]}),)
+    add_fieldsets = BaseUserAdmin.add_fieldsets + (
+        ("FlexDesk", {"fields": ["role"]}),
+    )

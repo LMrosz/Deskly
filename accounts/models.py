@@ -18,3 +18,15 @@ class User(AbstractUser):
     class Meta:
         verbose_name = "użytkownik"
         verbose_name_plural = "użytkownicy"
+
+    @property
+    def is_employee(self):
+        return self.role == self.Role.EMPLOYEE
+
+    @property
+    def is_office_manager(self):
+        return self.role == self.Role.OFFICE_MANAGER
+
+    @property
+    def is_team_lead(self):
+        return self.role == self.Role.TEAM_LEAD

@@ -130,6 +130,90 @@ body > header nav a[aria-current="page"] {
   background: #e3ecfd;
 }
 
+/* Przyciski, pola formularzy i tabele */
+button,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font: inherit;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  background: #2563eb;
+  color: #ffffff;
+  border: 1px solid #2563eb;
+  border-radius: 8px;
+  padding: 0.45rem 0.95rem;
+  text-decoration: none;
+  transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+button:hover,
+.button:hover {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #ffffff;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  color: #1a2230;
+  background: #ffffff;
+  border: 1px solid #c3cbd6;
+  border-radius: 8px;
+  padding: 0.45rem 0.6rem;
+  max-width: 100%;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px #e3ecfd;
+}
+
+textarea {
+  width: 100%;
+  min-height: 6rem;
+}
+
+label {
+  font-weight: 500;
+}
+
+form {
+  margin: 0.75rem 0;
+}
+
+form p {
+  margin: 0 0 0.75rem;
+}
+
+.helptext {
+  display: block;
+  color: #5b6676;
+  font-size: 0.85rem;
+}
+
+.errorlist {
+  list-style: none;
+  margin: 0 0 0.4rem;
+  padding: 0;
+  color: #9b1c1c;
+  font-size: 0.9rem;
+}
+
 /* Lista jako zestaw kart */
 .card-list {
   list-style: none;

@@ -1,0 +1,31 @@
+import pytest
+
+from accounts.models import User
+
+
+@pytest.mark.django_db
+def test_new_user_is_employee_by_default():
+    user = User.objects.create_user(username="kasia", password="secret-pass-1")
+
+    assert user.role == User.Role.EMPLOYEE
+    assert user.is_employee
+
+
+@pytest.mark.django_db
+def test_office_manager_role():
+    user = User.objects.create_user(
+        username="zarzadca", password="secret-pass-1", role=User.Role.OFFICE_MANAGER
+    )
+
+    assert user.is_office_manager
+    assert not user.is_employee
+
+
+@pytest.mark.django_db
+def test_team_lead_role():
+    user = User.objects.create_user(
+        username="kierownik", password="secret-pass-1", role=User.Role.TEAM_LEAD
+    )
+
+    assert user.is_team_lead
+    assert not user.is_office_manager

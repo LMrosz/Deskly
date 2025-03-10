@@ -130,6 +130,37 @@ body > header nav a[aria-current="page"] {
   background: #e3ecfd;
 }
 
+/* Logowanie: formularz na środku, w karcie */
+.page-auth main {
+  max-width: 26rem;
+  margin: 3rem auto;
+  padding: 2rem;
+  background: #ffffff;
+  border: 1px solid #dde2e9;
+  border-radius: calc(8px * 1.5);
+  box-shadow: 0 8px 24px rgba(16, 24, 40, 0.12);
+}
+
+.page-auth main h2 {
+  text-align: center;
+}
+
+.page-auth main form p {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.page-auth main form input {
+  width: 100%;
+}
+
+.page-auth main form button[type="submit"] {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.6rem;
+}
+
 /* Przyciski, pola formularzy i tabele */
 button,
 .button {

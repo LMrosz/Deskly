@@ -130,6 +130,45 @@ body > header nav a[aria-current="page"] {
   background: #e3ecfd;
 }
 
+/* Zalogowany użytkownik i wylogowanie po prawej stronie paska */
+body > header nav > span {
+  margin-left: auto;
+  padding-left: 0.75rem;
+  color: #5b6676;
+  font-size: 0.9rem;
+}
+
+body > header nav > span::before {
+  content: "";
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: 0.4rem;
+  border-radius: 50%;
+  background: #17633a;
+  vertical-align: 0.05em;
+}
+
+body > header nav > form[action*="logout"] {
+  margin: 0;
+}
+
+body > header nav > form[action*="logout"] button {
+  background: transparent;
+  color: #5b6676;
+  border: 1px solid #dde2e9;
+  border-radius: 8px;
+  padding: 0.3rem 0.7rem;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+body > header nav > form[action*="logout"] button:hover {
+  color: #1a2230;
+  background: #eef1f5;
+}
+
 /* Logowanie: formularz na środku, w karcie */
 .page-auth main {
   max-width: 26rem;

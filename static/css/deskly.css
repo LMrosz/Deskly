@@ -130,6 +130,180 @@ body > header nav a[aria-current="page"] {
   background: #e3ecfd;
 }
 
+/* Zalogowany użytkownik i wylogowanie po prawej stronie paska */
+body > header nav > span {
+  margin-left: auto;
+  padding-left: 0.75rem;
+  color: #5b6676;
+  font-size: 0.9rem;
+}
+
+body > header nav > span::before {
+  content: "";
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: 0.4rem;
+  border-radius: 50%;
+  background: #17633a;
+  vertical-align: 0.05em;
+}
+
+body > header nav > form[action*="logout"] {
+  margin: 0;
+}
+
+body > header nav > form[action*="logout"] button {
+  background: transparent;
+  color: #5b6676;
+  border: 1px solid #dde2e9;
+  border-radius: 8px;
+  padding: 0.3rem 0.7rem;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+body > header nav > form[action*="logout"] button:hover {
+  color: #1a2230;
+  background: #eef1f5;
+}
+
+/* Logowanie: formularz na środku, w karcie */
+.page-auth main {
+  max-width: 26rem;
+  margin: 3rem auto;
+  padding: 2rem;
+  background: #ffffff;
+  border: 1px solid #dde2e9;
+  border-radius: calc(8px * 1.5);
+  box-shadow: 0 8px 24px rgba(16, 24, 40, 0.12);
+}
+
+.page-auth main h2 {
+  text-align: center;
+}
+
+.page-auth main form p {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.page-auth main form input {
+  width: 100%;
+}
+
+.page-auth main form button[type="submit"] {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.6rem;
+}
+
+/* Widoczny fokus przy obsłudze klawiaturą */
+:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+a:focus:not(:focus-visible),
+button:focus:not(:focus-visible) {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Przyciski, pola formularzy i tabele */
+button,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font: inherit;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  background: #2563eb;
+  color: #ffffff;
+  border: 1px solid #2563eb;
+  border-radius: 8px;
+  padding: 0.45rem 0.95rem;
+  text-decoration: none;
+  transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+button:hover,
+.button:hover {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #ffffff;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  color: #1a2230;
+  background: #ffffff;
+  border: 1px solid #c3cbd6;
+  border-radius: 8px;
+  padding: 0.45rem 0.6rem;
+  max-width: 100%;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px #e3ecfd;
+}
+
+textarea {
+  width: 100%;
+  min-height: 6rem;
+}
+
+label {
+  font-weight: 500;
+}
+
+form {
+  margin: 0.75rem 0;
+}
+
+form p {
+  margin: 0 0 0.75rem;
+}
+
+.helptext {
+  display: block;
+  color: #5b6676;
+  font-size: 0.85rem;
+}
+
+.errorlist {
+  list-style: none;
+  margin: 0 0 0.4rem;
+  padding: 0;
+  color: #9b1c1c;
+  font-size: 0.9rem;
+}
+
 /* Lista jako zestaw kart */
 .card-list {
   list-style: none;

@@ -14,7 +14,9 @@ services:
       retries: 10
 
   web:
-    build: .
+    build:
+      context: .
+      dockerfile: docker/web/Dockerfile
     ports:
       - "8000:8000"
     env_file:

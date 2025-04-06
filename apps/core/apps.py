@@ -1,7 +1,6 @@
 from django.apps import AppConfig
 
 
-class DesksConfig(AppConfig):
+class CoreConfig(AppConfig):
     default_auto_field = "django.db.models.BigAutoField"
-    name = "desks"
-    verbose_name = "Stanowiska"
+    name = "apps.core"

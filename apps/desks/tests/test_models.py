@@ -1,7 +1,7 @@
 import pytest
 from django.db import IntegrityError
 
-from desks.models import Desk
+from apps.desks.models import Desk
 
 
 @pytest.mark.django_db

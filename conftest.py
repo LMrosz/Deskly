@@ -1,6 +1,6 @@
 import pytest
 
-from accounts.models import User
+from apps.accounts.models import User
 
 
 @pytest.fixture

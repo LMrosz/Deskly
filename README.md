@@ -30,3 +30,18 @@ docker compose exec web python -m pytest
 ```
 
 Technologie: Python 3.9, Django 4.2 LTS, PostgreSQL 17.
+
+## Struktura projektu
+
+```
+apps/                 aplikacje Django
+  accounts/           użytkownicy, role, logowanie
+  core/               strona główna i elementy wspólne
+  desks/              stanowiska
+  <app>/tests/        testy danej aplikacji
+config/               konfiguracja projektu
+  settings/           base, development, test
+docker/web/           Dockerfile i skrypt startowy aplikacji
+requirements/         zależności: base (produkcyjne), dev (testy, narzędzia)
+templates/            szablony wspólne dla całego projektu
+```

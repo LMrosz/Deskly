@@ -148,3 +148,9 @@ AUTH_USER_MODEL = 'accounts.User'
 LOGIN_URL = 'accounts:login'
 LOGIN_REDIRECT_URL = 'core:home'
 LOGOUT_REDIRECT_URL = 'accounts:login'
+
+# FlexDesk
+# Parametry biznesowe nie są przypisane do konkretnej firmy - każdy można
+# nadpisać zmienną środowiskową.
+
+DESKS_PAGE_SIZE = int(os.environ.get('FLEXDESK_DESKS_PAGE_SIZE', '20'))

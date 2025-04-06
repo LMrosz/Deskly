@@ -11,4 +11,16 @@
       <li>Brak stanowisk.</li>
     {% endfor %}
   </ul>
+
+  {% if page.has_other_pages %}
+    <nav aria-label="Strony">
+      {% if page.has_previous %}
+        <a href="?page={{ page.previous_page_number }}">Poprzednia</a>
+      {% endif %}
+      <span>Strona {{ page.number }} z {{ page.paginator.num_pages }}</span>
+      {% if page.has_next %}
+        <a href="?page={{ page.next_page_number }}">Następna</a>
+      {% endif %}
+    </nav>
+  {% endif %}
 {% endblock %}

@@ -30,3 +30,17 @@ def test_desk_list_redirects_anonymous_user_to_login(client):
 
     assert response.status_code == 302
     assert response.url.startswith(reverse("accounts:login"))
+
+
+@pytest.mark.django_db
+def test_desk_list_is_paginated(employee_client, settings):
+    settings.DESKS_PAGE_SIZE = 2
+    for code in ["A-01", "A-02", "A-03"]:
+        Desk.objects.create(code=code)
+
+    first = employee_client.get(reverse("desks:list")).content.decode()
+    second = employee_client.get(reverse("desks:list"), {"page": 2}).content.decode()
+
+    assert "A-01" in first and "A-02" in first and "A-03" not in first
+    assert "A-03" in second
+    assert "Strona 2 z 2" in second

@@ -44,3 +44,12 @@ def test_desk_list_is_paginated(employee_client, settings):
     assert "A-01" in first and "A-02" in first and "A-03" not in first
     assert "A-03" in second
     assert "Strona 2 z 2" in second
+
+
+@pytest.mark.django_db
+def test_desk_list_shows_desk_status(employee_client):
+    Desk.objects.create(code="B-12", status=Desk.Status.OUT_OF_ORDER)
+
+    response = employee_client.get(reverse("desks:list"))
+
+    assert "niedostępne (usterka)" in response.content.decode()

@@ -356,3 +356,26 @@ main nav a {
 main nav a:hover {
   border-color: #2563eb;
 }
+
+/* Etykiety stanu */
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  background: #eef1f5;
+  color: #5b6676;
+}
+
+.badge-operational {
+  background: #e5f5eb;
+  color: #17633a;
+}
+
+.badge-out_of_order {
+  background: #fdeaea;
+  color: #9b1c1c;
+}

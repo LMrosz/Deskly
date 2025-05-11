@@ -1,6 +1,20 @@
 from django.db import models
 
 
+class Zone(models.Model):
+    """Strefa biura (np. piętro lub skrzydło) grupująca stanowiska."""
+
+    name = models.CharField("nazwa", max_length=50, unique=True)
+
+    class Meta:
+        ordering = ["name"]
+        verbose_name = "strefa"
+        verbose_name_plural = "strefy"
+
+    def __str__(self):
+        return self.name
+
+
 class Desk(models.Model):
     class Status(models.TextChoices):
         OPERATIONAL = "operational", "sprawne"

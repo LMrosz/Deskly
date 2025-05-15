@@ -21,6 +21,14 @@ class Desk(models.Model):
         OUT_OF_ORDER = "out_of_order", "niedostępne (usterka)"
 
     code = models.CharField("kod", max_length=10, unique=True)
+    zone = models.ForeignKey(
+        Zone,
+        verbose_name="strefa",
+        on_delete=models.PROTECT,
+        related_name="desks",
+        null=True,
+        blank=True,
+    )
     status = models.CharField(
         "stan",
         max_length=20,

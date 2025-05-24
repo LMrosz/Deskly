@@ -1,4 +1,10 @@
+from django.core.validators import RegexValidator
 from django.db import models
+
+desk_code_validator = RegexValidator(
+    regex=r"^[A-Z0-9]+(-[A-Z0-9]+)*$",
+    message="Kod może zawierać wielkie litery i cyfry oddzielone myślnikami, np. B-12.",
+)
 
 
 class Zone(models.Model):
@@ -20,7 +26,9 @@ class Desk(models.Model):
         OPERATIONAL = "operational", "sprawne"
         OUT_OF_ORDER = "out_of_order", "niedostępne (usterka)"
 
-    code = models.CharField("kod", max_length=10, unique=True)
+    code = models.CharField(
+        "kod", max_length=10, unique=True, validators=[desk_code_validator]
+    )
     zone = models.ForeignKey(
         Zone,
         verbose_name="strefa",

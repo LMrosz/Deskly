@@ -1,7 +1,7 @@
 import pytest
 from django.urls import reverse
 
-from apps.desks.models import Desk
+from apps.desks.models import Desk, Zone
 
 
 @pytest.mark.django_db
@@ -53,3 +53,17 @@ def test_desk_list_shows_desk_status(employee_client):
     response = employee_client.get(reverse("desks:list"))
 
     assert "niedostępne (usterka)" in response.content.decode()
+
+
+@pytest.mark.django_db
+def test_desk_list_shows_zone_without_extra_queries(
+    employee_client, django_assert_max_num_queries
+):
+    zone = Zone.objects.create(name="Piętro 2")
+    for number in range(1, 11):
+        Desk.objects.create(code=f"B-{number:02}", zone=zone)
+
+    with django_assert_max_num_queries(6):
+        response = employee_client.get(reverse("desks:list"))
+
+    assert "B-01 (Piętro 2)" in response.content.decode()

@@ -8,6 +8,7 @@ from .models import Desk
 
 @login_required
 def desk_list(request):
-    paginator = Paginator(Desk.objects.all(), settings.DESKS_PAGE_SIZE)
+    desks = Desk.objects.select_related("zone")
+    paginator = Paginator(desks, settings.DESKS_PAGE_SIZE)
     page = paginator.get_page(request.GET.get("page"))
     return render(request, "desks/desk_list.html", {"desks": page, "page": page})

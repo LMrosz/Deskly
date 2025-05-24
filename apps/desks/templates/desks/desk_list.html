@@ -6,7 +6,7 @@
   <h2>Stanowiska</h2>
   <ul class="card-list">
     {% for desk in desks %}
-      <li>{{ desk.code }} – <span class="badge badge-{{ desk.status }}">{{ desk.get_status_display }}</span></li>
+      <li>{{ desk.code }}{% if desk.zone %} ({{ desk.zone }}){% endif %} – <span class="badge badge-{{ desk.status }}">{{ desk.get_status_display }}</span></li>
     {% empty %}
       <li>Brak stanowisk.</li>
     {% endfor %}

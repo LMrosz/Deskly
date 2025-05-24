@@ -67,3 +67,26 @@ def test_desk_list_shows_zone_without_extra_queries(
         response = employee_client.get(reverse("desks:list"))
 
     assert "B-01 (Piętro 2)" in response.content.decode()
+
+
+@pytest.mark.django_db
+def test_desk_list_filters_by_zone(employee_client):
+    first_floor = Zone.objects.create(name="Piętro 1")
+    second_floor = Zone.objects.create(name="Piętro 2")
+    Desk.objects.create(code="A-01", zone=first_floor)
+    Desk.objects.create(code="B-01", zone=second_floor)
+
+    response = employee_client.get(reverse("desks:list"), {"zone": first_floor.pk})
+
+    content = response.content.decode()
+    assert "A-01" in content
+    assert "B-01" not in content
+
+
+@pytest.mark.django_db
+def test_desk_list_ignores_invalid_zone_filter(employee_client):
+    Desk.objects.create(code="A-01")
+
+    response = employee_client.get(reverse("desks:list"), {"zone": "abc"})
+
+    assert "A-01" in response.content.decode()

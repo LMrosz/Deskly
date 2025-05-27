@@ -37,6 +37,11 @@ class Desk(models.Model):
         null=True,
         blank=True,
     )
+    description = models.TextField(
+        "opis",
+        blank=True,
+        help_text="Np. wyposażenie stanowiska lub wskazówki, jak do niego trafić.",
+    )
     status = models.CharField(
         "stan",
         max_length=20,

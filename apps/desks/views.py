@@ -1,7 +1,7 @@
 from django.conf import settings
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
 
 from .models import Desk, Zone
 
@@ -26,3 +26,9 @@ def desk_list(request):
             "selected_zone": selected_zone,
         },
     )
+
+
+@login_required
+def desk_detail(request, code):
+    desk = get_object_or_404(Desk.objects.select_related("zone"), code=code)
+    return render(request, "desks/desk_detail.html", {"desk": desk})

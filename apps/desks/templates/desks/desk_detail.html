@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Stanowisko {{ desk.code }} – FlexDesk{% endblock %}
+
+{% block content %}
+  <h2>Stanowisko {{ desk.code }}</h2>
+  <dl>
+    <dt>Strefa</dt>
+    <dd>{{ desk.zone|default:"—" }}</dd>
+    <dt>Stan</dt>
+    <dd>{{ desk.get_status_display }}</dd>
+    {% if desk.description %}
+      <dt>Opis</dt>
+      <dd>{{ desk.description|linebreaksbr }}</dd>
+    {% endif %}
+  </dl>
+  <p><a href="{% url 'desks:list' %}">Wróć do listy stanowisk</a></p>
+{% endblock %}

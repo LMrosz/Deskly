@@ -1,4 +1,5 @@
 import pytest
+from django.core.exceptions import ValidationError
 from django.db import IntegrityError
 
 from apps.desks.models import Desk
@@ -39,3 +40,16 @@ def test_out_of_order_desk_is_not_operational():
     desk = Desk.objects.create(code="B-12", status=Desk.Status.OUT_OF_ORDER)
 
     assert not desk.is_operational
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("code", ["B-12", "A1", "P2-B-07"])
+def test_valid_desk_codes_pass_validation(code):
+    Desk(code=code).full_clean(exclude=["zone"])
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("code", ["b-12", "B 12", "B--12", "-B12", "B_12"])
+def test_invalid_desk_codes_fail_validation(code):
+    with pytest.raises(ValidationError):
+        Desk(code=code).full_clean(exclude=["zone"])

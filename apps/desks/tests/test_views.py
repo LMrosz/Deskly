@@ -66,7 +66,7 @@ def test_desk_list_shows_zone_without_extra_queries(
     with django_assert_max_num_queries(6):
         response = employee_client.get(reverse("desks:list"))
 
-    assert "B-01 (Piętro 2)" in response.content.decode()
+    assert "B-01</a> (Piętro 2)" in response.content.decode()
 
 
 @pytest.mark.django_db

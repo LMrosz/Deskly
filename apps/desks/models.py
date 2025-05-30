@@ -1,5 +1,6 @@
 from django.core.validators import RegexValidator
 from django.db import models
+from django.urls import reverse
 
 desk_code_validator = RegexValidator(
     regex=r"^[A-Z0-9]+(-[A-Z0-9]+)*$",
@@ -57,6 +58,9 @@ class Desk(models.Model):
 
     def __str__(self):
         return self.code
+
+    def get_absolute_url(self):
+        return reverse("desks:detail", args=[self.code])
 
     @property
     def is_operational(self):

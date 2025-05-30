@@ -8,7 +8,7 @@
     <dt>Strefa</dt>
     <dd>{{ desk.zone|default:"—" }}</dd>
     <dt>Stan</dt>
-    <dd>{{ desk.get_status_display }}</dd>
+    <dd><span class="badge badge-{{ desk.status }}">{{ desk.get_status_display }}</span></dd>
     {% if desk.description %}
       <dt>Opis</dt>
       <dd>{{ desk.description|linebreaksbr }}</dd>

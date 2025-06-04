@@ -90,3 +90,33 @@ def test_desk_list_ignores_invalid_zone_filter(employee_client):
     response = employee_client.get(reverse("desks:list"), {"zone": "abc"})
 
     assert "A-01" in response.content.decode()
+
+
+@pytest.mark.django_db
+def test_desk_detail_shows_desk_information(employee_client):
+    zone = Zone.objects.create(name="Piętro 2")
+    desk = Desk.objects.create(code="B-12", zone=zone, description="Dwa monitory")
+
+    response = employee_client.get(desk.get_absolute_url())
+
+    content = response.content.decode()
+    assert response.status_code == 200
+    assert "Stanowisko B-12" in content
+    assert "Piętro 2" in content
+    assert "Dwa monitory" in content
+
+
+@pytest.mark.django_db
+def test_desk_detail_returns_404_for_unknown_desk(employee_client):
+    response = employee_client.get(reverse("desks:detail", args=["X-99"]))
+
+    assert response.status_code == 404
+
+
+@pytest.mark.django_db
+def test_desk_detail_requires_login(client):
+    desk = Desk.objects.create(code="B-12")
+
+    response = client.get(desk.get_absolute_url())
+
+    assert response.status_code == 302

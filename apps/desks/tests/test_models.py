@@ -53,3 +53,12 @@ def test_valid_desk_codes_pass_validation(code):
 def test_invalid_desk_codes_fail_validation(code):
     with pytest.raises(ValidationError):
         Desk(code=code).full_clean(exclude=["zone"])
+
+
+@pytest.mark.django_db
+def test_each_desk_gets_its_own_qr_token():
+    first = Desk.objects.create(code="B-12")
+    second = Desk.objects.create(code="B-14")
+
+    assert first.qr_token is not None
+    assert first.qr_token != second.qr_token

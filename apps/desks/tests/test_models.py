@@ -62,3 +62,14 @@ def test_each_desk_gets_its_own_qr_token():
 
     assert first.qr_token is not None
     assert first.qr_token != second.qr_token
+
+
+@pytest.mark.django_db
+def test_regenerate_qr_token_replaces_old_token():
+    desk = Desk.objects.create(code="B-12")
+    old_token = desk.qr_token
+
+    desk.regenerate_qr_token()
+    desk.refresh_from_db()
+
+    assert desk.qr_token != old_token

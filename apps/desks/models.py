@@ -1,3 +1,5 @@
+import uuid
+
 from django.core.validators import RegexValidator
 from django.db import models
 from django.urls import reverse
@@ -42,6 +44,13 @@ class Desk(models.Model):
         "opis",
         blank=True,
         help_text="Np. wyposażenie stanowiska lub wskazówki, jak do niego trafić.",
+    )
+    qr_token = models.UUIDField(
+        "token kodu QR",
+        default=uuid.uuid4,
+        unique=True,
+        editable=False,
+        help_text="Zakodowany w naklejce QR na stanowisku; potwierdza obecność.",
     )
     status = models.CharField(
         "stan",

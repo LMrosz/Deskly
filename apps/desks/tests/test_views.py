@@ -120,3 +120,22 @@ def test_desk_detail_requires_login(client):
     response = client.get(desk.get_absolute_url())
 
     assert response.status_code == 302
+
+
+@pytest.mark.django_db
+def test_scanning_qr_code_opens_desk(employee_client):
+    desk = Desk.objects.create(code="B-12")
+
+    response = employee_client.get(desk.get_scan_url())
+
+    assert response.status_code == 302
+    assert response.url == desk.get_absolute_url()
+
+
+@pytest.mark.django_db
+def test_scanning_unknown_qr_code_returns_404(employee_client):
+    response = employee_client.get(
+        reverse("desks:scan", args=["00000000-0000-0000-0000-000000000000"])
+    )
+
+    assert response.status_code == 404

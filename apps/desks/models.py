@@ -71,6 +71,9 @@ class Desk(models.Model):
     def get_absolute_url(self):
         return reverse("desks:detail", args=[self.code])
 
+    def get_scan_url(self):
+        return reverse("desks:scan", args=[self.qr_token])
+
     def regenerate_qr_token(self):
         """Unieważnia stary kod QR, np. gdy naklejka została skopiowana."""
         self.qr_token = uuid.uuid4()

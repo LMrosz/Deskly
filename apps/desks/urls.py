@@ -6,5 +6,6 @@ app_name = "desks"
 
 urlpatterns = [
     path("", views.desk_list, name="list"),
+    path("scan/<uuid:token>/", views.desk_scan, name="scan"),
     path("<str:code>/", views.desk_detail, name="detail"),
 ]

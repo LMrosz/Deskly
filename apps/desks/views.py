@@ -3,7 +3,10 @@ from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.shortcuts import get_object_or_404, redirect, render
 
+from apps.accounts.decorators import office_manager_required
+
 from .models import Desk, Zone
+from .qr import make_qr_svg
 
 
 @login_required
@@ -39,3 +42,14 @@ def desk_scan(request, token):
     """Adres zakodowany w naklejce QR. Na razie prowadzi do stanowiska."""
     desk = get_object_or_404(Desk, qr_token=token)
     return redirect(desk)
+
+
+@office_manager_required
+def desk_qr(request, code):
+    desk = get_object_or_404(Desk, code=code)
+    scan_url = request.build_absolute_uri(desk.get_scan_url())
+    return render(
+        request,
+        "desks/desk_qr.html",
+        {"desk": desk, "scan_url": scan_url, "qr_svg": make_qr_svg(scan_url)},
+    )

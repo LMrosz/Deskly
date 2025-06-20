@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Kod QR {{ desk.code }} – FlexDesk{% endblock %}
+
+{% block content %}
+  <h2>Kod QR stanowiska {{ desk.code }}</h2>
+  <figure>
+    {{ qr_svg|safe }}
+    <figcaption>{{ desk.code }} – zeskanuj, aby potwierdzić obecność</figcaption>
+  </figure>
+  <p><small>{{ scan_url }}</small></p>
+  <button type="button" onclick="window.print()">Drukuj</button>
+{% endblock %}

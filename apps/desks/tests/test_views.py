@@ -139,3 +139,24 @@ def test_scanning_unknown_qr_code_returns_404(employee_client):
     )
 
     assert response.status_code == 404
+
+
+@pytest.mark.django_db
+def test_office_manager_sees_desk_qr_code(manager_client):
+    desk = Desk.objects.create(code="B-12")
+
+    response = manager_client.get(reverse("desks:qr", args=["B-12"]))
+
+    content = response.content.decode()
+    assert response.status_code == 200
+    assert "<svg" in content
+    assert str(desk.qr_token) in content
+
+
+@pytest.mark.django_db
+def test_employee_cannot_see_desk_qr_code(employee_client):
+    Desk.objects.create(code="B-12")
+
+    response = employee_client.get(reverse("desks:qr", args=["B-12"]))
+
+    assert response.status_code == 403

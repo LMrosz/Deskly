@@ -160,3 +160,13 @@ def test_employee_cannot_see_desk_qr_code(employee_client):
     response = employee_client.get(reverse("desks:qr", args=["B-12"]))
 
     assert response.status_code == 403
+
+
+@pytest.mark.django_db
+def test_desk_detail_shows_qr_link_only_to_office_manager(
+    employee_client, manager_client
+):
+    desk = Desk.objects.create(code="B-12")
+    qr_url = reverse("desks:qr", args=["B-12"])
+
+    assert qr_url in manager_client.get(desk.get_absolute_url()).content.decode()

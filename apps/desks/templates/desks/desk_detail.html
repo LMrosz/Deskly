@@ -14,5 +14,8 @@
       <dd>{{ desk.description|linebreaksbr }}</dd>
     {% endif %}
   </dl>
+  {% if can_manage_office %}
+    <p><a href="{% url 'desks:qr' desk.code %}">Kod QR do wydruku</a></p>
+  {% endif %}
   <p><a href="{% url 'desks:list' %}">Wróć do listy stanowisk</a></p>
 {% endblock %}

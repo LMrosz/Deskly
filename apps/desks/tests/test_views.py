@@ -178,3 +178,23 @@ def test_desk_detail_hides_qr_link_from_employee(employee_client):
     response = employee_client.get(desk.get_absolute_url())
 
     assert reverse("desks:qr", args=["B-12"]) not in response.content.decode()
+
+
+@pytest.mark.django_db
+def test_qr_sheet_shows_codes_for_one_page(manager_client, settings):
+    settings.QR_PRINT_PAGE_SIZE = 2
+    for code in ["A-01", "A-02", "A-03"]:
+        Desk.objects.create(code=code)
+
+    response = manager_client.get(reverse("desks:qr_sheet"))
+
+    content = response.content.decode()
+    assert content.count("<figure>") == 2
+    assert "Strona 1 z 2" in content
+
+
+@pytest.mark.django_db
+def test_employee_cannot_open_qr_sheet(employee_client):
+    response = employee_client.get(reverse("desks:qr_sheet"))
+
+    assert response.status_code == 403

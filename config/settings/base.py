@@ -155,3 +155,4 @@ LOGOUT_REDIRECT_URL = 'accounts:login'
 # nadpisać zmienną środowiskową.
 
 DESKS_PAGE_SIZE = int(os.environ.get('FLEXDESK_DESKS_PAGE_SIZE', '20'))
+QR_PRINT_PAGE_SIZE = int(os.environ.get('FLEXDESK_QR_PRINT_PAGE_SIZE', '12'))

@@ -53,3 +53,33 @@ def desk_qr(request, code):
         "desks/desk_qr.html",
         {"desk": desk, "scan_url": scan_url, "qr_svg": make_qr_svg(scan_url)},
     )
+
+
+@office_manager_required
+def desk_qr_sheet(request):
+    """Arkusz kodów QR do wydruku, stronicowany i filtrowany po strefie."""
+    desks = Desk.objects.select_related("zone")
+    selected_zone = request.GET.get("zone", "")
+    if selected_zone.isdigit():
+        desks = desks.filter(zone_id=int(selected_zone))
+
+    page = Paginator(desks, settings.QR_PRINT_PAGE_SIZE).get_page(
+        request.GET.get("page")
+    )
+    labels = [
+        {
+            "desk": desk,
+            "qr_svg": make_qr_svg(request.build_absolute_uri(desk.get_scan_url())),
+        }
+        for desk in page
+    ]
+    return render(
+        request,
+        "desks/desk_qr_sheet.html",
+        {
+            "labels": labels,
+            "page": page,
+            "zones": Zone.objects.all(),
+            "selected_zone": selected_zone,
+        },
+    )

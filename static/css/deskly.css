@@ -491,3 +491,27 @@ main figcaption {
     break-inside: avoid;
   }
 }
+
+/* Arkusz wielu kodów QR: siatka, która dobrze się drukuje */
+.qr-sheet {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 1rem;
+}
+
+.qr-sheet figure {
+  display: flex;
+  margin: 0;
+}
+
+.qr-sheet figure svg {
+  width: 100%;
+  max-width: 10rem;
+}
+
+@media print {
+  .qr-sheet {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5cm;
+  }
+}

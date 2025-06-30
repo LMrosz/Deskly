@@ -28,15 +28,5 @@
     {% endfor %}
   </div>
 
-  {% if page.has_other_pages %}
-    <nav aria-label="Strony">
-      {% if page.has_previous %}
-        <a href="?zone={{ selected_zone }}&page={{ page.previous_page_number }}">Poprzednia</a>
-      {% endif %}
-      <span>Strona {{ page.number }} z {{ page.paginator.num_pages }}</span>
-      {% if page.has_next %}
-        <a href="?zone={{ selected_zone }}&page={{ page.next_page_number }}">Następna</a>
-      {% endif %}
-    </nav>
-  {% endif %}
+  {% include "includes/pagination.html" with query="zone="|add:selected_zone %}
 {% endblock %}

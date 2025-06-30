@@ -9,13 +9,17 @@ from .models import Desk, Zone
 from .qr import make_qr_svg
 
 
+def filter_by_zone(desks, zone_id):
+    """Zawęża stanowiska do strefy; niepoprawny identyfikator jest ignorowany."""
+    if zone_id.isdigit():
+        return desks.filter(zone_id=int(zone_id))
+    return desks
+
+
 @login_required
 def desk_list(request):
-    desks = Desk.objects.select_related("zone")
-
     selected_zone = request.GET.get("zone", "")
-    if selected_zone.isdigit():
-        desks = desks.filter(zone_id=int(selected_zone))
+    desks = filter_by_zone(Desk.objects.select_related("zone"), selected_zone)
 
     paginator = Paginator(desks, settings.DESKS_PAGE_SIZE)
     page = paginator.get_page(request.GET.get("page"))
@@ -58,10 +62,8 @@ def desk_qr(request, code):
 @office_manager_required
 def desk_qr_sheet(request):
     """Arkusz kodów QR do wydruku, stronicowany i filtrowany po strefie."""
-    desks = Desk.objects.select_related("zone")
     selected_zone = request.GET.get("zone", "")
-    if selected_zone.isdigit():
-        desks = desks.filter(zone_id=int(selected_zone))
+    desks = filter_by_zone(Desk.objects.select_related("zone"), selected_zone)
 
     page = Paginator(desks, settings.QR_PRINT_PAGE_SIZE).get_page(
         request.GET.get("page")

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Stanowisko {{ desk.code }} – FlexDesk{% endblock %}
+
+{% block content %}
+  <h2>Stanowisko {{ desk.code }}</h2>
+  <dl>
+    <dt>Strefa</dt>
+    <dd>{{ desk.zone|default:"—" }}</dd>
+    <dt>Stan</dt>
+    <dd><span class="badge badge-{{ desk.status }}">{{ desk.get_status_display }}</span></dd>
+    {% if desk.description %}
+      <dt>Opis</dt>
+      <dd>{{ desk.description|linebreaksbr }}</dd>
+    {% endif %}
+  </dl>
+  {% if can_manage_office %}
+    <p><a href="{% url 'desks:qr' desk.code %}">Kod QR do wydruku</a></p>
+  {% endif %}
+  <p><a href="{% url 'desks:list' %}">Wróć do listy stanowisk</a></p>
+{% endblock %}

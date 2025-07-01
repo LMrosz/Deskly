@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Kody QR – FlexDesk{% endblock %}
+
+{% block content %}
+  <h2>Kody QR stanowisk</h2>
+
+  {% include "desks/includes/zone_filter.html" with printable=True %}
+
+  <div class="qr-sheet">
+    {% for label in labels %}
+      <figure>
+        {{ label.qr_svg|safe }}
+        <figcaption>{{ label.desk.code }}</figcaption>
+      </figure>
+    {% empty %}
+      <p>Brak stanowisk.</p>
+    {% endfor %}
+  </div>
+
+  {% include "includes/pagination.html" with query="zone="|add:selected_zone %}
+{% endblock %}

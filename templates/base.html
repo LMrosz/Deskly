@@ -11,6 +11,9 @@
     <h1><a href="{% url 'core:home' %}">FlexDesk</a></h1>
     <nav>
       <a href="{% url 'desks:list' %}">Stanowiska</a>
+      {% if can_manage_office %}
+        <a href="{% url 'desks:qr_sheet' %}">Kody QR</a>
+      {% endif %}
       {% if user.is_authenticated %}
         <span>{{ user.get_full_name|default:user.username }}</span>
         <form method="post" action="{% url 'accounts:logout' %}" style="display:inline">

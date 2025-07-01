@@ -69,6 +69,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'apps.accounts.context_processors.permissions',
             ],
         },
     },
@@ -148,3 +149,10 @@ AUTH_USER_MODEL = 'accounts.User'
 LOGIN_URL = 'accounts:login'
 LOGIN_REDIRECT_URL = 'core:home'
 LOGOUT_REDIRECT_URL = 'accounts:login'
+
+# FlexDesk
+# Parametry biznesowe nie są przypisane do konkretnej firmy - każdy można
+# nadpisać zmienną środowiskową.
+
+DESKS_PAGE_SIZE = int(os.environ.get('FLEXDESK_DESKS_PAGE_SIZE', '20'))
+QR_PRINT_PAGE_SIZE = int(os.environ.get('FLEXDESK_QR_PRINT_PAGE_SIZE', '12'))

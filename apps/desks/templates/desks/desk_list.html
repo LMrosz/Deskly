@@ -4,11 +4,18 @@
 
 {% block content %}
   <h2>Stanowiska</h2>
+
+  {% if zones %}
+    {% include "desks/includes/zone_filter.html" %}
+  {% endif %}
+
   <ul class="card-list">
     {% for desk in desks %}
-      <li>{{ desk.code }}</li>
+      <li><a href="{{ desk.get_absolute_url }}">{{ desk.code }}</a>{% if desk.zone %} ({{ desk.zone }}){% endif %} – <span class="badge badge-{{ desk.status }}">{{ desk.get_status_display }}</span></li>
     {% empty %}
       <li>Brak stanowisk.</li>
     {% endfor %}
   </ul>
+
+  {% include "includes/pagination.html" with query="zone="|add:selected_zone %}
 {% endblock %}

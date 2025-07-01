@@ -515,3 +515,11 @@ main figcaption {
     gap: 0.5cm;
   }
 }
+
+/* Logo obok nazwy aplikacji */
+body > header h1 a::before {
+  content: "";
+  width: 1.75rem;
+  height: 1.75rem;
+  background: url("../img/logo.svg") center / contain no-repeat;
+}

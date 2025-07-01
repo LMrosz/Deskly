@@ -10,4 +10,4 @@ def test_home_page_returns_ok(client):
 def test_home_page_shows_welcome_text(client):
     response = client.get(reverse("core:home"))
 
-    assert "Witaj w FlexDesk" in response.content.decode()
+    assert "Witaj w Deskly" in response.content.decode()

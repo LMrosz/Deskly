@@ -8,7 +8,7 @@ from .models import User
 class UserAdmin(BaseUserAdmin):
     list_display = ["username", "email", "first_name", "last_name", "role"]
     list_filter = ["role", "is_staff", "is_active"]
-    fieldsets = BaseUserAdmin.fieldsets + (("FlexDesk", {"fields": ["role"]}),)
+    fieldsets = BaseUserAdmin.fieldsets + (("Deskly", {"fields": ["role"]}),)
     add_fieldsets = BaseUserAdmin.add_fieldsets + (
-        ("FlexDesk", {"fields": ["role"]}),
+        ("Deskly", {"fields": ["role"]}),
     )

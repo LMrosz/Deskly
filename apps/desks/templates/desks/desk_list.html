@@ -6,16 +6,7 @@
   <h2>Stanowiska</h2>
 
   {% if zones %}
-    <form method="get">
-      <label for="zone">Strefa</label>
-      <select name="zone" id="zone">
-        <option value="">wszystkie</option>
-        {% for zone in zones %}
-          <option value="{{ zone.pk }}"{% if selected_zone == zone.pk|stringformat:"s" %} selected{% endif %}>{{ zone.name }}</option>
-        {% endfor %}
-      </select>
-      <button type="submit">Filtruj</button>
-    </form>
+    {% include "desks/includes/zone_filter.html" %}
   {% endif %}
 
   <ul class="card-list">

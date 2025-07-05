@@ -1,4 +1,4 @@
-# FlexDesk
+# Deskly
 
 System rezerwacji stanowisk w biurze hybrydowym (hot desking).
 

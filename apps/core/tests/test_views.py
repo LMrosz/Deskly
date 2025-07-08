@@ -11,3 +11,11 @@ def test_home_page_shows_welcome_text(client):
     response = client.get(reverse("core:home"))
 
     assert "Witaj w Deskly" in response.content.decode()
+
+
+def test_site_name_can_be_configured(client, settings):
+    settings.SITE_NAME = "Biuro Testowe"
+
+    response = client.get(reverse("core:home"))
+
+    assert "Witaj w Biuro Testowe" in response.content.decode()

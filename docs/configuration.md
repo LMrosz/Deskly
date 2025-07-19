@@ -26,3 +26,15 @@ Gdy jest ustawiona, łączy się z PostgreSQL:
 
 Docelową bazą jest PostgreSQL – część gwarancji (np. częściowe ograniczenia
 unikalności, wyzwalacze) działa w pełni tylko na nim.
+
+## Aplikacja
+
+| Zmienna | Domyślnie | Znaczenie |
+|---|---|---|
+| `DESKLY_SITE_NAME` | `Deskly` | nazwa w nagłówku stron i w e-mailach |
+| `DESKLY_DESKS_PAGE_SIZE` | `20` | stanowisk na stronę listy |
+| `DESKLY_QR_PRINT_PAGE_SIZE` | `12` | kodów QR na jeden arkusz do druku |
+
+Żadne dane konkretnej firmy (liczba biurek, nazwy stref, godziny pracy) nie są
+wpisane w kod – wszystko, co różni się między biurami, jest ustawieniem albo
+danymi w bazie.

@@ -1,10 +1,12 @@
+name: deskly
+
 services:
   db:
     image: postgres:17-alpine
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-flexdesk}
-      POSTGRES_USER: ${POSTGRES_USER:-flexdesk}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-flexdesk}
+      POSTGRES_DB: ${POSTGRES_DB:-deskly}
+      POSTGRES_USER: ${POSTGRES_USER:-deskly}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-deskly}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:

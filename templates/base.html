@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}FlexDesk{% endblock %}</title>
+  <title>{% block title %}{{ site_name }}{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'css/deskly.css' %}">
+  <link rel="icon" href="{% static 'img/logo.svg' %}" type="image/svg+xml">
 </head>
 <body class="{% block body_class %}{% endblock %}">
   <header>
-    <h1><a href="{% url 'core:home' %}">FlexDesk</a></h1>
+    <h1><a href="{% url 'core:home' %}">{{ site_name }}</a></h1>
     <nav>
       <a href="{% url 'desks:list' %}">Stanowiska</a>
       {% if can_manage_office %}

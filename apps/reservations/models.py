@@ -7,6 +7,17 @@ from apps.desks.models import Desk
 class Reservation(models.Model):
     """Przypisanie jednego stanowiska jednemu pracownikowi na jeden dzień."""
 
+    class Status(models.TextChoices):
+        ACTIVE = "active", "aktywna"
+        CONFIRMED = "confirmed", "potwierdzona"
+        CANCELLED_ON_TIME = "cancelled_on_time", "anulowana w terminie"
+        CANCELLED_LATE = "cancelled_late", "anulowana po terminie"
+        RELEASED = "released", "zwolniona automatycznie"
+        CANCELLED_DESK_FAULT = "cancelled_desk_fault", "anulowana – usterka"
+
+    # Statusy, przy których rezerwacja zajmuje stanowisko (RB-01, wolne stanowisko).
+    HOLDING_STATUSES = (Status.ACTIVE, Status.CONFIRMED)
+
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         verbose_name="pracownik",
@@ -20,12 +31,22 @@ class Reservation(models.Model):
         related_name="reservations",
     )
     date = models.DateField("dzień")
+    status = models.CharField(
+        "status",
+        max_length=30,
+        choices=Status.choices,
+        default=Status.ACTIVE,
+    )
     created_at = models.DateTimeField("utworzono", auto_now_add=True)
 
     class Meta:
         ordering = ["date", "desk__code"]
         verbose_name = "rezerwacja"
         verbose_name_plural = "rezerwacje"
+
+    @property
+    def holds_desk(self):
+        return self.status in self.HOLDING_STATUSES
 
     def __str__(self):
         return f"{self.desk} – {self.date:%d.%m.%Y} – {self.user}"

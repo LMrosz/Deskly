@@ -25,3 +25,18 @@ def office_manager(db):
 def manager_client(client, office_manager):
     client.force_login(office_manager)
     return client
+
+
+@pytest.fixture
+def set_now(monkeypatch):
+    """Ustawia zegar aplikacji, np. set_now(2026, 11, 17, 9, 47)."""
+    import datetime
+
+    from django.utils import timezone
+
+    def _set(*args):
+        moment = timezone.make_aware(datetime.datetime(*args))
+        monkeypatch.setattr("apps.core.clock.now", lambda: moment)
+        return moment
+
+    return _set

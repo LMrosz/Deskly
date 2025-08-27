@@ -3,6 +3,8 @@ from django.db import models
 
 from apps.desks.models import Desk
 
+from .rules import default_arrival_time
+
 
 class Reservation(models.Model):
     """Przypisanie jednego stanowiska jednemu pracownikowi na jeden dzień."""
@@ -31,6 +33,7 @@ class Reservation(models.Model):
         related_name="reservations",
     )
     date = models.DateField("dzień")
+    arrival_time = models.TimeField("godzina przyjścia", default=default_arrival_time)
     status = models.CharField(
         "status",
         max_length=30,

@@ -167,3 +167,6 @@ ARRIVAL_TIME_EARLIEST = os.environ.get('DESKLY_ARRIVAL_TIME_EARLIEST', '07:00')
 ARRIVAL_TIME_LATEST = os.environ.get('DESKLY_ARRIVAL_TIME_LATEST', '14:00')
 ARRIVAL_TIME_STEP_MINUTES = int(os.environ.get('DESKLY_ARRIVAL_TIME_STEP_MINUTES', '15'))
 ARRIVAL_TIME_DEFAULT = os.environ.get('DESKLY_ARRIVAL_TIME_DEFAULT', '09:00')
+
+# Karencja: czas po godzinie przyjścia na potwierdzenie obecności (RB-03).
+GRACE_PERIOD_MINUTES = int(os.environ.get('DESKLY_GRACE_PERIOD_MINUTES', '60'))

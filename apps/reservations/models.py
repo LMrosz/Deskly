@@ -1,5 +1,8 @@
+import datetime
+
 from django.conf import settings
 from django.db import models
+from django.utils import timezone
 
 from apps.desks.models import Desk
 
@@ -46,6 +49,16 @@ class Reservation(models.Model):
         ordering = ["date", "desk__code"]
         verbose_name = "rezerwacja"
         verbose_name_plural = "rezerwacje"
+
+    @property
+    def arrival_at(self):
+        """Godzina przyjścia jako konkretna chwila w strefie czasowej biura."""
+        return timezone.make_aware(datetime.datetime.combine(self.date, self.arrival_time))
+
+    @property
+    def confirmation_deadline(self):
+        """RB-03: termin potwierdzenia = godzina przyjścia + karencja."""
+        return self.arrival_at + datetime.timedelta(minutes=settings.GRACE_PERIOD_MINUTES)
 
     @property
     def holds_desk(self):

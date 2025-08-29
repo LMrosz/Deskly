@@ -1,4 +1,7 @@
+import datetime
+
 import pytest
+from django.utils import timezone
 
 from apps.reservations.models import Reservation
 
@@ -39,3 +42,25 @@ def test_reservation_string_contains_desk_and_date():
     reservation = make_reservation()
 
     assert str(reservation).startswith("B-12 – 17.11.2026")
+
+
+@pytest.mark.django_db
+def test_confirmation_deadline_is_arrival_plus_grace_period():
+    reservation = make_reservation(arrival_time=datetime.time(9, 30))
+
+    deadline = timezone.localtime(reservation.confirmation_deadline)
+
+    assert (deadline.date(), deadline.time()) == (
+        datetime.date(2026, 11, 17),
+        datetime.time(10, 30),
+    )
+
+
+@pytest.mark.django_db
+def test_confirmation_deadline_respects_configured_grace_period(settings):
+    settings.GRACE_PERIOD_MINUTES = 15
+    reservation = make_reservation(arrival_time=datetime.time(9, 30))
+
+    assert timezone.localtime(reservation.confirmation_deadline).time() == datetime.time(
+        9, 45
+    )

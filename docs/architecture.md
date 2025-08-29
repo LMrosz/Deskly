@@ -30,3 +30,5 @@ testować bez żądań HTTP, a widoki tylko je wywołują.
 - `apps/accounts` – model użytkownika, role, logowanie.
 
 - `apps/desks` – stanowiska i strefy.
+
+- `apps/reservations` – rezerwacje, check-in, zwalnianie, anulowanie, przypomnienia.

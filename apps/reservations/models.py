@@ -55,6 +55,12 @@ class Reservation(models.Model):
                 condition=models.Q(status__in=["active", "confirmed"]),
                 name="one_holding_reservation_per_desk_per_day",
             ),
+            # RB-01: pracownik ma najwyżej jedną aktywną rezerwację dziennie.
+            models.UniqueConstraint(
+                fields=["user", "date"],
+                condition=models.Q(status__in=["active", "confirmed"]),
+                name="one_holding_reservation_per_user_per_day",
+            ),
         ]
         verbose_name = "rezerwacja"
         verbose_name_plural = "rezerwacje"

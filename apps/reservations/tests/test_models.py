@@ -84,3 +84,12 @@ def test_desk_can_be_booked_again_after_cancellation():
     )
 
     make_reservation(user=make_user("p2"), desk=desk)
+
+
+@pytest.mark.django_db
+def test_user_cannot_hold_two_desks_on_same_day():
+    user = make_user()
+    make_reservation(user=user, desk=make_desk("B-07"))
+
+    with pytest.raises(IntegrityError):
+        make_reservation(user=user, desk=make_desk("B-12"))

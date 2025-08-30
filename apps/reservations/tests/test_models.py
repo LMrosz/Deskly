@@ -1,11 +1,12 @@
 import datetime
 
 import pytest
+from django.db import IntegrityError
 from django.utils import timezone
 
 from apps.reservations.models import Reservation
 
-from .factories import make_reservation
+from .factories import make_desk, make_reservation, make_user
 
 
 @pytest.mark.django_db
@@ -64,3 +65,22 @@ def test_confirmation_deadline_respects_configured_grace_period(settings):
     assert timezone.localtime(reservation.confirmation_deadline).time() == datetime.time(
         9, 45
     )
+
+
+@pytest.mark.django_db
+def test_desk_cannot_be_held_twice_on_same_day():
+    desk = make_desk()
+    make_reservation(user=make_user("p1"), desk=desk)
+
+    with pytest.raises(IntegrityError):
+        make_reservation(user=make_user("p2"), desk=desk)
+
+
+@pytest.mark.django_db
+def test_desk_can_be_booked_again_after_cancellation():
+    desk = make_desk()
+    make_reservation(
+        user=make_user("p1"), desk=desk, status=Reservation.Status.CANCELLED_ON_TIME
+    )
+
+    make_reservation(user=make_user("p2"), desk=desk)

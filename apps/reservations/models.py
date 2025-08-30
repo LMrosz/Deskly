@@ -47,6 +47,15 @@ class Reservation(models.Model):
 
     class Meta:
         ordering = ["date", "desk__code"]
+        constraints = [
+            # Jedno stanowisko może być zajęte przez jedną rezerwację dziennie.
+            # Ograniczenie w bazie rozstrzyga też rezerwacje złożone jednocześnie.
+            models.UniqueConstraint(
+                fields=["desk", "date"],
+                condition=models.Q(status__in=["active", "confirmed"]),
+                name="one_holding_reservation_per_desk_per_day",
+            ),
+        ]
         verbose_name = "rezerwacja"
         verbose_name_plural = "rezerwacje"
 

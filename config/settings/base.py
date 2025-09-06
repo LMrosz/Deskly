@@ -170,3 +170,6 @@ ARRIVAL_TIME_DEFAULT = os.environ.get('DESKLY_ARRIVAL_TIME_DEFAULT', '09:00')
 
 # Karencja: czas po godzinie przyjścia na potwierdzenie obecności (RB-03).
 GRACE_PERIOD_MINUTES = int(os.environ.get('DESKLY_GRACE_PERIOD_MINUTES', '60'))
+
+# Horyzont rezerwacji w dniach kalendarzowych, włącznie (RB-02).
+BOOKING_HORIZON_DAYS = int(os.environ.get('DESKLY_BOOKING_HORIZON_DAYS', '14'))

@@ -1,0 +1,40 @@
+import datetime
+
+import pytest
+
+from apps.reservations.exceptions import DateOutsideHorizon
+from apps.reservations.models import Reservation
+from apps.reservations.services import create_reservation
+
+from .factories import make_desk, make_user
+
+NINE_THIRTY = datetime.time(9, 30)
+
+
+@pytest.fixture
+def booking_day(set_now):
+    """Kryteria akceptacji: rezerwacja składana 10.11.2026 o 12:00."""
+    set_now(2026, 11, 10, 12, 0)
+
+
+@pytest.mark.django_db
+def test_create_reservation_makes_active_reservation(booking_day):
+    reservation = create_reservation(
+        make_user(), make_desk(), datetime.date(2026, 11, 17), NINE_THIRTY
+    )
+
+    assert reservation.status == Reservation.Status.ACTIVE
+    assert reservation.arrival_time == NINE_THIRTY
+
+
+@pytest.mark.django_db
+def test_booking_on_last_day_of_horizon_is_allowed(booking_day):
+    create_reservation(make_user(), make_desk(), datetime.date(2026, 11, 24), NINE_THIRTY)
+
+
+@pytest.mark.django_db
+def test_booking_after_horizon_is_rejected(booking_day):
+    with pytest.raises(DateOutsideHorizon, match="14 dni"):
+        create_reservation(
+            make_user(), make_desk(), datetime.date(2026, 11, 25), NINE_THIRTY
+        )

@@ -62,6 +62,9 @@ class Reservation(models.Model):
                 name="one_holding_reservation_per_user_per_day",
             ),
         ]
+        indexes = [
+            models.Index(fields=["date", "status"], name="reservation_date_status_idx"),
+        ]
         verbose_name = "rezerwacja"
         verbose_name_plural = "rezerwacje"
 

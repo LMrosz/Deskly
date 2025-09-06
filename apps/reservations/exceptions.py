@@ -9,3 +9,7 @@ class BookingError(Exception):
 
 class DateOutsideHorizon(BookingError):
     pass
+
+
+class DateInPast(BookingError):
+    message = "Nie można rezerwować na dzień, który już minął."

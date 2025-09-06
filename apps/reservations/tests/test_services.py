@@ -2,7 +2,7 @@ import datetime
 
 import pytest
 
-from apps.reservations.exceptions import DateOutsideHorizon
+from apps.reservations.exceptions import DateInPast, DateOutsideHorizon
 from apps.reservations.models import Reservation
 from apps.reservations.services import create_reservation
 
@@ -38,3 +38,9 @@ def test_booking_after_horizon_is_rejected(booking_day):
         create_reservation(
             make_user(), make_desk(), datetime.date(2026, 11, 25), NINE_THIRTY
         )
+
+
+@pytest.mark.django_db
+def test_booking_in_the_past_is_rejected(booking_day):
+    with pytest.raises(DateInPast):
+        create_reservation(make_user(), make_desk(), datetime.date(2026, 11, 9), NINE_THIRTY)

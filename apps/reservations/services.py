@@ -6,7 +6,7 @@ from django.conf import settings
 
 from apps.core import clock
 
-from .exceptions import DateOutsideHorizon
+from .exceptions import DateInPast, DateOutsideHorizon
 from .models import Reservation
 
 
@@ -20,6 +20,8 @@ def create_reservation(user, desk, date, arrival_time):
 def _check_horizon(date):
     """RB-02: od dziś do N-tego dnia kalendarzowego naprzód włącznie."""
     today = clock.today()
+    if date < today:
+        raise DateInPast
     last_day = today + datetime.timedelta(days=settings.BOOKING_HORIZON_DAYS)
     if date > last_day:
         raise DateOutsideHorizon(

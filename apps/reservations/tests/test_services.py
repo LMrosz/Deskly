@@ -5,8 +5,10 @@ import pytest
 from apps.reservations.exceptions import (
     DateInPast,
     DateOutsideHorizon,
+    DeskOutOfOrder,
     InvalidArrivalTime,
 )
+from apps.desks.models import Desk
 from apps.reservations.models import Reservation
 from apps.reservations.services import create_reservation
 
@@ -55,3 +57,11 @@ def test_booking_in_the_past_is_rejected(booking_day):
 def test_booking_with_invalid_arrival_time_is_rejected(booking_day, arrival):
     with pytest.raises(InvalidArrivalTime):
         create_reservation(make_user(), make_desk(), datetime.date(2026, 11, 17), arrival)
+
+
+@pytest.mark.django_db
+def test_booking_out_of_order_desk_is_rejected(booking_day):
+    desk = make_desk(status=Desk.Status.OUT_OF_ORDER)
+
+    with pytest.raises(DeskOutOfOrder):
+        create_reservation(make_user(), desk, datetime.date(2026, 11, 17), NINE_THIRTY)

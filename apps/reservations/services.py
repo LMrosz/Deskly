@@ -6,7 +6,12 @@ from django.conf import settings
 
 from apps.core import clock
 
-from .exceptions import DateInPast, DateOutsideHorizon, InvalidArrivalTime
+from .exceptions import (
+    DateInPast,
+    DateOutsideHorizon,
+    DeskOutOfOrder,
+    InvalidArrivalTime,
+)
 from .models import Reservation
 from .rules import is_valid_arrival_time
 
@@ -15,6 +20,8 @@ def create_reservation(user, desk, date, arrival_time):
     _check_horizon(date)
     if not is_valid_arrival_time(arrival_time):
         raise InvalidArrivalTime
+    if not desk.is_operational:
+        raise DeskOutOfOrder
     return Reservation.objects.create(
         user=user, desk=desk, date=date, arrival_time=arrival_time
     )

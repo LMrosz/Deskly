@@ -17,3 +17,7 @@ class DateInPast(BookingError):
 
 class InvalidArrivalTime(BookingError):
     message = "Wybierz godzinę przyjścia z listy dostępnych godzin."
+
+
+class DeskOutOfOrder(BookingError):
+    message = "To stanowisko jest niedostępne z powodu usterki."

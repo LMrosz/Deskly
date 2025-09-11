@@ -13,3 +13,7 @@ class DateOutsideHorizon(BookingError):
 
 class DateInPast(BookingError):
     message = "Nie można rezerwować na dzień, który już minął."
+
+
+class InvalidArrivalTime(BookingError):
+    message = "Wybierz godzinę przyjścia z listy dostępnych godzin."

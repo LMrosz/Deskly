@@ -2,7 +2,11 @@ import datetime
 
 import pytest
 
-from apps.reservations.exceptions import DateInPast, DateOutsideHorizon
+from apps.reservations.exceptions import (
+    DateInPast,
+    DateOutsideHorizon,
+    InvalidArrivalTime,
+)
 from apps.reservations.models import Reservation
 from apps.reservations.services import create_reservation
 
@@ -44,3 +48,10 @@ def test_booking_after_horizon_is_rejected(booking_day):
 def test_booking_in_the_past_is_rejected(booking_day):
     with pytest.raises(DateInPast):
         create_reservation(make_user(), make_desk(), datetime.date(2026, 11, 9), NINE_THIRTY)
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("arrival", [datetime.time(6, 45), datetime.time(9, 10)])
+def test_booking_with_invalid_arrival_time_is_rejected(booking_day, arrival):
+    with pytest.raises(InvalidArrivalTime):
+        create_reservation(make_user(), make_desk(), datetime.date(2026, 11, 17), arrival)

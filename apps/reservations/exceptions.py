@@ -25,3 +25,14 @@ class DeskOutOfOrder(BookingError):
 
 class ConfirmationDeadlinePassed(BookingError):
     message = "Termin potwierdzenia dla tej godziny przyjścia już minął. Wybierz późniejszą godzinę."
+
+
+class UserAlreadyHasReservation(BookingError):
+    """RB-01. Przechowuje istniejącą rezerwację, żeby zaproponować zamianę."""
+
+    def __init__(self, existing):
+        self.existing = existing
+        super().__init__(
+            f"Masz już rezerwację stanowiska {existing.desk} na ten dzień. "
+            "Możesz zamienić stanowisko."
+        )

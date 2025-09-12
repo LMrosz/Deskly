@@ -12,6 +12,7 @@ from .exceptions import (
     DateOutsideHorizon,
     DeskOutOfOrder,
     InvalidArrivalTime,
+    UserAlreadyHasReservation,
 )
 from .models import Reservation
 from .rules import is_valid_arrival_time
@@ -27,6 +28,10 @@ def create_reservation(user, desk, date, arrival_time):
     reservation = Reservation(user=user, desk=desk, date=date, arrival_time=arrival_time)
     if reservation.confirmation_deadline <= clock.now():
         raise ConfirmationDeadlinePassed
+
+    existing = _holding_reservation(user=user, date=date)
+    if existing is not None:
+        raise UserAlreadyHasReservation(existing)
     reservation.save()
     return reservation
 
@@ -42,3 +47,11 @@ def _check_horizon(date):
             "Rezerwacje są możliwe najwyżej "
             f"{settings.BOOKING_HORIZON_DAYS} dni naprzód."
         )
+
+
+def _holding_reservation(**filters):
+    return (
+        Reservation.objects.filter(status__in=Reservation.HOLDING_STATUSES, **filters)
+        .select_related("desk")
+        .first()
+    )

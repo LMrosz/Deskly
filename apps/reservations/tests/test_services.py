@@ -8,6 +8,7 @@ from apps.reservations.exceptions import (
     DateOutsideHorizon,
     DeskOutOfOrder,
     InvalidArrivalTime,
+    UserAlreadyHasReservation,
 )
 from apps.desks.models import Desk
 from apps.reservations.models import Reservation
@@ -83,3 +84,17 @@ def test_same_day_booking_is_rejected_after_deadline(set_now):
         create_reservation(
             make_user(), make_desk(), datetime.date(2026, 11, 17), NINE_THIRTY
         )
+
+
+@pytest.mark.django_db
+def test_second_reservation_on_same_day_is_rejected(booking_day):
+    """Kryterium WF-01, wyjątek RB-01."""
+    user = make_user()
+    day = datetime.date(2026, 11, 17)
+    existing = create_reservation(user, make_desk("B-07"), day, NINE_THIRTY)
+
+    with pytest.raises(UserAlreadyHasReservation, match="B-07") as error:
+        create_reservation(user, make_desk("B-12"), day, NINE_THIRTY)
+
+    assert error.value.existing == existing
+    assert Reservation.objects.count() == 1

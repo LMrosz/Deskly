@@ -10,6 +10,7 @@ from .exceptions import (
     ConfirmationDeadlinePassed,
     DateInPast,
     DateOutsideHorizon,
+    DeskAlreadyTaken,
     DeskOutOfOrder,
     InvalidArrivalTime,
     UserAlreadyHasReservation,
@@ -32,6 +33,8 @@ def create_reservation(user, desk, date, arrival_time):
     existing = _holding_reservation(user=user, date=date)
     if existing is not None:
         raise UserAlreadyHasReservation(existing)
+    if _holding_reservation(desk=desk, date=date) is not None:
+        raise DeskAlreadyTaken
     reservation.save()
     return reservation
 

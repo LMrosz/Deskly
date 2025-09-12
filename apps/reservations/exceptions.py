@@ -36,3 +36,7 @@ class UserAlreadyHasReservation(BookingError):
             f"Masz już rezerwację stanowiska {existing.desk} na ten dzień. "
             "Możesz zamienić stanowisko."
         )
+
+
+class DeskAlreadyTaken(BookingError):
+    message = "To stanowisko zostało właśnie zajęte. Wybierz inne z listy wolnych."

@@ -6,6 +6,7 @@ from apps.reservations.exceptions import (
     ConfirmationDeadlinePassed,
     DateInPast,
     DateOutsideHorizon,
+    DeskAlreadyTaken,
     DeskOutOfOrder,
     InvalidArrivalTime,
     UserAlreadyHasReservation,
@@ -98,3 +99,13 @@ def test_second_reservation_on_same_day_is_rejected(booking_day):
 
     assert error.value.existing == existing
     assert Reservation.objects.count() == 1
+
+
+@pytest.mark.django_db
+def test_booking_desk_held_by_someone_else_is_rejected(booking_day):
+    desk = make_desk()
+    day = datetime.date(2026, 11, 17)
+    create_reservation(make_user("p1"), desk, day, NINE_THIRTY)
+
+    with pytest.raises(DeskAlreadyTaken):
+        create_reservation(make_user("p2"), desk, day, NINE_THIRTY)

@@ -3,6 +3,7 @@ import datetime
 import pytest
 
 from apps.reservations.exceptions import (
+    ConfirmationDeadlinePassed,
     DateInPast,
     DateOutsideHorizon,
     DeskOutOfOrder,
@@ -65,3 +66,20 @@ def test_booking_out_of_order_desk_is_rejected(booking_day):
 
     with pytest.raises(DeskOutOfOrder):
         create_reservation(make_user(), desk, datetime.date(2026, 11, 17), NINE_THIRTY)
+
+
+@pytest.mark.django_db
+def test_same_day_booking_is_allowed_before_deadline(set_now):
+    set_now(2026, 11, 17, 10, 0)
+
+    create_reservation(make_user(), make_desk(), datetime.date(2026, 11, 17), NINE_THIRTY)
+
+
+@pytest.mark.django_db
+def test_same_day_booking_is_rejected_after_deadline(set_now):
+    set_now(2026, 11, 17, 10, 30)
+
+    with pytest.raises(ConfirmationDeadlinePassed):
+        create_reservation(
+            make_user(), make_desk(), datetime.date(2026, 11, 17), NINE_THIRTY
+        )

@@ -7,6 +7,7 @@ from django.conf import settings
 from apps.core import clock
 
 from .exceptions import (
+    ConfirmationDeadlinePassed,
     DateInPast,
     DateOutsideHorizon,
     DeskOutOfOrder,
@@ -22,9 +23,12 @@ def create_reservation(user, desk, date, arrival_time):
         raise InvalidArrivalTime
     if not desk.is_operational:
         raise DeskOutOfOrder
-    return Reservation.objects.create(
-        user=user, desk=desk, date=date, arrival_time=arrival_time
-    )
+
+    reservation = Reservation(user=user, desk=desk, date=date, arrival_time=arrival_time)
+    if reservation.confirmation_deadline <= clock.now():
+        raise ConfirmationDeadlinePassed
+    reservation.save()
+    return reservation
 
 
 def _check_horizon(date):

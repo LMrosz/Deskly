@@ -21,3 +21,7 @@ class InvalidArrivalTime(BookingError):
 
 class DeskOutOfOrder(BookingError):
     message = "To stanowisko jest niedostępne z powodu usterki."
+
+
+class ConfirmationDeadlinePassed(BookingError):
+    message = "Termin potwierdzenia dla tej godziny przyjścia już minął. Wybierz późniejszą godzinę."

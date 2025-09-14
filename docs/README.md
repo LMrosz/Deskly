@@ -10,3 +10,7 @@ Opis działania i budowy aplikacji. Instrukcja uruchomienia jest w [README](../R
 - [Rezerwacje](reservations.md)
 - [Kody QR stanowisk](qr-codes.md)
 - [Interfejs](frontend.md)
+
+## Decyzje architektoniczne (ADR)
+
+- [ADR 0001: Ograniczenia w bazie przeciw podwójnej rezerwacji](adr/0001-database-constraints-against-double-booking.md)

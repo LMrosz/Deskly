@@ -24,3 +24,12 @@ Stanowisko zajmują tylko rezerwacje **aktywne** i **potwierdzone**
 Termin potwierdzenia = godzina przyjścia + karencja
 (`DESKLY_GRACE_PERIOD_MINUTES`, domyślnie 60 minut, RB-03).
 Przykład: przyjście 9:30 → potwierdzić trzeba przed 10:30.
+
+## Dwie osoby, jedno biurko
+
+Reguły „jedno stanowisko – jedna rezerwacja dziennie” i „pracownik – jedna
+rezerwacja dziennie” (RB-01) pilnuje baza danych, a nie tylko kod widoku:
+częściowe ograniczenia unikalności obejmują wyłącznie statusy zajmujące
+stanowisko. Gdy dwie osoby klikną „Zarezerwuj” w tej samej chwili, jedna
+transakcja się powiedzie, a druga dostanie czytelny komunikat, że stanowisko
+jest już zajęte. Uzasadnienie: [ADR 0001](adr/0001-database-constraints-against-double-booking.md).

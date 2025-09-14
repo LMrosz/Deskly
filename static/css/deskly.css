@@ -516,6 +516,67 @@ main figcaption {
   }
 }
 
+/* Komunikaty po akcjach */
+.messages {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.25rem;
+}
+
+.message {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+  background: #ffffff;
+  border: 1px solid #dde2e9;
+  border-left-width: 4px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.08);
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.message-success {
+  background: #e5f5eb;
+  color: #17633a;
+  border-color: #17633a;
+}
+
+.message-error {
+  background: #fdeaea;
+  color: #9b1c1c;
+  border-color: #9b1c1c;
+}
+
+.message-warning {
+  background: #fff4d6;
+  color: #7a4b00;
+  border-color: #7a4b00;
+}
+
+.message-close {
+  margin-left: auto;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  padding: 0 0.25rem;
+  font-size: 1.2rem;
+  line-height: 1;
+  opacity: 0.7;
+}
+
+.message-close:hover {
+  background: transparent;
+  color: inherit;
+  opacity: 1;
+}
+
+.message.is-hiding {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
 /* Logo obok nazwy aplikacji */
 body > header h1 a::before {
   content: "";

@@ -109,3 +109,25 @@ def test_booking_desk_held_by_someone_else_is_rejected(booking_day):
 
     with pytest.raises(DeskAlreadyTaken):
         create_reservation(make_user("p2"), desk, day, NINE_THIRTY)
+
+
+@pytest.mark.django_db
+def test_simultaneous_booking_of_same_desk_creates_one_reservation(
+    booking_day, monkeypatch
+):
+    """Kryterium WF-01, przypadek współbieżny.
+
+    Symulujemy drugą osobę, której sprawdzenia przeszły zanim pierwsza
+    zapisała rezerwację: wyłączamy sprawdzenie i zostawiamy decyzję bazie.
+    """
+    desk = make_desk()
+    day = datetime.date(2026, 11, 17)
+    create_reservation(make_user("p1"), desk, day, NINE_THIRTY)
+    monkeypatch.setattr(
+        "apps.reservations.services._holding_reservation", lambda **kwargs: None
+    )
+
+    with pytest.raises(DeskAlreadyTaken):
+        create_reservation(make_user("p2"), desk, day, NINE_THIRTY)
+
+    assert Reservation.objects.filter(desk=desk, date=day).count() == 1

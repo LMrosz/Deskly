@@ -3,6 +3,7 @@
 import datetime
 
 from django.conf import settings
+from django.db import IntegrityError, transaction
 
 from apps.core import clock
 
@@ -35,7 +36,17 @@ def create_reservation(user, desk, date, arrival_time):
         raise UserAlreadyHasReservation(existing)
     if _holding_reservation(desk=desk, date=date) is not None:
         raise DeskAlreadyTaken
-    reservation.save()
+
+    try:
+        with transaction.atomic():
+            reservation.save()
+    except IntegrityError:
+        # Ktoś zdążył między sprawdzeniem a zapisem (dwa kliknięcia w tej samej
+        # chwili). Rozstrzyga ograniczenie unikalności w bazie.
+        existing = _holding_reservation(user=user, date=date)
+        if existing is not None:
+            raise UserAlreadyHasReservation(existing)
+        raise DeskAlreadyTaken
     return reservation
 
 

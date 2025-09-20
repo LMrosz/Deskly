@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Moje rezerwacje – {{ site_name }}{% endblock %}
+
+{% block content %}
+  <h2>Moje rezerwacje</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Dzień</th>
+        <th>Stanowisko</th>
+        <th>Przyjście</th>
+        <th>Potwierdź do</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for reservation in reservations %}
+        <tr>
+          <td>{{ reservation.date|date:"D, d.m.Y" }}</td>
+          <td>{{ reservation.desk.code }}</td>
+          <td>{{ reservation.arrival_time|time:"H:i" }}</td>
+          <td>{{ reservation.confirmation_deadline|time:"H:i" }}</td>
+          <td>{{ reservation.get_status_display }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5">Nie masz zaplanowanych rezerwacji.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

@@ -334,6 +334,66 @@ form p {
   text-decoration: none;
 }
 
+/* Tabele */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #ffffff;
+  border: 1px solid #dde2e9;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.08);
+  margin: 1rem 0;
+  overflow: hidden;
+}
+
+th,
+td {
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+  border-bottom: 1px solid #dde2e9;
+  vertical-align: middle;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+tbody tr:nth-child(even) {
+  background: #f6f8fb;
+}
+
+tbody tr:hover {
+  background: #e3ecfd;
+}
+
+th {
+  background: #eef1f5;
+  color: #5b6676;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+td form {
+  display: inline-block;
+  margin: 0 0.25rem 0.25rem 0;
+}
+
+td button {
+  padding: 0.3rem 0.7rem;
+  font-size: 0.875rem;
+}
+
+/* Na wąskich ekranach szeroka tabela przewija się zamiast rozpychać stronę. */
+@media (max-width: 700px) {
+  table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
 /* Stronicowanie */
 main nav {
   display: flex;

@@ -637,6 +637,23 @@ main figcaption {
   transform: translateY(-4px);
 }
 
+.badge-active {
+  background: #e3ecfd;
+  color: #2563eb;
+}
+
+.badge-confirmed {
+  background: #e5f5eb;
+  color: #17633a;
+}
+
+.badge-released,
+.badge-cancelled_late,
+.badge-cancelled_desk_fault {
+  background: #fff4d6;
+  color: #7a4b00;
+}
+
 /* Logo obok nazwy aplikacji */
 body > header h1 a::before {
   content: "";

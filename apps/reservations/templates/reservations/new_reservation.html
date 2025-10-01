@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Zarezerwuj stanowisko – {{ site_name }}{% endblock %}
+
+{% block content %}
+  <h2>Zarezerwuj stanowisko</h2>
+
+  <form method="get">
+    {{ day_form.date.label_tag }} {{ day_form.date }}
+    {% if zones %}
+      <label for="zone">Strefa</label>
+      <select name="zone" id="zone">
+        <option value="">wszystkie</option>
+        {% for zone in zones %}
+          <option value="{{ zone.pk }}"{% if selected_zone == zone.pk|stringformat:"s" %} selected{% endif %}>{{ zone.name }}</option>
+        {% endfor %}
+      </select>
+    {% endif %}
+    <button type="submit">Pokaż wolne</button>
+  </form>
+
+  <h3>Wolne stanowiska – {{ day|date:"l, d.m.Y" }}</h3>
+  <ul>
+    {% for desk in page %}
+      <li>
+        <form method="post" action="{% url 'reservations:create' %}">
+          {% csrf_token %}
+          <strong>{{ desk.code }}</strong>{% if desk.zone %} ({{ desk.zone }}){% endif %}
+          <input type="hidden" name="desk" value="{{ desk.code }}">
+          <input type="hidden" name="date" value="{{ day|date:'Y-m-d' }}">
+          {{ reservation_form.arrival_time.label_tag }} {{ reservation_form.arrival_time }}
+          <button type="submit">Zarezerwuj</button>
+        </form>
+      </li>
+    {% empty %}
+      <li>Brak wolnych stanowisk w tym dniu.</li>
+    {% endfor %}
+  </ul>
+
+  {% include "includes/pagination.html" %}
+{% endblock %}

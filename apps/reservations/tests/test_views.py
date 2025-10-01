@@ -35,3 +35,59 @@ def test_my_reservations_requires_login(client):
     response = client.get(reverse("reservations:mine"))
 
     assert response.status_code == 302
+
+
+@pytest.mark.django_db
+def test_new_reservation_lists_only_free_desks(employee_client, booking_day):
+    make_reservation(desk=make_desk("B-12"), date=datetime.date(2026, 11, 17))
+    make_desk("B-14")
+
+    response = employee_client.get(reverse("reservations:new"), {"date": "2026-11-17"})
+
+    content = response.content.decode()
+    assert response.status_code == 200
+    assert "<strong>B-14</strong>" in content
+    assert "<strong>B-12</strong>" not in content
+
+
+@pytest.mark.django_db
+def test_new_reservation_defaults_to_today(employee_client, booking_day):
+    response = employee_client.get(reverse("reservations:new"))
+
+    assert response.context["day"] == datetime.date(2026, 11, 10)
+
+
+@pytest.mark.django_db
+def test_posting_reservation_creates_it_and_shows_deadline(
+    employee_client, employee, booking_day
+):
+    make_desk("B-12")
+
+    response = employee_client.post(
+        reverse("reservations:create"),
+        {"desk": "B-12", "date": "2026-11-17", "arrival_time": "09:30"},
+        follow=True,
+    )
+
+    content = response.content.decode()
+    assert employee.reservations.get().desk.code == "B-12"
+    assert "Potwierdź obecność do 10:30" in content
+
+
+@pytest.mark.django_db
+def test_rejected_reservation_shows_reason(employee_client, booking_day):
+    make_desk("B-12")
+
+    response = employee_client.post(
+        reverse("reservations:create"),
+        {"desk": "B-12", "date": "2026-11-25", "arrival_time": "09:30"},
+        follow=True,
+    )
+
+    assert "najwyżej 14 dni naprzód" in response.content.decode()
+
+
+def test_create_reservation_rejects_get(employee_client):
+    response = employee_client.get(reverse("reservations:create"))
+
+    assert response.status_code == 405

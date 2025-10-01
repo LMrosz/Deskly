@@ -13,3 +13,7 @@ def now():
 
 def today():
     return timezone.localdate(now())
+
+
+def localtime(value):
+    return timezone.localtime(value)

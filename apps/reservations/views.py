@@ -1,9 +1,21 @@
+from urllib.parse import urlencode
+
+from django.conf import settings
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import render
+from django.core.paginator import Paginator
+from django.shortcuts import redirect, render
+from django.urls import reverse
+from django.views.decorators.http import require_POST
 
 from apps.core import clock
+from apps.desks.models import Zone
+from apps.desks.views import filter_by_zone
 
-from .selectors import upcoming_reservations
+from .exceptions import BookingError
+from .forms import DayForm, ReservationForm
+from .selectors import free_desks, upcoming_reservations
+from .services import create_reservation
 
 
 @login_required
@@ -12,3 +24,55 @@ def my_reservations(request):
     return render(
         request, "reservations/my_reservations.html", {"reservations": reservations}
     )
+
+
+@login_required
+def new_reservation(request):
+    """WF-01: wolne stanowiska na wybrany dzień i wybór godziny przyjścia."""
+    day_form = DayForm(request.GET or {"date": clock.today()})
+    day = day_form.cleaned_data["date"] if day_form.is_valid() else clock.today()
+    selected_zone = request.GET.get("zone", "")
+
+    desks = filter_by_zone(free_desks(day), selected_zone)
+    page = Paginator(desks, settings.DESKS_PAGE_SIZE).get_page(request.GET.get("page"))
+    return render(
+        request,
+        "reservations/new_reservation.html",
+        {
+            "day_form": day_form,
+            "day": day,
+            "page": page,
+            "zones": Zone.objects.all(),
+            "selected_zone": selected_zone,
+            "query": urlencode({"date": day.isoformat(), "zone": selected_zone}),
+            "reservation_form": ReservationForm(auto_id=False),
+        },
+    )
+
+
+@login_required
+@require_POST
+def create(request):
+    form = ReservationForm(request.POST)
+    if not form.is_valid():
+        messages.error(request, "Niepoprawne dane rezerwacji.")
+        return redirect("reservations:new")
+
+    data = form.cleaned_data
+    try:
+        reservation = create_reservation(
+            request.user, data["desk"], data["date"], data["arrival_time"]
+        )
+    except BookingError as error:
+        messages.error(request, str(error))
+        return redirect(
+            reverse("reservations:new") + "?" + urlencode({"date": data["date"]})
+        )
+
+    messages.success(
+        request,
+        f"Zarezerwowano stanowisko {reservation.desk} na "
+        f"{reservation.date:%d.%m.%Y}. Potwierdź obecność do "
+        f"{clock.localtime(reservation.confirmation_deadline):%H:%M}.",
+    )
+    return redirect("reservations:mine")

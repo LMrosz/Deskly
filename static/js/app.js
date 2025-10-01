@@ -53,3 +53,42 @@ Deskly.ready(function () {
     }
   });
 });
+
+/* Blokuje ponowne wysłanie formularza (np. podwójne kliknięcie „Zarezerwuj”). */
+Deskly.ready(function () {
+  "use strict";
+
+  document.addEventListener("submit", function (event) {
+    var form = event.target;
+    if (event.defaultPrevented || (form.method || "").toLowerCase() !== "post") {
+      return;
+    }
+    if (form.dataset.submitted) {
+      event.preventDefault();
+      return;
+    }
+    form.dataset.submitted = "true";
+    form.setAttribute("aria-busy", "true");
+    /* Wyłączamy przyciski dopiero po zebraniu danych formularza,
+       inaczej nazwa i wartość klikniętego przycisku nie zostałyby wysłane. */
+    window.setTimeout(function () {
+      form.querySelectorAll("button[type=submit]").forEach(function (button) {
+        button.disabled = true;
+      });
+    }, 0);
+  });
+
+  /* Powrót przyciskiem „wstecz” przywraca stronę z pamięci – odblokuj formularze. */
+  window.addEventListener("pageshow", function (event) {
+    if (!event.persisted) {
+      return;
+    }
+    document.querySelectorAll("form[data-submitted]").forEach(function (form) {
+      delete form.dataset.submitted;
+      form.removeAttribute("aria-busy");
+      form.querySelectorAll("button[type=submit]").forEach(function (button) {
+        button.disabled = false;
+      });
+    });
+  });
+});

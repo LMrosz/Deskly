@@ -20,7 +20,7 @@
   </form>
 
   <h3>Wolne stanowiska – {{ day|date:"l, d.m.Y" }}</h3>
-  <ul>
+  <ul class="desk-grid">
     {% for desk in page %}
       <li>
         <form method="post" action="{% url 'reservations:create' %}">

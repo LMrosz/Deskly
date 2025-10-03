@@ -699,6 +699,94 @@ main figcaption {
   color: #7a4b00;
 }
 
+/* Menu na wąskich ekranach: rozwijane przyciskiem (wymaga JS) */
+.nav-toggle {
+  display: none;
+  margin-left: auto;
+  background: transparent;
+  color: #1a2230;
+  border: 1px solid #dde2e9;
+  padding: 0.35rem 0.6rem;
+}
+
+.nav-toggle:hover {
+  background: #eef1f5;
+  color: #1a2230;
+}
+
+.nav-toggle-bars,
+.nav-toggle-bars::before,
+.nav-toggle-bars::after {
+  display: block;
+  width: 1.1rem;
+  height: 2px;
+  background: currentColor;
+  border-radius: 1px;
+  transition: transform 0.2s, top 0.2s, background-color 0.2s;
+}
+
+.nav-toggle-bars {
+  position: relative;
+}
+
+.nav-toggle-bars::before,
+.nav-toggle-bars::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.nav-toggle-bars::before {
+  top: -6px;
+}
+
+.nav-toggle-bars::after {
+  top: 6px;
+}
+
+body > header.nav-open .nav-toggle-bars {
+  background: transparent;
+}
+
+body > header.nav-open .nav-toggle-bars::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+body > header.nav-open .nav-toggle-bars::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
+@media (max-width: 760px) {
+  .js .nav-toggle {
+    display: inline-flex;
+  }
+
+  .js body > header nav {
+    display: none;
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding-bottom: 0.5rem;
+  }
+
+  .js body > header.nav-open nav {
+    display: flex;
+  }
+
+  .js body > header nav > span {
+    margin-left: 0;
+    padding: 0.5rem 0.65rem 0;
+    border-top: 1px solid #dde2e9;
+  }
+
+  .js body > header nav > form {
+    align-self: flex-start;
+    margin: 0.25rem 0.65rem;
+  }
+}
+
 /* Logo obok nazwy aplikacji */
 body > header h1 a::before {
   content: "";

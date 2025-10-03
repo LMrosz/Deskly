@@ -92,3 +92,39 @@ Deskly.ready(function () {
     });
   });
 });
+
+/* Nawigacja: wyróżnienie bieżącej strony i menu rozwijane na telefonie. */
+Deskly.ready(function () {
+  "use strict";
+
+  var header = document.querySelector("body > header");
+  var nav = header && header.querySelector("nav");
+  if (!nav) {
+    return;
+  }
+
+  var best = null;
+  nav.querySelectorAll("a[href]").forEach(function (link) {
+    var path = new URL(link.href, window.location.href).pathname;
+    if (path !== "/" && window.location.pathname.indexOf(path) === 0) {
+      if (!best || path.length > best.path.length) {
+        best = { link: link, path: path };
+      }
+    }
+  });
+  if (best) {
+    best.link.setAttribute("aria-current", "page");
+  }
+
+  var toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "nav-toggle";
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.setAttribute("aria-label", Deskly.text({ pl: "Menu", en: "Menu" }));
+  toggle.innerHTML = '<span class="nav-toggle-bars" aria-hidden="true"></span>';
+  toggle.addEventListener("click", function () {
+    var open = header.classList.toggle("nav-open");
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  header.insertBefore(toggle, nav);
+});

@@ -14,6 +14,7 @@ from .exceptions import (
     DeskAlreadyTaken,
     DeskOutOfOrder,
     InvalidArrivalTime,
+    ReservationNotChangeable,
     UserAlreadyHasReservation,
 )
 from .models import Reservation
@@ -69,3 +70,21 @@ def _holding_reservation(**filters):
         .select_related("desk")
         .first()
     )
+
+
+def swap_desk(reservation, new_desk):
+    """Przenosi aktywną rezerwację na inne wolne stanowisko w tym samym dniu."""
+    if reservation.status != Reservation.Status.ACTIVE:
+        raise ReservationNotChangeable
+    if not new_desk.is_operational:
+        raise DeskOutOfOrder
+    if _holding_reservation(desk=new_desk, date=reservation.date) is not None:
+        raise DeskAlreadyTaken
+
+    reservation.desk = new_desk
+    try:
+        with transaction.atomic():
+            reservation.save(update_fields=["desk"])
+    except IntegrityError:
+        raise DeskAlreadyTaken
+    return reservation

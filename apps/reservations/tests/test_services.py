@@ -9,11 +9,12 @@ from apps.reservations.exceptions import (
     DeskAlreadyTaken,
     DeskOutOfOrder,
     InvalidArrivalTime,
+    ReservationNotChangeable,
     UserAlreadyHasReservation,
 )
 from apps.desks.models import Desk
 from apps.reservations.models import Reservation
-from apps.reservations.services import create_reservation
+from apps.reservations.services import create_reservation, swap_desk
 
 from .factories import make_desk, make_user
 
@@ -131,3 +132,39 @@ def test_simultaneous_booking_of_same_desk_creates_one_reservation(
         create_reservation(make_user("p2"), desk, day, NINE_THIRTY)
 
     assert Reservation.objects.filter(desk=desk, date=day).count() == 1
+
+
+@pytest.mark.django_db
+def test_swap_moves_reservation_to_free_desk(booking_day):
+    reservation = create_reservation(
+        make_user(), make_desk("B-07"), datetime.date(2026, 11, 17), NINE_THIRTY
+    )
+
+    swap_desk(reservation, make_desk("B-12"))
+    reservation.refresh_from_db()
+
+    assert reservation.desk.code == "B-12"
+    assert reservation.arrival_time == NINE_THIRTY
+
+
+@pytest.mark.django_db
+def test_swap_to_taken_desk_is_rejected(booking_day):
+    day = datetime.date(2026, 11, 17)
+    taken = make_desk("B-12")
+    create_reservation(make_user("p2"), taken, day, NINE_THIRTY)
+    reservation = create_reservation(make_user("p1"), make_desk("B-07"), day, NINE_THIRTY)
+
+    with pytest.raises(DeskAlreadyTaken):
+        swap_desk(reservation, taken)
+
+
+@pytest.mark.django_db
+def test_swap_of_confirmed_reservation_is_rejected(booking_day):
+    reservation = create_reservation(
+        make_user(), make_desk("B-07"), datetime.date(2026, 11, 17), NINE_THIRTY
+    )
+    reservation.status = Reservation.Status.CONFIRMED
+    reservation.save()
+
+    with pytest.raises(ReservationNotChangeable):
+        swap_desk(reservation, make_desk("B-12"))

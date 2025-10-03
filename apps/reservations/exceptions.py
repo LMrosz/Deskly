@@ -40,3 +40,7 @@ class UserAlreadyHasReservation(BookingError):
 
 class DeskAlreadyTaken(BookingError):
     message = "To stanowisko zostało właśnie zajęte. Wybierz inne z listy wolnych."
+
+
+class ReservationNotChangeable(BookingError):
+    message = "Tej rezerwacji nie można już zmienić."

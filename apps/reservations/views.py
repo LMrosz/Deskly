@@ -4,18 +4,19 @@ from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.views.decorators.http import require_POST
 
 from apps.core import clock
-from apps.desks.models import Zone
+from apps.desks.models import Desk, Zone
 from apps.desks.views import filter_by_zone
 
-from .exceptions import BookingError
+from .exceptions import BookingError, UserAlreadyHasReservation
 from .forms import DayForm, ReservationForm
 from .selectors import free_desks, upcoming_reservations
-from .services import create_reservation
+from .models import Reservation
+from .services import create_reservation, swap_desk
 
 
 @login_required
@@ -63,6 +64,12 @@ def create(request):
         reservation = create_reservation(
             request.user, data["desk"], data["date"], data["arrival_time"]
         )
+    except UserAlreadyHasReservation as error:
+        return render(
+            request,
+            "reservations/swap_offer.html",
+            {"existing": error.existing, "desk": data["desk"]},
+        )
     except BookingError as error:
         messages.error(request, str(error))
         return redirect(
@@ -75,4 +82,21 @@ def create(request):
         f"{reservation.date:%d.%m.%Y}. Potwierdź obecność do "
         f"{clock.localtime(reservation.confirmation_deadline):%H:%M}.",
     )
+    return redirect("reservations:mine")
+
+
+@login_required
+@require_POST
+def swap(request, pk):
+    reservation = get_object_or_404(Reservation, pk=pk, user=request.user)
+    desk = get_object_or_404(Desk, code=request.POST.get("desk", ""))
+    try:
+        swap_desk(reservation, desk)
+    except BookingError as error:
+        messages.error(request, str(error))
+    else:
+        messages.success(
+            request,
+            f"Zamieniono stanowisko na {desk} na {reservation.date:%d.%m.%Y}.",
+        )
     return redirect("reservations:mine")

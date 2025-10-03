@@ -91,3 +91,46 @@ def test_create_reservation_rejects_get(employee_client):
     response = employee_client.get(reverse("reservations:create"))
 
     assert response.status_code == 405
+
+
+@pytest.mark.django_db
+def test_second_booking_on_same_day_offers_swap(employee_client, employee, booking_day):
+    make_reservation(user=employee, desk=make_desk("B-07"))
+    make_desk("B-12")
+
+    response = employee_client.post(
+        reverse("reservations:create"),
+        {"desk": "B-12", "date": "2026-11-17", "arrival_time": "09:30"},
+    )
+
+    content = response.content.decode()
+    assert "Masz już rezerwację na ten dzień" in content
+    assert "Zamień na B-12" in content
+    assert employee.reservations.count() == 1
+
+
+@pytest.mark.django_db
+def test_swap_moves_my_reservation(employee_client, employee, booking_day):
+    reservation = make_reservation(user=employee, desk=make_desk("B-07"))
+    make_desk("B-12")
+
+    employee_client.post(
+        reverse("reservations:swap", args=[reservation.pk]), {"desk": "B-12"}
+    )
+
+    reservation.refresh_from_db()
+    assert reservation.desk.code == "B-12"
+
+
+@pytest.mark.django_db
+def test_cannot_swap_someone_elses_reservation(employee_client, booking_day):
+    reservation = make_reservation(user=make_user("p2"), desk=make_desk("B-07"))
+    make_desk("B-12")
+
+    response = employee_client.post(
+        reverse("reservations:swap", args=[reservation.pk]), {"desk": "B-12"}
+    )
+
+    reservation.refresh_from_db()
+    assert response.status_code == 404
+    assert reservation.desk.code == "B-07"

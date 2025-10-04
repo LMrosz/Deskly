@@ -682,6 +682,26 @@ main figcaption {
   margin-top: 0.5rem;
 }
 
+/* Druga, mniej ważna akcja obok przycisku */
+form button + a,
+form button ~ a {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.5rem;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid #dde2e9;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1a2230;
+  text-decoration: none;
+}
+
+form button + a:hover,
+form button ~ a:hover {
+  background: #eef1f5;
+  color: #1a2230;
+}
+
 .badge-active {
   background: #e3ecfd;
   color: #2563eb;

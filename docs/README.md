@@ -4,6 +4,7 @@ Opis działania i budowy aplikacji. Instrukcja uruchomienia jest w [README](../R
 
 - [Architektura](architecture.md)
 - [Słownik pojęć](domain.md)
+- [Wymagania a kod](requirements.md)
 - [Konfiguracja](configuration.md)
 - [Praca z kodem](development.md)
 - [Konta i role](accounts.md)

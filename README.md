@@ -45,3 +45,20 @@ docker/web/           Dockerfile i skrypt startowy aplikacji
 requirements/         zależności: base (produkcyjne), dev (testy, narzędzia)
 templates/            szablony wspólne dla całego projektu
 ```
+
+## Konfiguracja reguł biznesowych
+
+Parametry z analizy są wartościami domyślnymi. Każdą można zmienić zmienną
+środowiskową (np. w pliku `.env`), bez zmian w kodzie:
+
+| Zmienna | Domyślnie | Znaczenie |
+|---|---|---|
+| `DESKLY_SITE_NAME` | `Deskly` | nazwa wyświetlana w aplikacji |
+| `DESKLY_BOOKING_HORIZON_DAYS` | `14` | ile dni naprzód można rezerwować (RB-02) |
+| `DESKLY_GRACE_PERIOD_MINUTES` | `60` | karencja po godzinie przyjścia (RB-03) |
+| `DESKLY_ARRIVAL_TIME_EARLIEST` | `07:00` | najwcześniejsza godzina przyjścia |
+| `DESKLY_ARRIVAL_TIME_LATEST` | `14:00` | najpóźniejsza godzina przyjścia |
+| `DESKLY_ARRIVAL_TIME_STEP_MINUTES` | `15` | co ile minut można wybrać godzinę |
+| `DESKLY_ARRIVAL_TIME_DEFAULT` | `09:00` | domyślna godzina przyjścia |
+| `DESKLY_DESKS_PAGE_SIZE` | `20` | stanowisk na stronę listy |
+| `DESKLY_QR_PRINT_PAGE_SIZE` | `12` | kodów QR na arkusz do druku |

@@ -334,6 +334,66 @@ form p {
   text-decoration: none;
 }
 
+/* Tabele */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #ffffff;
+  border: 1px solid #dde2e9;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.08);
+  margin: 1rem 0;
+  overflow: hidden;
+}
+
+th,
+td {
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+  border-bottom: 1px solid #dde2e9;
+  vertical-align: middle;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+tbody tr:nth-child(even) {
+  background: #f6f8fb;
+}
+
+tbody tr:hover {
+  background: #e3ecfd;
+}
+
+th {
+  background: #eef1f5;
+  color: #5b6676;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+td form {
+  display: inline-block;
+  margin: 0 0.25rem 0.25rem 0;
+}
+
+td button {
+  padding: 0.3rem 0.7rem;
+  font-size: 0.875rem;
+}
+
+/* Na wąskich ekranach szeroka tabela przewija się zamiast rozpychać stronę. */
+@media (max-width: 700px) {
+  table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
 /* Stronicowanie */
 main nav {
   display: flex;
@@ -513,6 +573,237 @@ main figcaption {
   .qr-sheet {
     grid-template-columns: repeat(3, 1fr);
     gap: 0.5cm;
+  }
+}
+
+/* Komunikaty po akcjach */
+.messages {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.25rem;
+}
+
+.message {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+  background: #ffffff;
+  border: 1px solid #dde2e9;
+  border-left-width: 4px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.08);
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.message-success {
+  background: #e5f5eb;
+  color: #17633a;
+  border-color: #17633a;
+}
+
+.message-error {
+  background: #fdeaea;
+  color: #9b1c1c;
+  border-color: #9b1c1c;
+}
+
+.message-warning {
+  background: #fff4d6;
+  color: #7a4b00;
+  border-color: #7a4b00;
+}
+
+.message-close {
+  margin-left: auto;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  padding: 0 0.25rem;
+  font-size: 1.2rem;
+  line-height: 1;
+  opacity: 0.7;
+}
+
+.message-close:hover {
+  background: transparent;
+  color: inherit;
+  opacity: 1;
+}
+
+.message.is-hiding {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+/* Rezerwacja: wolne stanowiska jako karty */
+.desk-grid {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 0.75rem;
+}
+
+.desk-grid > li {
+  background: #ffffff;
+  border: 1px solid #dde2e9;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.08);
+  transition: box-shadow 0.15s, border-color 0.15s;
+}
+
+.desk-grid > li:hover {
+  border-color: #2563eb;
+  box-shadow: 0 8px 24px rgba(16, 24, 40, 0.12);
+}
+
+.desk-grid form {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  color: #5b6676;
+  font-size: 0.9rem;
+}
+
+.desk-grid strong {
+  display: block;
+  color: #1a2230;
+  font-size: 1.2rem;
+}
+
+.desk-grid select,
+.desk-grid input {
+  margin: 0.5rem 0.5rem 0 0;
+}
+
+.desk-grid button {
+  margin-top: 0.5rem;
+}
+
+/* Druga, mniej ważna akcja obok przycisku */
+form button + a,
+form button ~ a {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.5rem;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid #dde2e9;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1a2230;
+  text-decoration: none;
+}
+
+form button + a:hover,
+form button ~ a:hover {
+  background: #eef1f5;
+  color: #1a2230;
+}
+
+.badge-active {
+  background: #e3ecfd;
+  color: #2563eb;
+}
+
+.badge-confirmed {
+  background: #e5f5eb;
+  color: #17633a;
+}
+
+.badge-released,
+.badge-cancelled_late,
+.badge-cancelled_desk_fault {
+  background: #fff4d6;
+  color: #7a4b00;
+}
+
+/* Menu na wąskich ekranach: rozwijane przyciskiem (wymaga JS) */
+.nav-toggle {
+  display: none;
+  margin-left: auto;
+  background: transparent;
+  color: #1a2230;
+  border: 1px solid #dde2e9;
+  padding: 0.35rem 0.6rem;
+}
+
+.nav-toggle:hover {
+  background: #eef1f5;
+  color: #1a2230;
+}
+
+.nav-toggle-bars,
+.nav-toggle-bars::before,
+.nav-toggle-bars::after {
+  display: block;
+  width: 1.1rem;
+  height: 2px;
+  background: currentColor;
+  border-radius: 1px;
+  transition: transform 0.2s, top 0.2s, background-color 0.2s;
+}
+
+.nav-toggle-bars {
+  position: relative;
+}
+
+.nav-toggle-bars::before,
+.nav-toggle-bars::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.nav-toggle-bars::before {
+  top: -6px;
+}
+
+.nav-toggle-bars::after {
+  top: 6px;
+}
+
+body > header.nav-open .nav-toggle-bars {
+  background: transparent;
+}
+
+body > header.nav-open .nav-toggle-bars::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+body > header.nav-open .nav-toggle-bars::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
+@media (max-width: 760px) {
+  .js .nav-toggle {
+    display: inline-flex;
+  }
+
+  .js body > header nav {
+    display: none;
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding-bottom: 0.5rem;
+  }
+
+  .js body > header.nav-open nav {
+    display: flex;
+  }
+
+  .js body > header nav > span {
+    margin-left: 0;
+    padding: 0.5rem 0.65rem 0;
+    border-top: 1px solid #dde2e9;
+  }
+
+  .js body > header nav > form {
+    align-self: flex-start;
+    margin: 0.25rem 0.65rem;
   }
 }
 

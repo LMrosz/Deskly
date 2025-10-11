@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Zamiana stanowiska – {{ site_name }}{% endblock %}
+
+{% block content %}
+  <h2>Masz już rezerwację na ten dzień</h2>
+  <p>
+    {{ existing.date|date:"l, d.m.Y" }} masz zarezerwowane stanowisko
+    <strong>{{ existing.desk.code }}</strong>
+    (przyjście {{ existing.arrival_time|time:"H:i" }}).
+    Możesz mieć tylko jedną rezerwację dziennie.
+  </p>
+  <form method="post" action="{% url 'reservations:swap' existing.pk %}">
+    {% csrf_token %}
+    <input type="hidden" name="desk" value="{{ desk.code }}">
+    <button type="submit">Zamień na {{ desk.code }}</button>
+    <a href="{% url 'reservations:mine' %}">Zostaw {{ existing.desk.code }}</a>
+  </form>
+{% endblock %}

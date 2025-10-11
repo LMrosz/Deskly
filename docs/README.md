@@ -4,8 +4,14 @@ Opis działania i budowy aplikacji. Instrukcja uruchomienia jest w [README](../R
 
 - [Architektura](architecture.md)
 - [Słownik pojęć](domain.md)
+- [Wymagania a kod](requirements.md)
 - [Konfiguracja](configuration.md)
 - [Praca z kodem](development.md)
 - [Konta i role](accounts.md)
+- [Rezerwacje](reservations.md)
 - [Kody QR stanowisk](qr-codes.md)
 - [Interfejs](frontend.md)
+
+## Decyzje architektoniczne (ADR)
+
+- [ADR 0001: Ograniczenia w bazie przeciw podwójnej rezerwacji](adr/0001-database-constraints-against-double-booking.md)

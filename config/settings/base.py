@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     'apps.core',
     'apps.desks',
     'apps.accounts',
+    'apps.reservations',
 ]
 
 MIDDLEWARE = [
@@ -159,3 +160,16 @@ DESKS_PAGE_SIZE = int(os.environ.get('DESKLY_DESKS_PAGE_SIZE', '20'))
 QR_PRINT_PAGE_SIZE = int(os.environ.get('DESKLY_QR_PRINT_PAGE_SIZE', '12'))
 
 SITE_NAME = os.environ.get('DESKLY_SITE_NAME', 'Deskly')
+
+# Reguły rezerwacji (wartości domyślne z analizy, każdą można zmienić)
+# Godzina przyjścia: od-do, co ile minut i wartość domyślna (słownik pojęć).
+ARRIVAL_TIME_EARLIEST = os.environ.get('DESKLY_ARRIVAL_TIME_EARLIEST', '07:00')
+ARRIVAL_TIME_LATEST = os.environ.get('DESKLY_ARRIVAL_TIME_LATEST', '14:00')
+ARRIVAL_TIME_STEP_MINUTES = int(os.environ.get('DESKLY_ARRIVAL_TIME_STEP_MINUTES', '15'))
+ARRIVAL_TIME_DEFAULT = os.environ.get('DESKLY_ARRIVAL_TIME_DEFAULT', '09:00')
+
+# Karencja: czas po godzinie przyjścia na potwierdzenie obecności (RB-03).
+GRACE_PERIOD_MINUTES = int(os.environ.get('DESKLY_GRACE_PERIOD_MINUTES', '60'))
+
+# Horyzont rezerwacji w dniach kalendarzowych, włącznie (RB-02).
+BOOKING_HORIZON_DAYS = int(os.environ.get('DESKLY_BOOKING_HORIZON_DAYS', '14'))

@@ -1,0 +1,46 @@
+class BookingError(Exception):
+    """Rezerwacja nie może zostać utworzona; komunikat jest dla użytkownika."""
+
+    message = "Nie można utworzyć rezerwacji."
+
+    def __init__(self, message=None):
+        super().__init__(message or self.message)
+
+
+class DateOutsideHorizon(BookingError):
+    pass
+
+
+class DateInPast(BookingError):
+    message = "Nie można rezerwować na dzień, który już minął."
+
+
+class InvalidArrivalTime(BookingError):
+    message = "Wybierz godzinę przyjścia z listy dostępnych godzin."
+
+
+class DeskOutOfOrder(BookingError):
+    message = "To stanowisko jest niedostępne z powodu usterki."
+
+
+class ConfirmationDeadlinePassed(BookingError):
+    message = "Termin potwierdzenia dla tej godziny przyjścia już minął. Wybierz późniejszą godzinę."
+
+
+class UserAlreadyHasReservation(BookingError):
+    """RB-01. Przechowuje istniejącą rezerwację, żeby zaproponować zamianę."""
+
+    def __init__(self, existing):
+        self.existing = existing
+        super().__init__(
+            f"Masz już rezerwację stanowiska {existing.desk} na ten dzień. "
+            "Możesz zamienić stanowisko."
+        )
+
+
+class DeskAlreadyTaken(BookingError):
+    message = "To stanowisko zostało właśnie zajęte. Wybierz inne z listy wolnych."
+
+
+class ReservationNotChangeable(BookingError):
+    message = "Tej rezerwacji nie można już zmienić."

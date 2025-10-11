@@ -1,0 +1,102 @@
+from urllib.parse import urlencode
+
+from django.conf import settings
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+from django.core.paginator import Paginator
+from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
+from django.views.decorators.http import require_POST
+
+from apps.core import clock
+from apps.desks.models import Desk, Zone
+from apps.desks.views import filter_by_zone
+
+from .exceptions import BookingError, UserAlreadyHasReservation
+from .forms import DayForm, ReservationForm
+from .selectors import free_desks, upcoming_reservations
+from .models import Reservation
+from .services import create_reservation, swap_desk
+
+
+@login_required
+def my_reservations(request):
+    reservations = upcoming_reservations(request.user, clock.today())
+    return render(
+        request, "reservations/my_reservations.html", {"reservations": reservations}
+    )
+
+
+@login_required
+def new_reservation(request):
+    """WF-01: wolne stanowiska na wybrany dzień i wybór godziny przyjścia."""
+    day_form = DayForm(request.GET or {"date": clock.today()})
+    day = day_form.cleaned_data["date"] if day_form.is_valid() else clock.today()
+    selected_zone = request.GET.get("zone", "")
+
+    desks = filter_by_zone(free_desks(day), selected_zone)
+    page = Paginator(desks, settings.DESKS_PAGE_SIZE).get_page(request.GET.get("page"))
+    return render(
+        request,
+        "reservations/new_reservation.html",
+        {
+            "day_form": day_form,
+            "day": day,
+            "page": page,
+            "zones": Zone.objects.all(),
+            "selected_zone": selected_zone,
+            "query": urlencode({"date": day.isoformat(), "zone": selected_zone}),
+            "reservation_form": ReservationForm(auto_id=False),
+        },
+    )
+
+
+@login_required
+@require_POST
+def create(request):
+    form = ReservationForm(request.POST)
+    if not form.is_valid():
+        messages.error(request, "Niepoprawne dane rezerwacji.")
+        return redirect("reservations:new")
+
+    data = form.cleaned_data
+    try:
+        reservation = create_reservation(
+            request.user, data["desk"], data["date"], data["arrival_time"]
+        )
+    except UserAlreadyHasReservation as error:
+        return render(
+            request,
+            "reservations/swap_offer.html",
+            {"existing": error.existing, "desk": data["desk"]},
+        )
+    except BookingError as error:
+        messages.error(request, str(error))
+        return redirect(
+            reverse("reservations:new") + "?" + urlencode({"date": data["date"]})
+        )
+
+    messages.success(
+        request,
+        f"Zarezerwowano stanowisko {reservation.desk} na "
+        f"{reservation.date:%d.%m.%Y}. Potwierdź obecność do "
+        f"{clock.localtime(reservation.confirmation_deadline):%H:%M}.",
+    )
+    return redirect("reservations:mine")
+
+
+@login_required
+@require_POST
+def swap(request, pk):
+    reservation = get_object_or_404(Reservation, pk=pk, user=request.user)
+    desk = get_object_or_404(Desk, code=request.POST.get("desk", ""))
+    try:
+        swap_desk(reservation, desk)
+    except BookingError as error:
+        messages.error(request, str(error))
+    else:
+        messages.success(
+            request,
+            f"Zamieniono stanowisko na {desk} na {reservation.date:%d.%m.%Y}.",
+        )
+    return redirect("reservations:mine")

@@ -4,4 +4,9 @@
 {% block content %}
   <h2>Witaj w {{ site_name }}</h2>
   <p>Zarezerwuj stanowisko w biurze na wybrany dzień.</p>
+  {% if user.is_authenticated %}
+    <p><a href="{% url 'reservations:new' %}">Znajdź wolne stanowisko</a></p>
+  {% else %}
+    <p><a href="{% url 'accounts:login' %}">Zaloguj się</a>, aby zarezerwować stanowisko.</p>
+  {% endif %}
 {% endblock %}

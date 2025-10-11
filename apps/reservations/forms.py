@@ -1,0 +1,40 @@
+import datetime
+
+from django import forms
+from django.conf import settings
+
+from apps.core import clock
+from apps.desks.models import Desk
+
+from .rules import arrival_time_choices, default_arrival_time
+
+
+def _time_choices():
+    return [(t.strftime("%H:%M"), t.strftime("%H:%M")) for t in arrival_time_choices()]
+
+
+class DayForm(forms.Form):
+    """Wybór dnia, dla którego pokazujemy wolne stanowiska."""
+
+    date = forms.DateField(label="Dzień", widget=forms.DateInput(attrs={"type": "date"}))
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        today = clock.today()
+        last_day = today + datetime.timedelta(days=settings.BOOKING_HORIZON_DAYS)
+        self.fields["date"].widget.attrs.update(
+            {"min": today.isoformat(), "max": last_day.isoformat()}
+        )
+
+
+class ReservationForm(forms.Form):
+    desk = forms.ModelChoiceField(
+        queryset=Desk.objects.all(), to_field_name="code", widget=forms.HiddenInput
+    )
+    date = forms.DateField(widget=forms.HiddenInput)
+    arrival_time = forms.TimeField(label="Godzina przyjścia", widget=forms.Select)
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["arrival_time"].widget.choices = _time_choices()
+        self.fields["arrival_time"].initial = default_arrival_time().strftime("%H:%M")

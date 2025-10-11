@@ -1,5 +1,6 @@
 """Operacje zmieniające rezerwacje. Widoki wołają tylko te funkcje."""
 
 from .booking import create_reservation, swap_desk
+from .check_in import check_in
 
-__all__ = ["create_reservation", "swap_desk"]
+__all__ = ["check_in", "create_reservation", "swap_desk"]

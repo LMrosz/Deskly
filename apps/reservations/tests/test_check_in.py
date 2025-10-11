@@ -1,0 +1,40 @@
+import datetime
+
+import pytest
+
+from apps.reservations.exceptions import NoReservationToday
+from apps.reservations.models import Reservation
+from apps.reservations.services import check_in
+
+from .factories import make_desk, make_reservation, make_user
+
+TEST_DAY = datetime.date(2026, 11, 17)
+
+
+@pytest.fixture
+def kasia_b12():
+    """P1 ma aktywną rezerwację B-12 na 17.11.2026, przyjście 9:30."""
+    return make_reservation(
+        user=make_user("p1"),
+        desk=make_desk("B-12"),
+        date=TEST_DAY,
+        arrival_time=datetime.time(9, 30),
+    )
+
+
+@pytest.mark.django_db
+def test_check_in_confirms_reservation_with_time(set_now, kasia_b12):
+    moment = set_now(2026, 11, 17, 9, 47)
+
+    reservation = check_in(kasia_b12.user, kasia_b12.desk)
+
+    assert reservation.status == Reservation.Status.CONFIRMED
+    assert reservation.checked_in_at == moment
+
+
+@pytest.mark.django_db
+def test_check_in_without_any_reservation_is_rejected(set_now):
+    set_now(2026, 11, 17, 9, 47)
+
+    with pytest.raises(NoReservationToday):
+        check_in(make_user(), make_desk())

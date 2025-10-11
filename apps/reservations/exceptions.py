@@ -44,3 +44,16 @@ class DeskAlreadyTaken(BookingError):
 
 class ReservationNotChangeable(BookingError):
     message = "Tej rezerwacji nie można już zmienić."
+
+
+class CheckInError(Exception):
+    """Nie można potwierdzić obecności; komunikat jest dla użytkownika."""
+
+    message = "Nie można potwierdzić obecności."
+
+    def __init__(self, message=None):
+        super().__init__(message or self.message)
+
+
+class NoReservationToday(CheckInError):
+    message = "Nie masz dziś rezerwacji stanowiska."

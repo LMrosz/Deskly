@@ -1,4 +1,4 @@
-"""Operacje zmieniające rezerwacje. Widoki wołają tylko te funkcje."""
+"""Tworzenie i zmiana rezerwacji (WF-01)."""
 
 import datetime
 
@@ -7,7 +7,7 @@ from django.db import IntegrityError, transaction
 
 from apps.core import clock
 
-from .exceptions import (
+from ..exceptions import (
     ConfirmationDeadlinePassed,
     DateInPast,
     DateOutsideHorizon,
@@ -17,8 +17,8 @@ from .exceptions import (
     ReservationNotChangeable,
     UserAlreadyHasReservation,
 )
-from .models import Reservation
-from .rules import is_valid_arrival_time
+from ..models import Reservation
+from ..rules import is_valid_arrival_time
 
 
 def create_reservation(user, desk, date, arrival_time):

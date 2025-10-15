@@ -2,7 +2,7 @@ import datetime
 
 import pytest
 
-from apps.reservations.exceptions import NoReservationToday
+from apps.reservations.exceptions import CheckInWrongDay, NoReservationToday
 from apps.reservations.models import Reservation
 from apps.reservations.services import check_in
 
@@ -38,3 +38,15 @@ def test_check_in_without_any_reservation_is_rejected(set_now):
 
     with pytest.raises(NoReservationToday):
         check_in(make_user(), make_desk())
+
+
+@pytest.mark.django_db
+def test_check_in_day_before_reservation_is_rejected(set_now, kasia_b12):
+    """Kryterium WF-02, wyjątek „zły dzień”."""
+    set_now(2026, 11, 16, 9, 47)
+
+    with pytest.raises(CheckInWrongDay, match="17.11.2026"):
+        check_in(kasia_b12.user, kasia_b12.desk)
+
+    kasia_b12.refresh_from_db()
+    assert kasia_b12.status == Reservation.Status.ACTIVE

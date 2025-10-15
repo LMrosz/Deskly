@@ -4,7 +4,7 @@ from django.db import transaction
 
 from apps.core import clock
 
-from ..exceptions import NoReservationToday
+from ..exceptions import CheckInWrongDay, NoReservationToday
 from ..models import Reservation
 
 
@@ -21,6 +21,17 @@ def check_in(user, desk):
             .first()
         )
         if reservation is None:
+            upcoming = (
+                Reservation.objects.filter(
+                    user=user,
+                    date__gt=clock.localtime(now).date(),
+                    status__in=Reservation.HOLDING_STATUSES,
+                )
+                .order_by("date")
+                .first()
+            )
+            if upcoming is not None:
+                raise CheckInWrongDay(upcoming)
             raise NoReservationToday
 
         reservation.status = Reservation.Status.CONFIRMED

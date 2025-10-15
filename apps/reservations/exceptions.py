@@ -57,3 +57,12 @@ class CheckInError(Exception):
 
 class NoReservationToday(CheckInError):
     message = "Nie masz dziś rezerwacji stanowiska."
+
+
+class CheckInWrongDay(CheckInError):
+    def __init__(self, reservation):
+        self.reservation = reservation
+        super().__init__(
+            "Check-in jest możliwy tylko w dniu rezerwacji "
+            f"({reservation.date:%d.%m.%Y})."
+        )

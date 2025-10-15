@@ -66,3 +66,8 @@ class CheckInWrongDay(CheckInError):
             "Check-in jest możliwy tylko w dniu rezerwacji "
             f"({reservation.date:%d.%m.%Y})."
         )
+
+
+class CheckInTooEarly(CheckInError):
+    def __init__(self, opens_at):
+        super().__init__(f"Check-in będzie możliwy od {opens_at:%H:%M}.")

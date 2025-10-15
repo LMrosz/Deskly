@@ -2,7 +2,11 @@ import datetime
 
 import pytest
 
-from apps.reservations.exceptions import CheckInWrongDay, NoReservationToday
+from apps.reservations.exceptions import (
+    CheckInTooEarly,
+    CheckInWrongDay,
+    NoReservationToday,
+)
 from apps.reservations.models import Reservation
 from apps.reservations.services import check_in
 
@@ -50,3 +54,18 @@ def test_check_in_day_before_reservation_is_rejected(set_now, kasia_b12):
 
     kasia_b12.refresh_from_db()
     assert kasia_b12.status == Reservation.Status.ACTIVE
+
+
+@pytest.mark.django_db
+def test_check_in_before_opening_hour_is_rejected(set_now, kasia_b12):
+    set_now(2026, 11, 17, 6, 59)
+
+    with pytest.raises(CheckInTooEarly, match="07:00"):
+        check_in(kasia_b12.user, kasia_b12.desk)
+
+
+@pytest.mark.django_db
+def test_check_in_at_opening_hour_is_accepted(set_now, kasia_b12):
+    set_now(2026, 11, 17, 7, 0)
+
+    assert check_in(kasia_b12.user, kasia_b12.desk).checked_in_at is not None

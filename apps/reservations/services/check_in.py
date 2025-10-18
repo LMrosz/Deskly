@@ -4,7 +4,12 @@ from django.db import transaction
 
 from apps.core import clock
 
-from ..exceptions import CheckInTooEarly, CheckInWrongDay, NoReservationToday
+from ..exceptions import (
+    CheckInTooEarly,
+    CheckInTooLate,
+    CheckInWrongDay,
+    NoReservationToday,
+)
 from ..models import Reservation
 from ..rules import check_in_opens_at
 
@@ -22,6 +27,13 @@ def check_in(user, desk):
             .first()
         )
         if reservation is None:
+            released = Reservation.objects.filter(
+                user=user,
+                date=clock.localtime(now).date(),
+                status=Reservation.Status.RELEASED,
+            ).first()
+            if released is not None:
+                raise CheckInTooLate(released)
             upcoming = (
                 Reservation.objects.filter(
                     user=user,
@@ -38,6 +50,9 @@ def check_in(user, desk):
         opens_at = check_in_opens_at(reservation.date)
         if clock.localtime(now).replace(tzinfo=None) < opens_at:
             raise CheckInTooEarly(opens_at)
+        # RB-04: najpóźniej w chwili poprzedzającej termin potwierdzenia.
+        if now >= reservation.confirmation_deadline:
+            raise CheckInTooLate(reservation)
 
         reservation.status = Reservation.Status.CONFIRMED
         reservation.checked_in_at = now

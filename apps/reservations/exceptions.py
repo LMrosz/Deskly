@@ -71,3 +71,18 @@ class CheckInWrongDay(CheckInError):
 class CheckInTooEarly(CheckInError):
     def __init__(self, opens_at):
         super().__init__(f"Check-in będzie możliwy od {opens_at:%H:%M}.")
+
+
+class CheckInTooLate(CheckInError):
+    """Termin potwierdzenia minął – rezerwacja jest (lub zaraz będzie) zwolniona."""
+
+    def __init__(self, reservation):
+        from django.utils import timezone
+
+        self.reservation = reservation
+        deadline = timezone.localtime(reservation.confirmation_deadline)
+        super().__init__(
+            f"Twoja rezerwacja stanowiska {reservation.desk} została zwolniona "
+            f"o {deadline:%H:%M}, bo nie potwierdzono obecności. "
+            "Wybierz wolne stanowisko."
+        )

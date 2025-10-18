@@ -4,6 +4,7 @@ import pytest
 
 from apps.reservations.exceptions import (
     CheckInTooEarly,
+    CheckInTooLate,
     CheckInWrongDay,
     NoReservationToday,
 )
@@ -69,3 +70,32 @@ def test_check_in_at_opening_hour_is_accepted(set_now, kasia_b12):
     set_now(2026, 11, 17, 7, 0)
 
     assert check_in(kasia_b12.user, kasia_b12.desk).checked_in_at is not None
+
+
+@pytest.mark.django_db
+def test_check_in_one_second_before_deadline_is_accepted(set_now, kasia_b12):
+    """Kryterium WF-02, przypadek graniczny: 10:29:59 przyjęty."""
+    set_now(2026, 11, 17, 10, 29, 59)
+
+    assert check_in(kasia_b12.user, kasia_b12.desk).status == Reservation.Status.CONFIRMED
+
+
+@pytest.mark.django_db
+def test_check_in_at_deadline_is_rejected(set_now, kasia_b12):
+    """Kryterium WF-02, przypadek graniczny: 10:30:00 już nie."""
+    set_now(2026, 11, 17, 10, 30, 0)
+
+    with pytest.raises(CheckInTooLate, match="10:30"):
+        check_in(kasia_b12.user, kasia_b12.desk)
+
+
+@pytest.mark.django_db
+def test_check_in_after_release_is_rejected(set_now, kasia_b12):
+    """Kryterium WF-02, wyjątek „po zwolnieniu”."""
+    kasia_b12.status = Reservation.Status.RELEASED
+    kasia_b12.save()
+    make_reservation(user=make_user("p2"), desk=kasia_b12.desk, date=TEST_DAY)
+    set_now(2026, 11, 17, 10, 35)
+
+    with pytest.raises(CheckInTooLate, match="zwolniona o 10:30"):
+        check_in(kasia_b12.user, kasia_b12.desk)

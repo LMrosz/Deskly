@@ -3,6 +3,7 @@ import datetime
 import pytest
 
 from apps.reservations.exceptions import (
+    AlreadyCheckedIn,
     CheckInTooEarly,
     CheckInTooLate,
     CheckInWrongDay,
@@ -114,3 +115,13 @@ def test_scanning_other_desk_does_not_confirm(set_now, kasia_b12):
     kasia_b12.refresh_from_db()
     assert error.value.scanned_desk == b14
     assert kasia_b12.status == Reservation.Status.ACTIVE
+
+
+@pytest.mark.django_db
+def test_second_scan_reports_earlier_check_in(set_now, kasia_b12):
+    set_now(2026, 11, 17, 9, 47)
+    check_in(kasia_b12.user, kasia_b12.desk)
+    set_now(2026, 11, 17, 11, 0)
+
+    with pytest.raises(AlreadyCheckedIn, match="09:47"):
+        check_in(kasia_b12.user, kasia_b12.desk)

@@ -98,3 +98,14 @@ class WrongDeskScanned(CheckInError):
             f"Twoja rezerwacja dotyczy stanowiska {reservation.desk}, "
             f"a zeskanowano {scanned_desk}."
         )
+
+
+class AlreadyCheckedIn(CheckInError):
+    def __init__(self, reservation):
+        from django.utils import timezone
+
+        self.reservation = reservation
+        super().__init__(
+            f"Obecność przy stanowisku {reservation.desk} potwierdzono już o "
+            f"{timezone.localtime(reservation.checked_in_at):%H:%M}."
+        )

@@ -5,6 +5,7 @@ from django.db import transaction
 from apps.core import clock
 
 from ..exceptions import (
+    AlreadyCheckedIn,
     CheckInTooEarly,
     CheckInTooLate,
     CheckInWrongDay,
@@ -47,6 +48,8 @@ def check_in(user, desk):
             if upcoming is not None:
                 raise CheckInWrongDay(upcoming)
             raise NoReservationToday
+        if reservation.status == Reservation.Status.CONFIRMED:
+            raise AlreadyCheckedIn(reservation)
 
         opens_at = check_in_opens_at(reservation.date)
         if clock.localtime(now).replace(tzinfo=None) < opens_at:

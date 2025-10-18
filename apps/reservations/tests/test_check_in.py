@@ -11,7 +11,8 @@ from apps.reservations.exceptions import (
     WrongDeskScanned,
 )
 from apps.reservations.models import Reservation
-from apps.reservations.services import check_in
+from apps.reservations.exceptions import DeskAlreadyTaken
+from apps.reservations.services import check_in, move_and_check_in
 
 from .factories import make_desk, make_reservation, make_user
 
@@ -125,3 +126,28 @@ def test_second_scan_reports_earlier_check_in(set_now, kasia_b12):
 
     with pytest.raises(AlreadyCheckedIn, match="09:47"):
         check_in(kasia_b12.user, kasia_b12.desk)
+
+
+@pytest.mark.django_db
+def test_move_and_check_in_moves_reservation_to_scanned_desk(set_now, kasia_b12):
+    b14 = make_desk("B-14")
+    set_now(2026, 11, 17, 9, 40)
+
+    reservation = move_and_check_in(kasia_b12, b14)
+
+    assert reservation.desk == b14
+    assert reservation.status == Reservation.Status.CONFIRMED
+
+
+@pytest.mark.django_db
+def test_move_to_taken_desk_keeps_original_reservation(set_now, kasia_b12):
+    b14 = make_desk("B-14")
+    make_reservation(user=make_user("p2"), desk=b14, date=TEST_DAY)
+    set_now(2026, 11, 17, 9, 40)
+
+    with pytest.raises(DeskAlreadyTaken):
+        move_and_check_in(kasia_b12, b14)
+
+    kasia_b12.refresh_from_db()
+    assert kasia_b12.desk.code == "B-12"
+    assert kasia_b12.status == Reservation.Status.ACTIVE

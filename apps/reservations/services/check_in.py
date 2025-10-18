@@ -14,6 +14,7 @@ from ..exceptions import (
 )
 from ..models import Reservation
 from ..rules import check_in_opens_at
+from .booking import swap_desk
 
 
 def check_in(user, desk):
@@ -64,3 +65,13 @@ def check_in(user, desk):
         reservation.checked_in_at = now
         reservation.save(update_fields=["status", "checked_in_at"])
     return reservation
+
+
+def move_and_check_in(reservation, desk):
+    """Przenosi dzisiejszą rezerwację na zeskanowane stanowisko i potwierdza obecność.
+
+    Wywoływane dopiero po zgodzie pracownika (kryterium WF-02, „inne stanowisko”).
+    """
+    with transaction.atomic():
+        swap_desk(reservation, desk)
+        return check_in(reservation.user, desk)

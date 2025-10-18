@@ -7,6 +7,7 @@ from apps.reservations.exceptions import (
     CheckInTooLate,
     CheckInWrongDay,
     NoReservationToday,
+    WrongDeskScanned,
 )
 from apps.reservations.models import Reservation
 from apps.reservations.services import check_in
@@ -99,3 +100,17 @@ def test_check_in_after_release_is_rejected(set_now, kasia_b12):
 
     with pytest.raises(CheckInTooLate, match="zwolniona o 10:30"):
         check_in(kasia_b12.user, kasia_b12.desk)
+
+
+@pytest.mark.django_db
+def test_scanning_other_desk_does_not_confirm(set_now, kasia_b12):
+    """Kryterium WF-02, wyjątek „inne stanowisko”."""
+    b14 = make_desk("B-14")
+    set_now(2026, 11, 17, 9, 40)
+
+    with pytest.raises(WrongDeskScanned, match="B-12") as error:
+        check_in(kasia_b12.user, b14)
+
+    kasia_b12.refresh_from_db()
+    assert error.value.scanned_desk == b14
+    assert kasia_b12.status == Reservation.Status.ACTIVE

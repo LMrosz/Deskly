@@ -86,3 +86,15 @@ class CheckInTooLate(CheckInError):
             f"o {deadline:%H:%M}, bo nie potwierdzono obecności. "
             "Wybierz wolne stanowisko."
         )
+
+
+class WrongDeskScanned(CheckInError):
+    """Zeskanowano inne stanowisko niż zarezerwowane – można zaproponować przeniesienie."""
+
+    def __init__(self, reservation, scanned_desk):
+        self.reservation = reservation
+        self.scanned_desk = scanned_desk
+        super().__init__(
+            f"Twoja rezerwacja dotyczy stanowiska {reservation.desk}, "
+            f"a zeskanowano {scanned_desk}."
+        )

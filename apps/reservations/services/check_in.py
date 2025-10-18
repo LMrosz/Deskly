@@ -9,6 +9,7 @@ from ..exceptions import (
     CheckInTooLate,
     CheckInWrongDay,
     NoReservationToday,
+    WrongDeskScanned,
 )
 from ..models import Reservation
 from ..rules import check_in_opens_at
@@ -53,6 +54,8 @@ def check_in(user, desk):
         # RB-04: najpóźniej w chwili poprzedzającej termin potwierdzenia.
         if now >= reservation.confirmation_deadline:
             raise CheckInTooLate(reservation)
+        if reservation.desk_id != desk.pk:
+            raise WrongDeskScanned(reservation, desk)
 
         reservation.status = Reservation.Status.CONFIRMED
         reservation.checked_in_at = now

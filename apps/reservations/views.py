@@ -12,11 +12,11 @@ from apps.core import clock
 from apps.desks.models import Desk, Zone
 from apps.desks.views import filter_by_zone
 
-from .exceptions import BookingError, UserAlreadyHasReservation
+from .exceptions import BookingError, CheckInError, UserAlreadyHasReservation
 from .forms import DayForm, ReservationForm
 from .selectors import free_desks, upcoming_reservations
 from .models import Reservation
-from .services import create_reservation, swap_desk
+from .services import check_in, create_reservation, swap_desk
 
 
 @login_required
@@ -98,5 +98,30 @@ def swap(request, pk):
         messages.success(
             request,
             f"Zamieniono stanowisko na {desk} na {reservation.date:%d.%m.%Y}.",
+        )
+    return redirect("reservations:mine")
+
+
+@login_required
+def scan(request, token):
+    """Strona otwierana po zeskanowaniu kodu QR stanowiska."""
+    desk = get_object_or_404(Desk.objects.select_related("zone"), qr_token=token)
+    return render(request, "reservations/scan.html", {"desk": desk})
+
+
+@login_required
+@require_POST
+def check_in_view(request, token):
+    """WF-02: potwierdzenie obecności po zeskanowaniu kodu QR stanowiska."""
+    desk = get_object_or_404(Desk, qr_token=token)
+    try:
+        reservation = check_in(request.user, desk)
+    except CheckInError as error:
+        messages.error(request, str(error))
+    else:
+        messages.success(
+            request,
+            f"Potwierdzono obecność przy stanowisku {reservation.desk} o "
+            f"{clock.localtime(reservation.checked_in_at):%H:%M}. Miłej pracy!",
         )
     return redirect("reservations:mine")

@@ -9,4 +9,5 @@ urlpatterns = [
     path("new/", views.new_reservation, name="new"),
     path("create/", views.create, name="create"),
     path("<int:pk>/swap/", views.swap, name="swap"),
+    path("check-in/<uuid:token>/", views.check_in_view, name="check_in"),
 ]

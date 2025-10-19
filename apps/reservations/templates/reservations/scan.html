@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Stanowisko {{ desk.code }} – {{ site_name }}{% endblock %}
+
+{% block content %}
+  <h2>Stanowisko {{ desk.code }}</h2>
+  {% if desk.zone %}<p>{{ desk.zone }}</p>{% endif %}
+  <form method="post" action="{% url 'reservations:check_in' desk.qr_token %}">
+    {% csrf_token %}
+    <button type="submit">Potwierdzam obecność</button>
+  </form>
+{% endblock %}

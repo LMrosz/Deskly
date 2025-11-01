@@ -67,3 +67,46 @@ def test_check_in_rejects_get(employee_client):
     )
 
     assert response.status_code == 405
+
+
+@pytest.mark.django_db
+def test_scanning_other_free_desk_offers_move(employee_client, my_b12, set_now):
+    b14 = make_desk("B-14")
+    set_now(2026, 11, 17, 9, 40)
+
+    response = employee_client.post(check_in_url(b14))
+
+    content = response.content.decode()
+    my_b12.refresh_from_db()
+    assert "Przenieś rezerwację na B-14" in content
+    assert my_b12.status == Reservation.Status.ACTIVE
+    assert my_b12.desk.code == "B-12"
+
+
+@pytest.mark.django_db
+def test_accepting_move_checks_in_at_scanned_desk(employee_client, my_b12, set_now):
+    b14 = make_desk("B-14")
+    set_now(2026, 11, 17, 9, 40)
+
+    employee_client.post(reverse("reservations:move_and_check_in", args=[b14.qr_token]))
+
+    my_b12.refresh_from_db()
+    assert my_b12.desk == b14
+    assert my_b12.status == Reservation.Status.CONFIRMED
+
+
+@pytest.mark.django_db
+def test_scanning_other_taken_desk_does_not_offer_move(
+    employee_client, my_b12, set_now
+):
+    from .factories import make_user
+
+    b14 = make_desk("B-14")
+    make_reservation(user=make_user("p2"), desk=b14, date=TEST_DAY)
+    set_now(2026, 11, 17, 9, 40)
+
+    response = employee_client.post(check_in_url(b14))
+
+    content = response.content.decode()
+    assert "Przenieś rezerwację" not in content
+    assert "jest zajęte" in content

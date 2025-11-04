@@ -124,3 +124,14 @@ def test_late_scan_shows_release_and_free_desks(employee_client, my_b12, set_now
     assert "zwolniona o 10:30" in content
     assert "Wolne stanowiska" in content
     assert "<strong>B-14</strong>" in content
+
+
+@pytest.mark.django_db
+def test_my_reservations_shows_check_in_time(employee_client, my_b12, set_now):
+    set_now(2026, 11, 17, 9, 47)
+    employee_client.post(check_in_url(my_b12.desk))
+
+    response = employee_client.get(reverse("reservations:mine"))
+
+    assert "potwierdzona" in response.content.decode()
+    assert "(09:47)" in response.content.decode()

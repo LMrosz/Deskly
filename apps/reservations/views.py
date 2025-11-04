@@ -134,6 +134,14 @@ def check_in_view(request, token):
                 .exists(),
             },
         )
+    except CheckInTooLate as error:
+        # Kryterium WF-02: po zwolnieniu pokazujemy listę wolnych stanowisk.
+        messages.error(request, str(error))
+        return redirect(
+            reverse("reservations:new")
+            + "?"
+            + urlencode({"date": error.reservation.date.isoformat()})
+        )
     except CheckInError as error:
         messages.error(request, str(error))
     else:

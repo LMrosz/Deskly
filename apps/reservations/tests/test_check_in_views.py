@@ -110,3 +110,17 @@ def test_scanning_other_taken_desk_does_not_offer_move(
     content = response.content.decode()
     assert "Przenieś rezerwację" not in content
     assert "jest zajęte" in content
+
+
+@pytest.mark.django_db
+def test_late_scan_shows_release_and_free_desks(employee_client, my_b12, set_now):
+    """Kryterium WF-02, wyjątek „po zwolnieniu”."""
+    make_desk("B-14")
+    set_now(2026, 11, 17, 10, 35)
+
+    response = employee_client.post(check_in_url(my_b12.desk), follow=True)
+
+    content = response.content.decode()
+    assert "zwolniona o 10:30" in content
+    assert "Wolne stanowiska" in content
+    assert "<strong>B-14</strong>" in content

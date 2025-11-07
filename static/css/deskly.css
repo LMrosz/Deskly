@@ -818,6 +818,22 @@ body > header.nav-open .nav-toggle-bars::after {
   box-shadow: 0 8px 24px rgba(16, 24, 40, 0.12);
 }
 
+/* Odliczanie do terminu potwierdzenia */
+.countdown {
+  display: block;
+  font-size: 0.8rem;
+  color: #5b6676;
+}
+
+.countdown.is-soon {
+  color: #7a4b00;
+  font-weight: 600;
+}
+
+.countdown.is-over {
+  color: #9b1c1c;
+}
+
 /* Logo obok nazwy aplikacji */
 body > header h1 a::before {
   content: "";

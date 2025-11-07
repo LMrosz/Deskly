@@ -20,7 +20,7 @@
           <td>{{ reservation.date|date:"D, d.m.Y" }}</td>
           <td>{{ reservation.desk.code }}</td>
           <td>{{ reservation.arrival_time|time:"H:i" }}</td>
-          <td>{{ reservation.confirmation_deadline|time:"H:i" }}</td>
+          <td{% if reservation.status == "active" %} data-deadline="{{ reservation.confirmation_deadline|date:'c' }}"{% endif %}>{{ reservation.confirmation_deadline|time:"H:i" }}</td>
           <td>
             <span class="badge badge-{{ reservation.status }}">{{ reservation.get_status_display }}</span>
             {% if reservation.checked_in_at %}({{ reservation.checked_in_at|time:"H:i" }}){% endif %}

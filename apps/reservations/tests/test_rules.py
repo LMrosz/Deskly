@@ -37,3 +37,15 @@ def test_arrival_time_range_is_configurable(settings):
         datetime.time(9, 30),
         datetime.time(10, 0),
     ]
+
+
+def test_check_in_opens_at_seven_on_reservation_day():
+    opens = rules.check_in_opens_at(datetime.date(2026, 11, 17))
+
+    assert opens == datetime.datetime(2026, 11, 17, 7, 0)
+
+
+def test_check_in_opening_is_configurable(settings):
+    settings.CHECK_IN_EARLIEST = "06:30"
+
+    assert rules.check_in_opens_at(datetime.date(2026, 11, 17)).time() == datetime.time(6, 30)

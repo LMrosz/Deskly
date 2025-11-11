@@ -807,6 +807,33 @@ body > header.nav-open .nav-toggle-bars::after {
   }
 }
 
+/* Strona po zeskanowaniu kodu: jeden duży przycisk, wygodny na telefonie */
+.button-large {
+  width: 100%;
+  max-width: 24rem;
+  padding: 1rem 1.5rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  border-radius: calc(8px * 1.5);
+  box-shadow: 0 8px 24px rgba(16, 24, 40, 0.12);
+}
+
+/* Odliczanie do terminu potwierdzenia */
+.countdown {
+  display: block;
+  font-size: 0.8rem;
+  color: #5b6676;
+}
+
+.countdown.is-soon {
+  color: #7a4b00;
+  font-weight: 600;
+}
+
+.countdown.is-over {
+  color: #9b1c1c;
+}
+
 /* Logo obok nazwy aplikacji */
 body > header h1 a::before {
   content: "";

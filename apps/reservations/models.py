@@ -43,6 +43,7 @@ class Reservation(models.Model):
         choices=Status.choices,
         default=Status.ACTIVE,
     )
+    checked_in_at = models.DateTimeField("potwierdzono obecność", null=True, blank=True)
     created_at = models.DateTimeField("utworzono", auto_now_add=True)
 
     class Meta:

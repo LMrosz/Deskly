@@ -12,3 +12,13 @@ odtwarzają scenariusze z analizy z dokładnymi godzinami.
 | równoczesna rezerwacja | obsługa `IntegrityError` w `create_reservation` | `test_concurrent_booking_creates_exactly_one_reservation` |
 
 Plik: `apps/reservations/tests/test_acceptance_wf01.py`.
+
+## WF-02 Potwierdzenie obecności
+
+| Reguła | Gdzie | Test |
+|---|---|---|
+| RB-03 termin = przyjście + karencja | `Reservation.confirmation_deadline` | `test_boundary_10_29_59_accepted`, `test_boundary_10_30_00_rejected` |
+| RB-04 check-in od godziny otwarcia, tylko w dniu rezerwacji | `services/check_in.py` | `test_exception_wrong_day` |
+| skan innego stanowiska | `move_and_check_in` | `test_exception_other_desk_b14` |
+
+Plik: `apps/reservations/tests/test_acceptance_wf02.py`.

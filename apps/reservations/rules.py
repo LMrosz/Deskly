@@ -32,3 +32,8 @@ def arrival_time_choices():
 
 def is_valid_arrival_time(value):
     return value in arrival_time_choices()
+
+
+def check_in_opens_at(date):
+    """RB-04: check-in możliwy od tej chwili w dniu rezerwacji."""
+    return datetime.datetime.combine(date, _parse_time(settings.CHECK_IN_EARLIEST))

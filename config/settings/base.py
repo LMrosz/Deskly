@@ -173,3 +173,6 @@ GRACE_PERIOD_MINUTES = int(os.environ.get('DESKLY_GRACE_PERIOD_MINUTES', '60'))
 
 # Horyzont rezerwacji w dniach kalendarzowych, włącznie (RB-02).
 BOOKING_HORIZON_DAYS = int(os.environ.get('DESKLY_BOOKING_HORIZON_DAYS', '14'))
+
+# Najwcześniejsza godzina check-in w dniu rezerwacji (RB-04).
+CHECK_IN_EARLIEST = os.environ.get('DESKLY_CHECK_IN_EARLIEST', '07:00')

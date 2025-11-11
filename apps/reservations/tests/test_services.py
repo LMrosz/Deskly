@@ -125,7 +125,7 @@ def test_simultaneous_booking_of_same_desk_creates_one_reservation(
     day = datetime.date(2026, 11, 17)
     create_reservation(make_user("p1"), desk, day, NINE_THIRTY)
     monkeypatch.setattr(
-        "apps.reservations.services._holding_reservation", lambda **kwargs: None
+        "apps.reservations.services.booking._holding_reservation", lambda **kwargs: None
     )
 
     with pytest.raises(DeskAlreadyTaken):

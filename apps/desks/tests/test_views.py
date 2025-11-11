@@ -123,13 +123,13 @@ def test_desk_detail_requires_login(client):
 
 
 @pytest.mark.django_db
-def test_scanning_qr_code_opens_desk(employee_client):
+def test_scanning_qr_code_opens_check_in_page(employee_client):
     desk = Desk.objects.create(code="B-12")
 
     response = employee_client.get(desk.get_scan_url())
 
-    assert response.status_code == 302
-    assert response.url == desk.get_absolute_url()
+    assert response.status_code == 200
+    assert "B-12" in response.content.decode()
 
 
 @pytest.mark.django_db

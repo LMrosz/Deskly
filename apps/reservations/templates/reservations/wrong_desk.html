@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Inne stanowisko – {{ site_name }}{% endblock %}
+
+{% block content %}
+  <h2>To nie jest Twoje stanowisko</h2>
+  <p>
+    Twoja dzisiejsza rezerwacja dotyczy stanowiska
+    <strong>{{ reservation.desk.code }}</strong>,
+    a zeskanowano kod stanowiska <strong>{{ desk.code }}</strong>.
+  </p>
+  {% if desk_is_free %}
+    <form method="post" action="{% url 'reservations:move_and_check_in' desk.qr_token %}">
+      {% csrf_token %}
+      <button type="submit">Przenieś rezerwację na {{ desk.code }} i potwierdź obecność</button>
+    </form>
+  {% else %}
+    <p>Stanowisko {{ desk.code }} jest zajęte. Usiądź przy {{ reservation.desk.code }}.</p>
+  {% endif %}
+  <p><a href="{% url 'reservations:mine' %}">Nie zmieniaj rezerwacji</a></p>
+{% endblock %}

@@ -128,3 +128,55 @@ Deskly.ready(function () {
   });
   header.insertBefore(toggle, nav);
 });
+
+/* Odliczanie do terminu potwierdzenia obecności: <span data-deadline="ISO 8601">. */
+Deskly.ready(function () {
+  "use strict";
+
+  var SOON_MINUTES = 30;
+  var items = document.querySelectorAll("[data-deadline]");
+  if (!items.length) {
+    return;
+  }
+
+  function label(minutes) {
+    if (minutes <= 0) {
+      return Deskly.text({ pl: "termin minął", en: "deadline passed" });
+    }
+    if (minutes < 60) {
+      return Deskly.text({ pl: "zostało " + minutes + " min", en: minutes + " min left" });
+    }
+    var hours = Math.floor(minutes / 60);
+    if (hours < 24) {
+      return Deskly.text({
+        pl: "zostało " + hours + " h " + (minutes % 60) + " min",
+        en: hours + " h " + (minutes % 60) + " min left"
+      });
+    }
+    return "";
+  }
+
+  function update() {
+    var now = Date.now();
+    items.forEach(function (item) {
+      var deadline = Date.parse(item.dataset.deadline);
+      if (isNaN(deadline)) {
+        return;
+      }
+      var output = item.querySelector(".countdown");
+      if (!output) {
+        output = document.createElement("small");
+        output.className = "countdown";
+        output.setAttribute("aria-live", "polite");
+        item.appendChild(output);
+      }
+      var minutes = Math.ceil((deadline - now) / 60000);
+      output.textContent = label(minutes);
+      output.classList.toggle("is-soon", minutes > 0 && minutes <= SOON_MINUTES);
+      output.classList.toggle("is-over", minutes <= 0);
+    });
+  }
+
+  update();
+  window.setInterval(update, 30000);
+});

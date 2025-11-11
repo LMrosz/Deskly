@@ -37,6 +37,9 @@ class Reservation(models.Model):
     )
     date = models.DateField("dzień")
     arrival_time = models.TimeField("godzina przyjścia", default=default_arrival_time)
+    # Zapisany w bazie, bo może zostać przesunięty po awarii (RB-09), a zadanie
+    # zwalniające wyszukuje po nim przeterminowane rezerwacje.
+    confirmation_deadline = models.DateTimeField("termin potwierdzenia")
     status = models.CharField(
         "status",
         max_length=30,
@@ -65,6 +68,10 @@ class Reservation(models.Model):
         ]
         indexes = [
             models.Index(fields=["date", "status"], name="reservation_date_status_idx"),
+            models.Index(
+                fields=["status", "confirmation_deadline"],
+                name="reservation_deadline_idx",
+            ),
         ]
         verbose_name = "rezerwacja"
         verbose_name_plural = "rezerwacje"
@@ -74,10 +81,14 @@ class Reservation(models.Model):
         """Godzina przyjścia jako konkretna chwila w strefie czasowej biura."""
         return timezone.make_aware(datetime.datetime.combine(self.date, self.arrival_time))
 
-    @property
-    def confirmation_deadline(self):
+    def default_confirmation_deadline(self):
         """RB-03: termin potwierdzenia = godzina przyjścia + karencja."""
         return self.arrival_at + datetime.timedelta(minutes=settings.GRACE_PERIOD_MINUTES)
+
+    def save(self, *args, **kwargs):
+        if self.confirmation_deadline is None:
+            self.confirmation_deadline = self.default_confirmation_deadline()
+        super().save(*args, **kwargs)
 
     @property
     def holds_desk(self):

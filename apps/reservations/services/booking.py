@@ -29,6 +29,7 @@ def create_reservation(user, desk, date, arrival_time):
         raise DeskOutOfOrder
 
     reservation = Reservation(user=user, desk=desk, date=date, arrival_time=arrival_time)
+    reservation.confirmation_deadline = reservation.default_confirmation_deadline()
     if reservation.confirmation_deadline <= clock.now():
         raise ConfirmationDeadlinePassed
 

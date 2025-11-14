@@ -73,3 +73,17 @@ def test_release_handles_many_reservations_at_once(set_now):
 
     assert len(release_overdue_reservations()) == 50
     assert Reservation.objects.filter(status=Reservation.Status.RELEASED).count() == 50
+
+
+@pytest.mark.django_db
+def test_management_command_releases_overdue(set_now, nine_o_clock):
+    from io import StringIO
+
+    from django.core.management import call_command
+
+    set_now(2026, 11, 17, 10, 1)
+    out = StringIO()
+
+    call_command("release_overdue_reservations", stdout=out)
+
+    assert "Zwolniono rezerwacji: 1" in out.getvalue()

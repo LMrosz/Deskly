@@ -87,3 +87,12 @@ def test_management_command_releases_overdue(set_now, nine_o_clock):
     call_command("release_overdue_reservations", stdout=out)
 
     assert "Zwolniono rezerwacji: 1" in out.getvalue()
+
+
+@pytest.mark.django_db
+def test_celery_task_releases_overdue(set_now, nine_o_clock):
+    from apps.reservations.tasks import release_overdue_reservations_task
+
+    set_now(2026, 11, 17, 10, 1)
+
+    assert release_overdue_reservations_task.delay().get() == 1

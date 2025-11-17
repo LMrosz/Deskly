@@ -181,3 +181,10 @@ CHECK_IN_EARLIEST = os.environ.get('DESKLY_CHECK_IN_EARLIEST', '07:00')
 CELERY_BROKER_URL = os.environ.get('CELERY_BROKER_URL', 'redis://localhost:6379/0')
 CELERY_TIMEZONE = TIME_ZONE
 CELERY_TASK_TIME_LIMIT = 60
+CELERY_BEAT_SCHEDULE = {
+    # RB-05: zwolnienie najpóźniej w ciągu 1 minuty po terminie potwierdzenia.
+    'release-overdue-reservations': {
+        'task': 'apps.reservations.tasks.release_overdue_reservations_task',
+        'schedule': 60.0,
+    },
+}

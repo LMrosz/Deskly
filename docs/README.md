@@ -11,6 +11,7 @@ Opis działania i budowy aplikacji. Instrukcja uruchomienia jest w [README](../R
 - [Rezerwacje](reservations.md)
 - [Potwierdzenie obecności (check-in)](check-in.md)
 - [Kody QR stanowisk](qr-codes.md)
+- [Zadania w tle](background-jobs.md)
 - [Interfejs](frontend.md)
 
 ## Decyzje architektoniczne (ADR)

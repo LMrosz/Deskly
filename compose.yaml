@@ -42,6 +42,10 @@ services:
 
   web:
     <<: *app
+    environment:
+      POSTGRES_HOST: db
+      CELERY_BROKER_URL: redis://redis:6379/0
+      RUN_MIGRATIONS: "1"
     ports:
       - "8000:8000"
 

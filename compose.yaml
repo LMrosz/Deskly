@@ -9,6 +9,7 @@ x-app: &app
   environment:
     POSTGRES_HOST: db
     CELERY_BROKER_URL: redis://redis:6379/0
+    EMAIL_HOST: mailpit
   volumes:
     - .:/app
   depends_on:
@@ -40,11 +41,17 @@ services:
       timeout: 5s
       retries: 10
 
+  mailpit:
+    image: axllent/mailpit:v1.21
+    ports:
+      - "8025:8025"
+
   web:
     <<: *app
     environment:
       POSTGRES_HOST: db
       CELERY_BROKER_URL: redis://redis:6379/0
+      EMAIL_HOST: mailpit
       RUN_MIGRATIONS: "1"
     ports:
       - "8000:8000"

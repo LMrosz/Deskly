@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     'apps.desks',
     'apps.accounts',
     'apps.reservations',
+    'apps.notifications',
 ]
 
 MIDDLEWARE = [

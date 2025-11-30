@@ -1,0 +1,7 @@
+Cześć {{ user.first_name|default:user.username }},
+
+Twoja rezerwacja stanowiska {{ reservation.desk.code }} na {{ reservation.date|date:"d.m.Y" }}
+została zwolniona automatycznie o {{ deadline|time:"H:i" }}, ponieważ nie potwierdzono obecności.
+
+Stanowisko jest teraz dostępne dla innych. Jeśli nadal potrzebujesz miejsca,
+możesz zarezerwować wolne stanowisko w aplikacji {{ site_name }}.

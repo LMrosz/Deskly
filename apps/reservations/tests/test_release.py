@@ -96,3 +96,23 @@ def test_celery_task_releases_overdue(set_now, nine_o_clock):
     set_now(2026, 11, 17, 10, 1)
 
     assert release_overdue_reservations_task.delay().get() == 1
+
+
+@pytest.mark.django_db
+def test_release_task_notifies_owner(set_now):
+    from django.core import mail
+
+    from apps.reservations.tasks import release_overdue_reservations_task
+
+    make_reservation(
+        user=make_user("p1", email="kasia@example.com"),
+        desk=make_desk("B-12"),
+        date=TEST_DAY,
+        arrival_time=datetime.time(9, 0),
+    )
+    set_now(2026, 11, 17, 10, 0)
+
+    release_overdue_reservations_task.delay()
+
+    assert len(mail.outbox) == 1
+    assert "zwolniona" in mail.outbox[0].subject

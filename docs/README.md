@@ -12,6 +12,7 @@ Opis działania i budowy aplikacji. Instrukcja uruchomienia jest w [README](../R
 - [Potwierdzenie obecności (check-in)](check-in.md)
 - [Kody QR stanowisk](qr-codes.md)
 - [Zadania w tle](background-jobs.md)
+- [Powiadomienia e-mail](notifications.md)
 - [Interfejs](frontend.md)
 
 ## Decyzje architektoniczne (ADR)

@@ -32,3 +32,5 @@ testować bez żądań HTTP, a widoki tylko je wywołują.
 - `apps/desks` – stanowiska i strefy.
 
 - `apps/reservations` – rezerwacje, check-in, zwalnianie, anulowanie, przypomnienia.
+
+- `apps/notifications` – wysyłka e-maili z szablonów tekstowych.

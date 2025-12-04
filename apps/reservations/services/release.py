@@ -1,10 +1,44 @@
-"""Automatyczne zwalnianie niepotwierdzonych rezerwacji (WF-03, RB-05)."""
+"""Automatyczne zwalnianie niepotwierdzonych rezerwacji (WF-03, RB-05, RB-09)."""
 
+import datetime
+
+from django.conf import settings
 from django.db import transaction
 
 from apps.core import clock
+from apps.monitoring.models import ServiceOutage
 
 from ..models import Reservation
+
+# Jak daleko wstecz szukamy zakończonych awarii przy przesuwaniu terminów.
+OUTAGE_LOOKBACK = datetime.timedelta(days=1)
+
+
+def postpone_deadlines_after_outages():
+    """RB-09: niedostępność check-in w ciągu N minut przed terminem przesuwa termin.
+
+    Nowy termin = chwila przywrócenia usługi + N minut. Rezerwacja jest
+    dotknięta awarią [start, koniec], gdy start <= termin <= koniec + N.
+    Zwraca rezerwacje, którym przesunięto termin.
+    """
+    margin = datetime.timedelta(minutes=settings.OUTAGE_GRACE_MINUTES)
+    outages = ServiceOutage.objects.filter(
+        ended_at__isnull=False, ended_at__gte=clock.now() - OUTAGE_LOOKBACK
+    )
+    postponed_ids = []
+    for outage in outages:
+        new_deadline = outage.ended_at + margin
+        affected = Reservation.objects.filter(
+            status=Reservation.Status.ACTIVE,
+            confirmation_deadline__gte=outage.started_at,
+            confirmation_deadline__lt=new_deadline,
+        )
+        ids = list(affected.values_list("pk", flat=True))
+        affected.update(confirmation_deadline=new_deadline)
+        postponed_ids.extend(ids)
+    return list(
+        Reservation.objects.filter(pk__in=postponed_ids).select_related("user", "desk")
+    )
 
 
 def release_overdue_reservations():

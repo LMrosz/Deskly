@@ -198,3 +198,6 @@ EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', '')
 EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
 EMAIL_USE_TLS = os.environ.get('EMAIL_USE_TLS', '0') == '1'
 DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'Deskly <no-reply@deskly.local>')
+
+# RB-09: po awarii check-in termin = przywrócenie usługi + tyle minut.
+OUTAGE_GRACE_MINUTES = int(os.environ.get('DESKLY_OUTAGE_GRACE_MINUTES', '15'))

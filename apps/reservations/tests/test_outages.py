@@ -70,3 +70,28 @@ def test_postponing_twice_does_not_report_again(set_now):
     postpone_deadlines_after_outages()
 
     assert postpone_deadlines_after_outages() == []
+
+
+@pytest.mark.django_db
+def test_nothing_is_released_during_ongoing_outage(set_now):
+    from apps.reservations.models import Reservation
+    from apps.reservations.services import release_overdue_reservations
+
+    reservation = reservation_with_deadline("B-12", 10, 0)
+    ServiceOutage.objects.create(started_at=at(9, 50))
+    set_now(2026, 11, 17, 10, 5)
+
+    assert release_overdue_reservations() == []
+    reservation.refresh_from_db()
+    assert reservation.status == Reservation.Status.ACTIVE
+
+
+@pytest.mark.django_db
+def test_deadline_before_ongoing_outage_is_still_released(set_now):
+    from apps.reservations.services import release_overdue_reservations
+
+    reservation = reservation_with_deadline("B-12", 9, 30)
+    ServiceOutage.objects.create(started_at=at(9, 50))
+    set_now(2026, 11, 17, 9, 55)
+
+    assert release_overdue_reservations() == [reservation]

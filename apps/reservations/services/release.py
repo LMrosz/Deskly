@@ -49,14 +49,19 @@ def release_overdue_reservations():
     kolejnego przebiegu – check-in ma pierwszeństwo przed zwolnieniem.
     """
     now = clock.now()
+    overdue = Reservation.objects.filter(
+        status=Reservation.Status.ACTIVE, confirmation_deadline__lte=now
+    )
+    ongoing = ServiceOutage.objects.filter(ended_at__isnull=True).order_by("started_at")
+    first_ongoing = ongoing.first()
+    if first_ongoing is not None:
+        # RB-09: dopóki check-in nie działa, nie zwalniamy rezerwacji, których
+        # termin przypadł w czasie awarii – nowy termin ustalimy po jej końcu.
+        overdue = overdue.filter(confirmation_deadline__lt=first_ongoing.started_at)
+
     with transaction.atomic():
         ids = list(
-            Reservation.objects.select_for_update(skip_locked=True)
-            .filter(
-                status=Reservation.Status.ACTIVE,
-                confirmation_deadline__lte=now,
-            )
-            .values_list("pk", flat=True)
+            overdue.select_for_update(skip_locked=True).values_list("pk", flat=True)
         )
         Reservation.objects.filter(pk__in=ids).update(
             status=Reservation.Status.RELEASED
@@ -64,3 +69,13 @@ def release_overdue_reservations():
     return list(
         Reservation.objects.filter(pk__in=ids).select_related("user", "desk")
     )
+
+
+def process_deadlines():
+    """Jeden przebieg zadania cyklicznego: najpierw RB-09, potem RB-05.
+
+    Zwraca (przesunięte, zwolnione).
+    """
+    postponed = postpone_deadlines_after_outages()
+    released = release_overdue_reservations()
+    return postponed, released

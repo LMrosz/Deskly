@@ -2,12 +2,13 @@
 
 from .booking import create_reservation, swap_desk
 from .check_in import check_in, move_and_check_in
-from .release import release_overdue_reservations
+from .release import process_deadlines, release_overdue_reservations
 
 __all__ = [
     "check_in",
     "create_reservation",
     "move_and_check_in",
+    "process_deadlines",
     "release_overdue_reservations",
     "swap_desk",
 ]

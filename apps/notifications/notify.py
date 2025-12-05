@@ -15,3 +15,15 @@ def reservation_released(reservation):
             "deadline": timezone.localtime(reservation.confirmation_deadline),
         },
     )
+
+
+def deadline_postponed(reservation):
+    """RB-09: po awarii pracownik dostaje informację o nowym terminie."""
+    return send_template_email(
+        reservation.user,
+        "deadline_postponed",
+        {
+            "reservation": reservation,
+            "deadline": timezone.localtime(reservation.confirmation_deadline),
+        },
+    )

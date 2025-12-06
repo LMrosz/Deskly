@@ -189,6 +189,10 @@ CELERY_BEAT_SCHEDULE = {
         'task': 'apps.reservations.tasks.release_overdue_reservations_task',
         'schedule': 60.0,
     },
+    'probe-check-in-availability': {
+        'task': 'apps.monitoring.tasks.probe_check_in_availability',
+        'schedule': 60.0,
+    },
 }
 
 # E-mail (lokalnie Mailpit: http://localhost:8025)
@@ -201,3 +205,6 @@ DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'Deskly <no-reply@desk
 
 # RB-09: po awarii check-in termin = przywrócenie usługi + tyle minut.
 OUTAGE_GRACE_MINUTES = int(os.environ.get('DESKLY_OUTAGE_GRACE_MINUTES', '15'))
+
+# Adres sprawdzany co minutę przez monitoring dostępności check-in.
+CHECK_IN_HEALTH_URL = os.environ.get('DESKLY_CHECK_IN_HEALTH_URL', 'http://localhost:8000/health/')

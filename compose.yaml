@@ -10,6 +10,7 @@ x-app: &app
     POSTGRES_HOST: db
     CELERY_BROKER_URL: redis://redis:6379/0
     EMAIL_HOST: mailpit
+    DESKLY_CHECK_IN_HEALTH_URL: http://web:8000/health/
   volumes:
     - .:/app
   depends_on:

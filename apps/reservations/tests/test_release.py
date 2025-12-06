@@ -95,7 +95,7 @@ def test_celery_task_releases_overdue(set_now, nine_o_clock):
 
     set_now(2026, 11, 17, 10, 1)
 
-    assert release_overdue_reservations_task.delay().get() == 1
+    assert release_overdue_reservations_task.delay().get() == {"postponed": 0, "released": 1}
 
 
 @pytest.mark.django_db

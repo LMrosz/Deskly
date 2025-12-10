@@ -22,3 +22,12 @@ Plik: `apps/reservations/tests/test_acceptance_wf01.py`.
 | skan innego stanowiska | `move_and_check_in` | `test_exception_other_desk_b14` |
 
 Plik: `apps/reservations/tests/test_acceptance_wf02.py`.
+
+## WF-03 Automatyczne zwolnienie
+
+| Reguła | Gdzie | Test |
+|---|---|---|
+| RB-05 zwolnienie do 1 minuty po terminie | `services/release.py`, zadanie Celery co minutę | `test_correct_scenario_release_by_10_01` |
+| RB-09 awaria check-in przesuwa termin | `postpone_deadlines_after_outages`, `apps/monitoring` | `test_exception_outage_rb09` |
+
+Plik: `apps/reservations/tests/test_acceptance_wf03.py`.

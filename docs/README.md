@@ -18,3 +18,4 @@ Opis działania i budowy aplikacji. Instrukcja uruchomienia jest w [README](../R
 ## Decyzje architektoniczne (ADR)
 
 - [ADR 0001: Ograniczenia w bazie przeciw podwójnej rezerwacji](adr/0001-database-constraints-against-double-booking.md)
+- [ADR 0002: Przesuwanie terminów po awarii check-in](adr/0002-postpone-deadlines-after-outage.md)

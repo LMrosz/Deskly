@@ -21,7 +21,18 @@ docker compose up --build
 ```
 
 Aplikacja jest dostępna pod adresem http://localhost:8000.
-Migracje bazy danych wykonują się automatycznie przy starcie kontenera.
+Migracje bazy danych wykonują się automatycznie przy starcie kontenera `web`.
+
+Usługi uruchamiane przez Docker Compose:
+
+| Usługa | Rola |
+|---|---|
+| `web` | aplikacja Django |
+| `db` | PostgreSQL |
+| `redis` | kolejka zadań Celery |
+| `worker` | wykonuje zadania w tle (zwalnianie rezerwacji, e-maile) |
+| `beat` | harmonogram: co minutę zwalnianie rezerwacji i sprawdzenie dostępności |
+| `mailpit` | lokalna skrzynka do podglądu e-maili: http://localhost:8025 |
 
 Testy:
 
@@ -60,5 +71,8 @@ Parametry z analizy są wartościami domyślnymi. Każdą można zmienić zmienn
 | `DESKLY_ARRIVAL_TIME_LATEST` | `14:00` | najpóźniejsza godzina przyjścia |
 | `DESKLY_ARRIVAL_TIME_STEP_MINUTES` | `15` | co ile minut można wybrać godzinę |
 | `DESKLY_ARRIVAL_TIME_DEFAULT` | `09:00` | domyślna godzina przyjścia |
+| `DESKLY_CHECK_IN_EARLIEST` | `07:00` | od której godziny działa check-in (RB-04) |
+| `DESKLY_OUTAGE_GRACE_MINUTES` | `15` | przesunięcie terminu po awarii check-in (RB-09) |
+| `DESKLY_CHECK_IN_HEALTH_URL` | `http://localhost:8000/health/` | adres sprawdzany przez monitoring |
 | `DESKLY_DESKS_PAGE_SIZE` | `20` | stanowisk na stronę listy |
 | `DESKLY_QR_PRINT_PAGE_SIZE` | `12` | kodów QR na arkusz do druku |

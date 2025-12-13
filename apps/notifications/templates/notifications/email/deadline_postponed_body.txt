@@ -1,0 +1,6 @@
+Cześć {{ user.first_name|default:user.username }},
+
+z powodu przerwy w działaniu systemu przesunęliśmy termin potwierdzenia
+obecności przy stanowisku {{ reservation.desk.code }} ({{ reservation.date|date:"d.m.Y" }}).
+
+Nowy termin: {{ deadline|time:"H:i" }}. Zeskanuj kod QR na stanowisku przed tą godziną.

@@ -46,6 +46,8 @@ INSTALLED_APPS = [
     'apps.desks',
     'apps.accounts',
     'apps.reservations',
+    'apps.notifications',
+    'apps.monitoring',
 ]
 
 MIDDLEWARE = [
@@ -176,3 +178,33 @@ BOOKING_HORIZON_DAYS = int(os.environ.get('DESKLY_BOOKING_HORIZON_DAYS', '14'))
 
 # Najwcześniejsza godzina check-in w dniu rezerwacji (RB-04).
 CHECK_IN_EARLIEST = os.environ.get('DESKLY_CHECK_IN_EARLIEST', '07:00')
+
+# Celery
+CELERY_BROKER_URL = os.environ.get('CELERY_BROKER_URL', 'redis://localhost:6379/0')
+CELERY_TIMEZONE = TIME_ZONE
+CELERY_TASK_TIME_LIMIT = 60
+CELERY_BEAT_SCHEDULE = {
+    # RB-05: zwolnienie najpóźniej w ciągu 1 minuty po terminie potwierdzenia.
+    'release-overdue-reservations': {
+        'task': 'apps.reservations.tasks.release_overdue_reservations_task',
+        'schedule': 60.0,
+    },
+    'probe-check-in-availability': {
+        'task': 'apps.monitoring.tasks.probe_check_in_availability',
+        'schedule': 60.0,
+    },
+}
+
+# E-mail (lokalnie Mailpit: http://localhost:8025)
+EMAIL_HOST = os.environ.get('EMAIL_HOST', 'localhost')
+EMAIL_PORT = int(os.environ.get('EMAIL_PORT', '1025'))
+EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', '')
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
+EMAIL_USE_TLS = os.environ.get('EMAIL_USE_TLS', '0') == '1'
+DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'Deskly <no-reply@deskly.local>')
+
+# RB-09: po awarii check-in termin = przywrócenie usługi + tyle minut.
+OUTAGE_GRACE_MINUTES = int(os.environ.get('DESKLY_OUTAGE_GRACE_MINUTES', '15'))
+
+# Adres sprawdzany co minutę przez monitoring dostępności check-in.
+CHECK_IN_HEALTH_URL = os.environ.get('DESKLY_CHECK_IN_HEALTH_URL', 'http://localhost:8000/health/')

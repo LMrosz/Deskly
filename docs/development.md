@@ -33,3 +33,14 @@ def test_check_in_before_deadline(set_now):
 
 Dzięki temu scenariusze z analizy (np. skan o 10:29:59 i 10:30:00) da się
 odtworzyć co do sekundy, a testy nie zależą od dnia, w którym są uruchamiane.
+
+## Wiadomości e-mail lokalnie
+
+W `docker compose` działa Mailpit – serwer SMTP, który niczego nie wysyła dalej,
+tylko pokazuje przechwycone wiadomości w przeglądarce:
+
+- SMTP dla aplikacji: `mailpit:1025` (ustawione w `.env.example`),
+- podgląd skrzynki: <http://localhost:8025>.
+
+Testy nie korzystają z Mailpita – Django podmienia wtedy backend poczty na
+`locmem`, a treść sprawdza się w `django.core.mail.outbox`.

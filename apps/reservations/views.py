@@ -14,6 +14,7 @@ from apps.desks.views import filter_by_zone
 
 from .exceptions import (
     BookingError,
+    CancellationError,
     CheckInError,
     CheckInTooLate,
     UserAlreadyHasReservation,
@@ -22,7 +23,13 @@ from .exceptions import (
 from .forms import DayForm, ReservationForm
 from .selectors import free_desks, upcoming_reservations
 from .models import Reservation
-from .services import check_in, create_reservation, move_and_check_in, swap_desk
+from .services import (
+    cancel_reservation,
+    check_in,
+    create_reservation,
+    move_and_check_in,
+    swap_desk,
+)
 
 
 @login_required
@@ -172,5 +179,23 @@ def move_and_check_in_view(request, token):
         messages.success(
             request,
             f"Przeniesiono rezerwację na {desk} i potwierdzono obecność.",
+        )
+    return redirect("reservations:mine")
+
+
+@login_required
+@require_POST
+def cancel(request, pk):
+    """WF-04: anulowanie z listy rezerwacji."""
+    reservation = get_object_or_404(Reservation, pk=pk, user=request.user)
+    try:
+        reservation = cancel_reservation(reservation)
+    except CancellationError as error:
+        messages.error(request, str(error))
+    else:
+        messages.success(
+            request,
+            f"Anulowano rezerwację stanowiska {reservation.desk} na "
+            f"{reservation.date:%d.%m.%Y}. Dziękujemy – biurko jest już wolne dla innych.",
         )
     return redirect("reservations:mine")

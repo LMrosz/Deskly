@@ -134,3 +134,38 @@ def test_cannot_swap_someone_elses_reservation(employee_client, booking_day):
     reservation.refresh_from_db()
     assert response.status_code == 404
     assert reservation.desk.code == "B-07"
+
+
+@pytest.mark.django_db
+def test_cancel_from_list_frees_desk(employee_client, employee, booking_day):
+    from apps.reservations.models import Reservation
+
+    reservation = make_reservation(user=employee, desk=make_desk("B-12"))
+
+    response = employee_client.post(
+        reverse("reservations:cancel", args=[reservation.pk]), follow=True
+    )
+
+    reservation.refresh_from_db()
+    assert reservation.status == Reservation.Status.CANCELLED_ON_TIME
+    assert "Anulowano rezerwację stanowiska B-12" in response.content.decode()
+
+
+@pytest.mark.django_db
+def test_my_reservations_shows_cancel_button_for_active(
+    employee_client, employee, booking_day
+):
+    reservation = make_reservation(user=employee, desk=make_desk("B-12"))
+
+    response = employee_client.get(reverse("reservations:mine"))
+
+    assert reverse("reservations:cancel", args=[reservation.pk]) in response.content.decode()
+
+
+@pytest.mark.django_db
+def test_cannot_cancel_someone_elses_reservation(employee_client, booking_day):
+    reservation = make_reservation(user=make_user("p2"), desk=make_desk("B-12"))
+
+    response = employee_client.post(reverse("reservations:cancel", args=[reservation.pk]))
+
+    assert response.status_code == 404

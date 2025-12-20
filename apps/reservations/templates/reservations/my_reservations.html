@@ -28,7 +28,7 @@
           </td>
           <td>
             {% if reservation.status == "active" %}
-              <form method="post" action="{% url 'reservations:cancel' reservation.pk %}">
+              <form method="post" action="{% url 'reservations:cancel' reservation.pk %}" data-confirm="cancel-reservation">
                 {% csrf_token %}
                 <button type="submit">Anuluj</button>
               </form>

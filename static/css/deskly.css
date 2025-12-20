@@ -834,6 +834,19 @@ body > header.nav-open .nav-toggle-bars::after {
   color: #9b1c1c;
 }
 
+/* Akcje, których nie da się cofnąć */
+form[data-confirm] button[type="submit"] {
+  background: transparent;
+  color: #c62828;
+  border-color: #c62828;
+}
+
+form[data-confirm] button[type="submit"]:hover {
+  background: #c62828;
+  border-color: #c62828;
+  color: #ffffff;
+}
+
 /* Logo obok nazwy aplikacji */
 body > header h1 a::before {
   content: "";

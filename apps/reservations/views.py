@@ -4,6 +4,7 @@ from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
+from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.views.decorators.http import require_POST
@@ -21,6 +22,7 @@ from .exceptions import (
     WrongDeskScanned,
 )
 from .forms import DayForm, ReservationForm
+from .tokens import read_cancel_token
 from .selectors import free_desks, upcoming_reservations
 from .models import Reservation
 from .services import (
@@ -199,3 +201,32 @@ def cancel(request, pk):
             f"{reservation.date:%d.%m.%Y}. Dziękujemy – biurko jest już wolne dla innych.",
         )
     return redirect("reservations:mine")
+
+
+def cancel_by_token(request, token):
+    """Anulowanie z przypomnienia e-mail, bez logowania (WF-04, ≤ 2 dotknięcia).
+
+    GET pokazuje rezerwację i przycisk, POST anuluje. Sam link nic nie zmienia,
+    więc podgląd linku w programie pocztowym nie anuluje rezerwacji.
+    """
+    data = read_cancel_token(token)
+    if data is None:
+        raise Http404
+    reservation_id, user_id = data
+    reservation = get_object_or_404(
+        Reservation.objects.select_related("desk"), pk=reservation_id, user_id=user_id
+    )
+
+    error = None
+    cancelled = False
+    if request.method == "POST":
+        try:
+            reservation = cancel_reservation(reservation)
+            cancelled = True
+        except CancellationError as exc:
+            error = str(exc)
+    return render(
+        request,
+        "reservations/cancel_by_token.html",
+        {"reservation": reservation, "cancelled": cancelled, "error": error},
+    )

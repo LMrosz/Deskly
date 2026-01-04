@@ -47,6 +47,12 @@ class Reservation(models.Model):
         default=Status.ACTIVE,
     )
     checked_in_at = models.DateTimeField("potwierdzono obecność", null=True, blank=True)
+    evening_reminder_sent_at = models.DateTimeField(
+        "wysłano przypomnienie wieczorne", null=True, blank=True
+    )
+    morning_reminder_sent_at = models.DateTimeField(
+        "wysłano przypomnienie poranne", null=True, blank=True
+    )
     created_at = models.DateTimeField("utworzono", auto_now_add=True)
 
     class Meta:

@@ -208,3 +208,10 @@ OUTAGE_GRACE_MINUTES = int(os.environ.get('DESKLY_OUTAGE_GRACE_MINUTES', '15'))
 
 # Adres sprawdzany co minutę przez monitoring dostępności check-in.
 CHECK_IN_HEALTH_URL = os.environ.get('DESKLY_CHECK_IN_HEALTH_URL', 'http://localhost:8000/health/')
+
+# RB-07: przypomnienie wieczorne dnia poprzedniego i poranne przed przyjściem.
+EVENING_REMINDER_TIME = os.environ.get('DESKLY_EVENING_REMINDER_TIME', '18:00')
+MORNING_REMINDER_MINUTES = int(os.environ.get('DESKLY_MORNING_REMINDER_MINUTES', '60'))
+
+# Publiczny adres aplikacji – do linków w e-mailach.
+SITE_URL = os.environ.get('DESKLY_SITE_URL', 'http://localhost:8000').rstrip('/')

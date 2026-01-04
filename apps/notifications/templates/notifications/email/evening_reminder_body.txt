@@ -1,0 +1,9 @@
+Cześć {{ user.first_name|default:user.username }},
+
+przypominamy o jutrzejszej rezerwacji:
+stanowisko {{ reservation.desk.code }}, {{ reservation.date|date:"d.m.Y" }}, przyjście {{ reservation.arrival_time|time:"H:i" }}.
+
+Plany się zmieniły? Anuluj jednym kliknięciem, żeby biurko mogło zająć ktoś inny:
+{{ cancel_url }}
+
+Jeśli przyjdziesz, zeskanuj kod QR na stanowisku do {{ deadline|time:"H:i" }}.

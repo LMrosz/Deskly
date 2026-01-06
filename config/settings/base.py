@@ -189,6 +189,10 @@ CELERY_BEAT_SCHEDULE = {
         'task': 'apps.reservations.tasks.release_overdue_reservations_task',
         'schedule': 60.0,
     },
+    'send-due-reminders': {
+        'task': 'apps.reservations.tasks.send_due_reminders_task',
+        'schedule': 60.0,
+    },
     'probe-check-in-availability': {
         'task': 'apps.monitoring.tasks.probe_check_in_availability',
         'schedule': 60.0,

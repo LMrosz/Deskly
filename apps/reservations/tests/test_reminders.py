@@ -97,3 +97,22 @@ def test_morning_reminder_not_sent_after_deadline(set_now):
     set_now(2026, 11, 17, 10, 0)
 
     assert claim_morning_reminders() == []
+
+
+@pytest.mark.django_db
+def test_reminder_task_emails_due_reservations(set_now):
+    from django.core import mail
+
+    from apps.reservations.tasks import send_due_reminders_task
+
+    set_now(2026, 11, 10, 12, 0)
+    make_reservation(
+        user=make_user("tomasz", email="tomasz@example.com"),
+        desk=make_desk("B-12"),
+        date=TEST_DAY,
+    )
+    set_now(2026, 11, 16, 18, 0)
+
+    assert send_due_reminders_task.delay().get() == {"evening": 1, "morning": 0}
+    assert mail.outbox[0].to == ["tomasz@example.com"]
+    assert "Jutro" in mail.outbox[0].subject

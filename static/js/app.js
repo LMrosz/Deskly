@@ -129,6 +129,26 @@ Deskly.ready(function () {
   header.insertBefore(toggle, nav);
 });
 
+/* Potwierdzenie przed akcjami, których nie da się cofnąć: <form data-confirm="klucz">. */
+Deskly.confirmations = {
+  "cancel-reservation": {
+    pl: "Na pewno anulować tę rezerwację? Stanowisko od razu stanie się wolne dla innych.",
+    en: "Cancel this reservation? The desk becomes free for others right away."
+  }
+};
+
+Deskly.ready(function () {
+  "use strict";
+
+  document.addEventListener("submit", function (event) {
+    var key = event.target.dataset && event.target.dataset.confirm;
+    var texts = key && Deskly.confirmations[key];
+    if (texts && !window.confirm(Deskly.text(texts))) {
+      event.preventDefault();
+    }
+  }, true);
+});
+
 /* Odliczanie do terminu potwierdzenia obecności: <span data-deadline="ISO 8601">. */
 Deskly.ready(function () {
   "use strict";

@@ -1,5 +1,7 @@
 """Treść powiadomień o zdarzeniach rezerwacji."""
 
+from django.conf import settings
+from django.urls import reverse
 from django.utils import timezone
 
 from .emails import send_template_email
@@ -26,4 +28,33 @@ def deadline_postponed(reservation):
             "reservation": reservation,
             "deadline": timezone.localtime(reservation.confirmation_deadline),
         },
+    )
+
+
+def _cancel_url(reservation):
+    from apps.reservations.tokens import make_cancel_token
+
+    path = reverse("reservations:cancel_by_token", args=[make_cancel_token(reservation)])
+    return settings.SITE_URL + path
+
+
+def _reminder_context(reservation):
+    return {
+        "reservation": reservation,
+        "deadline": timezone.localtime(reservation.confirmation_deadline),
+        "cancel_url": _cancel_url(reservation),
+    }
+
+
+def evening_reminder(reservation):
+    """RB-07: o 18:00 dnia poprzedniego, z anulowaniem jednym działaniem."""
+    return send_template_email(
+        reservation.user, "evening_reminder", _reminder_context(reservation)
+    )
+
+
+def morning_reminder(reservation):
+    """RB-07: w dniu rezerwacji, przed godziną przyjścia."""
+    return send_template_email(
+        reservation.user, "morning_reminder", _reminder_context(reservation)
     )

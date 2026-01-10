@@ -1,0 +1,1 @@
+[{{ site_name }}] Jutro: stanowisko {{ reservation.desk.code }} od {{ reservation.arrival_time|time:"H:i" }}

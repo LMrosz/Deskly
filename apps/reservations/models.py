@@ -4,9 +4,15 @@ from django.conf import settings
 from django.db import models
 from django.utils import timezone
 
+from apps.core import clock
 from apps.desks.models import Desk
 
 from .rules import default_arrival_time
+
+
+def _now():
+    # Funkcja, a nie clock.now wprost, żeby testy mogły podmienić zegar.
+    return clock.now()
 
 
 class Reservation(models.Model):
@@ -47,7 +53,13 @@ class Reservation(models.Model):
         default=Status.ACTIVE,
     )
     checked_in_at = models.DateTimeField("potwierdzono obecność", null=True, blank=True)
-    created_at = models.DateTimeField("utworzono", auto_now_add=True)
+    evening_reminder_sent_at = models.DateTimeField(
+        "wysłano przypomnienie wieczorne", null=True, blank=True
+    )
+    morning_reminder_sent_at = models.DateTimeField(
+        "wysłano przypomnienie poranne", null=True, blank=True
+    )
+    created_at = models.DateTimeField("utworzono", default=_now, editable=False)
 
     class Meta:
         ordering = ["date", "desk__code"]

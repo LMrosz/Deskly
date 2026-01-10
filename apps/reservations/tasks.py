@@ -1,8 +1,16 @@
 from celery import shared_task
 
-from apps.notifications.tasks import send_deadline_postponed, send_reservation_released
+from apps.notifications.tasks import (
+    send_deadline_postponed,
+    send_reminder,
+    send_reservation_released,
+)
 
-from .services import process_deadlines
+from .services import (
+    claim_evening_reminders,
+    claim_morning_reminders,
+    process_deadlines,
+)
 
 
 @shared_task
@@ -19,3 +27,15 @@ def release_overdue_reservations_task():
     for reservation in released:
         send_reservation_released.delay(reservation.pk)
     return {"postponed": len(postponed), "released": len(released)}
+
+
+@shared_task
+def send_due_reminders_task():
+    """Uruchamiane co minutę: przypomnienia wieczorne i poranne (RB-07)."""
+    evening = claim_evening_reminders()
+    morning = claim_morning_reminders()
+    for reservation in evening:
+        send_reminder.delay(reservation.pk, "evening")
+    for reservation in morning:
+        send_reminder.delay(reservation.pk, "morning")
+    return {"evening": len(evening), "morning": len(morning)}

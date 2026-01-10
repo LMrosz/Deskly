@@ -12,6 +12,7 @@
         <th>Przyjście</th>
         <th>Potwierdź do</th>
         <th>Status</th>
+        <th></th>
       </tr>
     </thead>
     <tbody>
@@ -25,9 +26,17 @@
             <span class="badge badge-{{ reservation.status }}">{{ reservation.get_status_display }}</span>
             {% if reservation.checked_in_at %}({{ reservation.checked_in_at|time:"H:i" }}){% endif %}
           </td>
+          <td>
+            {% if reservation.status == "active" %}
+              <form method="post" action="{% url 'reservations:cancel' reservation.pk %}" data-confirm="cancel-reservation">
+                {% csrf_token %}
+                <button type="submit">Anuluj</button>
+              </form>
+            {% endif %}
+          </td>
         </tr>
       {% empty %}
-        <tr><td colspan="5">Nie masz zaplanowanych rezerwacji.</td></tr>
+        <tr><td colspan="6">Nie masz zaplanowanych rezerwacji.</td></tr>
       {% endfor %}
     </tbody>
   </table>

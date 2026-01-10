@@ -109,3 +109,21 @@ class AlreadyCheckedIn(CheckInError):
             f"Obecność przy stanowisku {reservation.desk} potwierdzono już o "
             f"{timezone.localtime(reservation.checked_in_at):%H:%M}."
         )
+
+
+class CancellationError(Exception):
+    message = "Nie można anulować rezerwacji."
+
+    def __init__(self, message=None):
+        super().__init__(message or self.message)
+
+
+class CancellationTooLate(CancellationError):
+    message = (
+        "Termin potwierdzenia minął – rezerwacja została lub zaraz zostanie "
+        "zwolniona automatycznie."
+    )
+
+
+class ReservationNotCancellable(CancellationError):
+    message = "Tej rezerwacji nie można już anulować."

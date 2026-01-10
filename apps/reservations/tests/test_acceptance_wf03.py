@@ -1,8 +1,4 @@
-"""Kryteria akceptacji WF-03 – Automatyczne zwolnienie (analiza, punkt 3.3).
-
-Scenariusz „anulowanie a KPI” wymaga anulowania rezerwacji (WF-04) i jest
-sprawdzany razem z nim.
-"""
+"""Kryteria akceptacji WF-03 – Automatyczne zwolnienie (analiza, punkt 3.3)."""
 
 import datetime
 
@@ -13,6 +9,7 @@ from django.utils import timezone
 from apps.monitoring.models import ServiceOutage
 from apps.reservations.models import Reservation
 from apps.reservations.selectors import free_desks
+from apps.reservations.services import cancel_reservation
 from apps.reservations.tasks import release_overdue_reservations_task
 
 from .factories import make_desk, make_reservation, make_user
@@ -81,3 +78,29 @@ def test_exception_outage_rb09(set_now):
     release_overdue_reservations_task.delay()
 
     assert Reservation.objects.filter(status=Reservation.Status.RELEASED).count() == 3
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    "cancel_at, expected_status",
+    [
+        ((8, 40), Reservation.Status.CANCELLED_ON_TIME),
+        ((9, 20), Reservation.Status.CANCELLED_LATE),
+    ],
+)
+def test_exception_cancellation_and_kpi(set_now, cancel_at, expected_status):
+    """Przyjście 9:00. Anulowanie 8:40 – „w terminie”, bez powiadomienia
+    o zwolnieniu o 10:00. Anulowanie 9:20 – „po terminie” (niewykorzystana)."""
+    p1 = make_user("p1", email="kasia@example.com")
+    reservation = make_reservation(
+        user=p1, desk=make_desk("B-12"), date=TEST_DAY, arrival_time=datetime.time(9, 0)
+    )
+
+    set_now(2026, 11, 17, *cancel_at)
+    cancel_reservation(reservation)
+    set_now(2026, 11, 17, 10, 0)
+    release_overdue_reservations_task.delay()
+
+    reservation.refresh_from_db()
+    assert reservation.status == expected_status
+    assert mail.outbox == []

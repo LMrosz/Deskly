@@ -1,0 +1,1 @@
+[{{ site_name }}] Dziś {{ reservation.arrival_time|time:"H:i" }}: stanowisko {{ reservation.desk.code }}

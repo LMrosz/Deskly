@@ -1,0 +1,9 @@
+Cześć {{ user.first_name|default:user.username }},
+
+dziś czeka na Ciebie stanowisko {{ reservation.desk.code }} (przyjście {{ reservation.arrival_time|time:"H:i" }}).
+
+Zeskanuj kod QR na stanowisku do {{ deadline|time:"H:i" }}.
+Bez potwierdzenia rezerwacja zostanie wtedy zwolniona automatycznie.
+
+Nie przyjdziesz? Anuluj jednym kliknięciem:
+{{ cancel_url }}

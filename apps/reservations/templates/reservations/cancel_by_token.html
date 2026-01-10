@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Anulowanie rezerwacji – {{ site_name }}{% endblock %}
+
+{% block content %}
+  {% if cancelled %}
+    <h2>Rezerwacja anulowana</h2>
+    <p>
+      Stanowisko {{ reservation.desk.code }} na {{ reservation.date|date:"d.m.Y" }}
+      jest już wolne dla innych. Dziękujemy!
+    </p>
+  {% elif error %}
+    <h2>Nie można anulować</h2>
+    <p>{{ error }}</p>
+  {% elif reservation.status == "active" %}
+    <h2>Anulować rezerwację?</h2>
+    <p>
+      Stanowisko <strong>{{ reservation.desk.code }}</strong>,
+      {{ reservation.date|date:"l, d.m.Y" }}, przyjście {{ reservation.arrival_time|time:"H:i" }}.
+    </p>
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit">Anuluj rezerwację</button>
+    </form>
+  {% else %}
+    <h2>Rezerwacja nieaktywna</h2>
+    <p>Ta rezerwacja ma status „{{ reservation.get_status_display }}”.</p>
+  {% endif %}
+{% endblock %}

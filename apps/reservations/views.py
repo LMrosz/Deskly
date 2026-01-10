@@ -4,6 +4,7 @@ from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
+from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.views.decorators.http import require_POST
@@ -14,15 +15,23 @@ from apps.desks.views import filter_by_zone
 
 from .exceptions import (
     BookingError,
+    CancellationError,
     CheckInError,
     CheckInTooLate,
     UserAlreadyHasReservation,
     WrongDeskScanned,
 )
 from .forms import DayForm, ReservationForm
+from .tokens import read_cancel_token
 from .selectors import free_desks, upcoming_reservations
 from .models import Reservation
-from .services import check_in, create_reservation, move_and_check_in, swap_desk
+from .services import (
+    cancel_reservation,
+    check_in,
+    create_reservation,
+    move_and_check_in,
+    swap_desk,
+)
 
 
 @login_required
@@ -174,3 +183,50 @@ def move_and_check_in_view(request, token):
             f"Przeniesiono rezerwację na {desk} i potwierdzono obecność.",
         )
     return redirect("reservations:mine")
+
+
+@login_required
+@require_POST
+def cancel(request, pk):
+    """WF-04: anulowanie z listy rezerwacji."""
+    reservation = get_object_or_404(Reservation, pk=pk, user=request.user)
+    try:
+        reservation = cancel_reservation(reservation)
+    except CancellationError as error:
+        messages.error(request, str(error))
+    else:
+        messages.success(
+            request,
+            f"Anulowano rezerwację stanowiska {reservation.desk} na "
+            f"{reservation.date:%d.%m.%Y}. Dziękujemy – biurko jest już wolne dla innych.",
+        )
+    return redirect("reservations:mine")
+
+
+def cancel_by_token(request, token):
+    """Anulowanie z przypomnienia e-mail, bez logowania (WF-04, ≤ 2 dotknięcia).
+
+    GET pokazuje rezerwację i przycisk, POST anuluje. Sam link nic nie zmienia,
+    więc podgląd linku w programie pocztowym nie anuluje rezerwacji.
+    """
+    data = read_cancel_token(token)
+    if data is None:
+        raise Http404
+    reservation_id, user_id = data
+    reservation = get_object_or_404(
+        Reservation.objects.select_related("desk"), pk=reservation_id, user_id=user_id
+    )
+
+    error = None
+    cancelled = False
+    if request.method == "POST":
+        try:
+            reservation = cancel_reservation(reservation)
+            cancelled = True
+        except CancellationError as exc:
+            error = str(exc)
+    return render(
+        request,
+        "reservations/cancel_by_token.html",
+        {"reservation": reservation, "cancelled": cancelled, "error": error},
+    )

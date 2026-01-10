@@ -31,7 +31,7 @@ Usługi uruchamiane przez Docker Compose:
 | `db` | PostgreSQL |
 | `redis` | kolejka zadań Celery |
 | `worker` | wykonuje zadania w tle (zwalnianie rezerwacji, e-maile) |
-| `beat` | harmonogram: co minutę zwalnianie rezerwacji i sprawdzenie dostępności |
+| `beat` | harmonogram: co minutę zwalnianie rezerwacji, przypomnienia i sprawdzenie dostępności |
 | `mailpit` | lokalna skrzynka do podglądu e-maili: http://localhost:8025 |
 
 Testy:
@@ -74,5 +74,8 @@ Parametry z analizy są wartościami domyślnymi. Każdą można zmienić zmienn
 | `DESKLY_CHECK_IN_EARLIEST` | `07:00` | od której godziny działa check-in (RB-04) |
 | `DESKLY_OUTAGE_GRACE_MINUTES` | `15` | przesunięcie terminu po awarii check-in (RB-09) |
 | `DESKLY_CHECK_IN_HEALTH_URL` | `http://localhost:8000/health/` | adres sprawdzany przez monitoring |
+| `DESKLY_EVENING_REMINDER_TIME` | `18:00` | godzina przypomnienia dnia poprzedniego (RB-07) |
+| `DESKLY_MORNING_REMINDER_MINUTES` | `60` | ile minut przed przyjściem wysłać przypomnienie (RB-07) |
+| `DESKLY_SITE_URL` | `http://localhost:8000` | publiczny adres aplikacji do linków w e-mailach |
 | `DESKLY_DESKS_PAGE_SIZE` | `20` | stanowisk na stronę listy |
 | `DESKLY_QR_PRINT_PAGE_SIZE` | `12` | kodów QR na arkusz do druku |

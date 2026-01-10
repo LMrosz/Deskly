@@ -31,3 +31,11 @@ Plik: `apps/reservations/tests/test_acceptance_wf02.py`.
 | RB-09 awaria check-in przesuwa termin | `postpone_deadlines_after_outages`, `apps/monitoring` | `test_exception_outage_rb09` |
 
 Plik: `apps/reservations/tests/test_acceptance_wf03.py`.
+
+## WF-04 Anulowanie i przypomnienia
+
+| Reguła | Gdzie | Test |
+|---|---|---|
+| RB-06 anulowanie w terminie / po terminie | `services/cancellation.py` | `test_exception_cancellation_and_kpi` |
+| RB-07 przypomnienie wieczorne i poranne | `services/reminders.py` | `tests/test_reminders.py` |
+| link anulowania bez logowania | `tokens.py` | `tests/test_cancel_by_token.py` |

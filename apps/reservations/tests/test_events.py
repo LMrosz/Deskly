@@ -54,3 +54,15 @@ def test_reservation_with_events_cannot_be_deleted():
 
     with pytest.raises(ProtectedError):
         reservation.delete()
+
+
+@pytest.mark.django_db
+def test_database_blocks_bulk_update_of_events():
+    from django.db import DatabaseError, connection, transaction
+
+    if connection.vendor != "postgresql":
+        pytest.skip("Wyzwalacz działa w PostgreSQL (docker compose).")
+    make_event(make_reservation())
+
+    with pytest.raises(DatabaseError), transaction.atomic():
+        ReservationEvent.objects.update(reason=ReservationEvent.Reason.CHECK_IN)

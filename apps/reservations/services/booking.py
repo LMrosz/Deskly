@@ -88,6 +88,11 @@ def swap_desk(reservation, new_desk):
     try:
         with transaction.atomic():
             reservation.save(update_fields=["desk"])
+            record_event(
+                reservation,
+                ReservationEvent.Reason.DESK_SWAPPED,
+                from_status=reservation.status,
+            )
     except IntegrityError:
         raise DeskAlreadyTaken
     return reservation

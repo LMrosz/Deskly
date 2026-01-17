@@ -86,3 +86,19 @@ def test_creating_reservation_is_recorded(set_now):
         Reservation.Status.ACTIVE,
         ReservationEvent.Reason.CREATED,
     )
+
+
+@pytest.mark.django_db
+def test_swapping_desk_is_recorded(set_now):
+    from apps.reservations.services import swap_desk
+
+    from .factories import make_desk
+
+    set_now(2026, 11, 10, 12, 0)
+    reservation = make_reservation()
+
+    swap_desk(reservation, make_desk("Z-99"))
+
+    event = reservation.events.get()
+    assert event.reason == ReservationEvent.Reason.DESK_SWAPPED
+    assert event.from_status == event.to_status == Reservation.Status.ACTIVE

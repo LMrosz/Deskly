@@ -12,9 +12,10 @@ from ..exceptions import (
     NoReservationToday,
     WrongDeskScanned,
 )
-from ..models import Reservation
+from ..models import Reservation, ReservationEvent
 from ..rules import check_in_opens_at
 from .booking import swap_desk
+from .events import record_event
 
 
 def check_in(user, desk):
@@ -64,6 +65,12 @@ def check_in(user, desk):
         reservation.status = Reservation.Status.CONFIRMED
         reservation.checked_in_at = now
         reservation.save(update_fields=["status", "checked_in_at"])
+        record_event(
+            reservation,
+            ReservationEvent.Reason.CHECK_IN,
+            from_status=Reservation.Status.ACTIVE,
+            at=now,
+        )
     return reservation
 
 

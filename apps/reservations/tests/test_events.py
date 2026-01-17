@@ -102,3 +102,21 @@ def test_swapping_desk_is_recorded(set_now):
     event = reservation.events.get()
     assert event.reason == ReservationEvent.Reason.DESK_SWAPPED
     assert event.from_status == event.to_status == Reservation.Status.ACTIVE
+
+
+@pytest.mark.django_db
+def test_check_in_is_recorded_with_scan_time(set_now):
+    from apps.reservations.services import check_in
+
+    reservation = make_reservation(arrival_time=datetime.time(9, 30))
+    set_now(2026, 11, 17, 9, 47)
+
+    check_in(reservation.user, reservation.desk)
+
+    event = reservation.events.get()
+    assert (event.from_status, event.to_status, event.reason) == (
+        Reservation.Status.ACTIVE,
+        Reservation.Status.CONFIRMED,
+        ReservationEvent.Reason.CHECK_IN,
+    )
+    assert f"{timezone.localtime(event.occurred_at):%H:%M}" == "09:47"

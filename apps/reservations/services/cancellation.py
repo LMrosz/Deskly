@@ -5,7 +5,8 @@ from django.db import transaction
 from apps.core import clock
 
 from ..exceptions import CancellationTooLate, ReservationNotCancellable
-from ..models import Reservation
+from ..models import Reservation, ReservationEvent
+from .events import record_event
 
 
 def cancel_reservation(reservation):
@@ -27,4 +28,10 @@ def cancel_reservation(reservation):
         else:
             reservation.status = Reservation.Status.CANCELLED_LATE
         reservation.save(update_fields=["status"])
+        record_event(
+            reservation,
+            ReservationEvent.Reason.CANCELLED_BY_USER,
+            from_status=Reservation.Status.ACTIVE,
+            at=now,
+        )
     return reservation

@@ -120,3 +120,24 @@ def test_check_in_is_recorded_with_scan_time(set_now):
         ReservationEvent.Reason.CHECK_IN,
     )
     assert f"{timezone.localtime(event.occurred_at):%H:%M}" == "09:47"
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    "cancel_at, expected_status",
+    [
+        ((8, 40), Reservation.Status.CANCELLED_ON_TIME),
+        ((9, 20), Reservation.Status.CANCELLED_LATE),
+    ],
+)
+def test_cancellation_is_recorded(set_now, cancel_at, expected_status):
+    from apps.reservations.services import cancel_reservation
+
+    reservation = make_reservation(arrival_time=datetime.time(9, 0))
+    set_now(2026, 11, 17, *cancel_at)
+
+    cancel_reservation(reservation)
+
+    event = reservation.events.get()
+    assert event.reason == ReservationEvent.Reason.CANCELLED_BY_USER
+    assert event.to_status == expected_status

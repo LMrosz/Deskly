@@ -66,3 +66,23 @@ def test_database_blocks_bulk_update_of_events():
 
     with pytest.raises(DatabaseError), transaction.atomic():
         ReservationEvent.objects.update(reason=ReservationEvent.Reason.CHECK_IN)
+
+
+@pytest.mark.django_db
+def test_creating_reservation_is_recorded(set_now):
+    from apps.reservations.services import create_reservation
+
+    from .factories import make_desk, make_user
+
+    set_now(2026, 11, 10, 12, 0)
+
+    reservation = create_reservation(
+        make_user(), make_desk(), datetime.date(2026, 11, 17), datetime.time(9, 30)
+    )
+
+    event = reservation.events.get()
+    assert (event.from_status, event.to_status, event.reason) == (
+        "",
+        Reservation.Status.ACTIVE,
+        ReservationEvent.Reason.CREATED,
+    )

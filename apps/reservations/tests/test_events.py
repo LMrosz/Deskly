@@ -141,3 +141,20 @@ def test_cancellation_is_recorded(set_now, cancel_at, expected_status):
     event = reservation.events.get()
     assert event.reason == ReservationEvent.Reason.CANCELLED_BY_USER
     assert event.to_status == expected_status
+
+
+@pytest.mark.django_db
+def test_automatic_release_is_recorded(set_now):
+    from apps.reservations.services import release_overdue_reservations
+
+    reservation = make_reservation(arrival_time=datetime.time(9, 0))
+    set_now(2026, 11, 17, 10, 0, 40)
+
+    release_overdue_reservations()
+
+    event = reservation.events.get()
+    assert (event.from_status, event.to_status, event.reason) == (
+        Reservation.Status.ACTIVE,
+        Reservation.Status.RELEASED,
+        ReservationEvent.Reason.NO_CHECK_IN,
+    )

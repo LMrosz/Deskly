@@ -8,7 +8,8 @@ from django.db import transaction
 from apps.core import clock
 from apps.monitoring.models import ServiceOutage
 
-from ..models import Reservation
+from ..models import Reservation, ReservationEvent
+from .events import record_events
 
 # Jak daleko wstecz szukamy zakończonych awarii przy przesuwaniu terminów.
 OUTAGE_LOOKBACK = datetime.timedelta(days=1)
@@ -65,6 +66,13 @@ def release_overdue_reservations():
         )
         Reservation.objects.filter(pk__in=ids).update(
             status=Reservation.Status.RELEASED
+        )
+        record_events(
+            ids,
+            ReservationEvent.Reason.NO_CHECK_IN,
+            from_status=Reservation.Status.ACTIVE,
+            to_status=Reservation.Status.RELEASED,
+            at=now,
         )
     return list(
         Reservation.objects.filter(pk__in=ids).select_related("user", "desk")

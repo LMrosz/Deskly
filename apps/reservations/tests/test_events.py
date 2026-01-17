@@ -158,3 +158,23 @@ def test_automatic_release_is_recorded(set_now):
         Reservation.Status.RELEASED,
         ReservationEvent.Reason.NO_CHECK_IN,
     )
+
+
+@pytest.mark.django_db
+def test_deadline_postponement_is_recorded(set_now):
+    from apps.monitoring.models import ServiceOutage
+    from apps.reservations.services import process_deadlines
+
+    reservation = make_reservation(arrival_time=datetime.time(9, 0))
+    ServiceOutage.objects.create(
+        started_at=timezone.make_aware(datetime.datetime(2026, 11, 17, 9, 50)),
+        ended_at=timezone.make_aware(datetime.datetime(2026, 11, 17, 10, 10)),
+    )
+    set_now(2026, 11, 17, 10, 11)
+
+    process_deadlines()
+    process_deadlines()
+
+    event = reservation.events.get()
+    assert event.reason == ReservationEvent.Reason.DEADLINE_POSTPONED
+    assert event.to_status == Reservation.Status.ACTIVE

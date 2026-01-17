@@ -34,8 +34,19 @@ def postpone_deadlines_after_outages():
             confirmation_deadline__gte=outage.started_at,
             confirmation_deadline__lt=new_deadline,
         )
-        ids = list(affected.values_list("pk", flat=True))
-        affected.update(confirmation_deadline=new_deadline)
+        with transaction.atomic():
+            ids = list(
+                affected.select_for_update(skip_locked=True).values_list("pk", flat=True)
+            )
+            Reservation.objects.filter(pk__in=ids).update(
+                confirmation_deadline=new_deadline
+            )
+            record_events(
+                ids,
+                ReservationEvent.Reason.DEADLINE_POSTPONED,
+                from_status=Reservation.Status.ACTIVE,
+                to_status=Reservation.Status.ACTIVE,
+            )
         postponed_ids.extend(ids)
     return list(
         Reservation.objects.filter(pk__in=postponed_ids).select_related("user", "desk")

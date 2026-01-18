@@ -48,6 +48,7 @@ INSTALLED_APPS = [
     'apps.reservations',
     'apps.notifications',
     'apps.monitoring',
+    'apps.reports',
 ]
 
 MIDDLEWARE = [

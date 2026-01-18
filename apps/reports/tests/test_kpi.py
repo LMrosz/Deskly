@@ -3,7 +3,13 @@ import datetime
 import pytest
 from django.utils import timezone
 
-from apps.reports.kpi import Ratio, recovered_capacity, unused_reservation_rate
+from apps.reports.kpi import (
+    Ratio,
+    build_report,
+    recovered_capacity,
+    unused_reservation_rate,
+    working_days,
+)
 from apps.reservations.models import Reservation, ReservationEvent
 from apps.reservations.tests.factories import make_desk, make_reservation, make_user
 
@@ -85,3 +91,40 @@ def test_recovered_capacity_ignores_other_days():
     )
 
     assert recovered_capacity([TUESDAY]) == Ratio(0, 1)
+
+
+def test_working_days_skip_weekends():
+    days = working_days(datetime.date(2026, 11, 13), datetime.date(2026, 11, 17))
+
+    assert days == [
+        datetime.date(2026, 11, 13),
+        datetime.date(2026, 11, 16),
+        datetime.date(2026, 11, 17),
+    ]
+
+
+@pytest.mark.django_db
+def test_report_splits_peak_and_outage_days(set_now):
+    monday = TUESDAY - datetime.timedelta(days=1)
+    wednesday = TUESDAY + datetime.timedelta(days=1)
+    finish(booked(1, date=monday), Status.RELEASED, Reason.NO_CHECK_IN)
+    finish(booked(2, date=TUESDAY), Status.CONFIRMED, Reason.CHECK_IN)
+    in_outage = booked(3, date=wednesday)
+    ReservationEvent.objects.create(
+        reservation=in_outage,
+        from_status=Status.ACTIVE,
+        to_status=Status.ACTIVE,
+        reason=Reason.DEADLINE_POSTPONED,
+        occurred_at=timezone.make_aware(datetime.datetime(2026, 11, 18, 10, 11)),
+    )
+    finish(in_outage, Status.RELEASED, Reason.NO_CHECK_IN)
+    set_now(2026, 11, 20, 12, 0)
+
+    report = build_report(monday, datetime.date(2026, 11, 30))
+
+    everything, peak, outage = report.rows
+    assert report.end == datetime.date(2026, 11, 19)
+    assert report.outage_days == [wednesday]
+    assert everything.unused == Ratio(1, 2)
+    assert peak.unused == Ratio(0, 1)
+    assert outage.unused == Ratio(1, 1)

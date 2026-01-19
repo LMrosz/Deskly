@@ -34,3 +34,27 @@ def test_kpi_page_shows_last_30_days(manager_client, set_now):
     assert "02.11.2026 – 01.12.2026" in content
     assert "100,0% (1 z 1)" in content
     assert "brak danych" in content
+
+
+@pytest.mark.django_db
+def test_kpi_page_accepts_custom_period(manager_client, set_now):
+    set_now(2026, 12, 2, 9, 0)
+
+    response = manager_client.get(
+        reverse("reports:kpi"), {"start": "2026-11-16", "end": "2026-11-20"}
+    )
+
+    assert "16.11.2026 – 20.11.2026" in response.content.decode()
+
+
+@pytest.mark.django_db
+def test_kpi_page_rejects_reversed_period(manager_client, set_now):
+    set_now(2026, 12, 2, 9, 0)
+
+    response = manager_client.get(
+        reverse("reports:kpi"), {"start": "2026-11-20", "end": "2026-11-16"}
+    )
+
+    content = response.content.decode()
+    assert "Początek okresu musi być przed jego końcem." in content
+    assert "02.11.2026 – 01.12.2026" in content

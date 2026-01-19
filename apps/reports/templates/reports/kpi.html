@@ -4,6 +4,10 @@
 
 {% block content %}
   <h2>Wskaźniki KPI</h2>
+  <form method="get">
+    {{ form.as_p }}
+    <button type="submit">Pokaż</button>
+  </form>
   <p>Okres: {{ report.start|date:"d.m.Y" }} – {{ report.end|date:"d.m.Y" }}. Dane z ewidencji zdarzeń rezerwacji.</p>
 
   <table>

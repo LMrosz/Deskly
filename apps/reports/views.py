@@ -1,5 +1,6 @@
 import datetime
 
+from django.conf import settings
 from django.shortcuts import render
 
 from apps.accounts.decorators import office_manager_required
@@ -21,4 +22,12 @@ def kpi(request):
     form = PeriodForm(request.GET if "start" in request.GET else None, initial=_default_period())
     period = form.cleaned_data if form.is_valid() else _default_period()
     report = build_report(period["start"], period["end"])
-    return render(request, "reports/kpi.html", {"form": form, "report": report})
+    targets = {
+        "unused": settings.KPI_UNUSED_TARGET_PERCENT,
+        "recovered": settings.KPI_RECOVERED_TARGET_PERCENT,
+    }
+    return render(
+        request,
+        "reports/kpi.html",
+        {"form": form, "report": report, "targets": targets},
+    )

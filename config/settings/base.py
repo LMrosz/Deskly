@@ -48,6 +48,7 @@ INSTALLED_APPS = [
     'apps.reservations',
     'apps.notifications',
     'apps.monitoring',
+    'apps.reports',
 ]
 
 MIDDLEWARE = [
@@ -175,6 +176,17 @@ GRACE_PERIOD_MINUTES = int(os.environ.get('DESKLY_GRACE_PERIOD_MINUTES', '60'))
 
 # Horyzont rezerwacji w dniach kalendarzowych, włącznie (RB-02).
 BOOKING_HORIZON_DAYS = int(os.environ.get('DESKLY_BOOKING_HORIZON_DAYS', '14'))
+
+# Dni szczytowe raportowane osobno w KPI (0 = poniedziałek ... 4 = piątek).
+KPI_PEAK_WEEKDAYS = [
+    int(day) for day in os.environ.get('DESKLY_KPI_PEAK_WEEKDAYS', '1,2,3').split(',')
+]
+
+# Wartości docelowe KPI w procentach (analiza, punkt 1.5).
+KPI_UNUSED_TARGET_PERCENT = float(os.environ.get('DESKLY_KPI_UNUSED_TARGET_PERCENT', '10'))
+KPI_RECOVERED_TARGET_PERCENT = float(
+    os.environ.get('DESKLY_KPI_RECOVERED_TARGET_PERCENT', '40')
+)
 
 # Najwcześniejsza godzina check-in w dniu rezerwacji (RB-04).
 CHECK_IN_EARLIEST = os.environ.get('DESKLY_CHECK_IN_EARLIEST', '07:00')

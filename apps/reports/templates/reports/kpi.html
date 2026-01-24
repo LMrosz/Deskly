@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Wskaźniki KPI – {{ site_name }}{% endblock %}
+
+{% block content %}
+  <h2>Wskaźniki KPI</h2>
+  <form method="get">
+    {{ form.as_p }}
+    <button type="submit">Pokaż</button>
+  </form>
+  <p>Okres: {{ report.start|date:"d.m.Y" }} – {{ report.end|date:"d.m.Y" }}. Dane z ewidencji zdarzeń rezerwacji.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Dni</th>
+        <th>Liczba dni</th>
+        <th>KPI-1: niewykorzystane rezerwacje (cel: najwyżej {{ targets.unused }}%)</th>
+        <th>KPI-3: odzyskana pojemność (cel: co najmniej {{ targets.recovered }}%)</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in report.rows %}
+        <tr>
+          <td>{{ row.label }}</td>
+          <td>{{ row.days|length }}</td>
+          <td>
+            {% include "reports/includes/ratio.html" with ratio=row.unused %}
+            {% if row.unused.percent is not None %}
+              {% if row.unused.percent <= targets.unused %}– cel osiągnięty{% else %}– cel nieosiągnięty{% endif %}
+            {% endif %}
+          </td>
+          <td>
+            {% include "reports/includes/ratio.html" with ratio=row.recovered %}
+            {% if row.recovered.percent is not None %}
+              {% if row.recovered.percent >= targets.recovered %}– cel osiągnięty{% else %}– cel nieosiągnięty{% endif %}
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <p>
+    KPI-1: rezerwacje zwolnione automatycznie lub anulowane po godzinie przyjścia
+    wśród rezerwacji aktywnych o godzinie przyjścia.
+    KPI-3: automatycznie zwolnione stanowiska, na których tego samego dnia ktoś inny wykonał check-in.
+  </p>
+{% endblock %}

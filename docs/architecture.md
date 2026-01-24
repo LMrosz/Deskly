@@ -36,3 +36,5 @@ testować bez żądań HTTP, a widoki tylko je wywołują.
 - `apps/notifications` – wysyłka e-maili z szablonów tekstowych.
 
 - `apps/monitoring` – monitoring dostępności check-in i ewidencja awarii.
+
+- `apps/reports` – KPI i statystyki liczone z ewidencji zdarzeń.

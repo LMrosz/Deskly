@@ -17,8 +17,9 @@ from ..exceptions import (
     ReservationNotChangeable,
     UserAlreadyHasReservation,
 )
-from ..models import Reservation
+from ..models import Reservation, ReservationEvent
 from ..rules import is_valid_arrival_time
+from .events import record_event
 
 
 def create_reservation(user, desk, date, arrival_time):
@@ -42,6 +43,7 @@ def create_reservation(user, desk, date, arrival_time):
     try:
         with transaction.atomic():
             reservation.save()
+            record_event(reservation, ReservationEvent.Reason.CREATED, from_status="")
     except IntegrityError:
         # Ktoś zdążył między sprawdzeniem a zapisem (dwa kliknięcia w tej samej
         # chwili). Rozstrzyga ograniczenie unikalności w bazie.
@@ -86,6 +88,11 @@ def swap_desk(reservation, new_desk):
     try:
         with transaction.atomic():
             reservation.save(update_fields=["desk"])
+            record_event(
+                reservation,
+                ReservationEvent.Reason.DESK_SWAPPED,
+                from_status=reservation.status,
+            )
     except IntegrityError:
         raise DeskAlreadyTaken
     return reservation

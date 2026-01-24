@@ -108,3 +108,57 @@ class Reservation(models.Model):
 
     def __str__(self):
         return f"{self.desk} – {self.date:%d.%m.%Y} – {self.user}"
+
+
+class ImmutableRecordError(Exception):
+    pass
+
+
+class ReservationEvent(models.Model):
+    """Ewidencja zdarzeń (RB-08): każda zmiana statusu z czasem i przyczyną.
+
+    Zapisu nie można zmienić ani usunąć. Ewidencja jest jedynym źródłem
+    danych dla KPI-1 i KPI-3.
+    """
+
+    class Reason(models.TextChoices):
+        CREATED = "created", "utworzenie rezerwacji"
+        CHECK_IN = "check_in", "check-in QR"
+        CANCELLED_BY_USER = "cancelled_by_user", "anulowanie przez pracownika"
+        NO_CHECK_IN = "no_check_in", "brak check-in"
+        DESK_FAULT = "desk_fault", "usterka stanowiska"
+        DESK_SWAPPED = "desk_swapped", "zmiana stanowiska"
+        DEADLINE_POSTPONED = "deadline_postponed", "przesunięcie terminu po awarii"
+
+    reservation = models.ForeignKey(
+        Reservation,
+        verbose_name="rezerwacja",
+        on_delete=models.PROTECT,
+        related_name="events",
+    )
+    from_status = models.CharField(
+        "poprzedni status", max_length=30, choices=Reservation.Status.choices, blank=True
+    )
+    to_status = models.CharField(
+        "nowy status", max_length=30, choices=Reservation.Status.choices
+    )
+    reason = models.CharField("przyczyna", max_length=30, choices=Reason.choices)
+    occurred_at = models.DateTimeField("czas", db_index=True)
+
+    class Meta:
+        ordering = ["occurred_at", "pk"]
+        verbose_name = "zdarzenie rezerwacji"
+        verbose_name_plural = "ewidencja zdarzeń"
+
+    def __str__(self):
+        return f"{self.occurred_at:%d.%m.%Y %H:%M:%S} {self.reservation_id}: {self.to_status}"
+
+    def save(self, *args, **kwargs):
+        if self.pk is not None:
+            raise ImmutableRecordError("Zdarzeń ewidencji nie można zmieniać.")
+        # RB-08: dokładność do 1 sekundy.
+        self.occurred_at = self.occurred_at.replace(microsecond=0)
+        super().save(*args, **kwargs)
+
+    def delete(self, *args, **kwargs):
+        raise ImmutableRecordError("Zdarzeń ewidencji nie można usuwać.")

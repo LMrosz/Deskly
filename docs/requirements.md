@@ -39,3 +39,10 @@ Plik: `apps/reservations/tests/test_acceptance_wf03.py`.
 | RB-06 anulowanie w terminie / po terminie | `services/cancellation.py` | `test_exception_cancellation_and_kpi` |
 | RB-07 przypomnienie wieczorne i poranne | `services/reminders.py` | `tests/test_reminders.py` |
 | link anulowania bez logowania | `tokens.py` | `tests/test_cancel_by_token.py` |
+
+## RB-08 Ewidencja zdarzeń
+
+| Reguła | Gdzie | Test |
+|---|---|---|
+| każda zmiana statusu zapisana, bez możliwości edycji | `ReservationEvent`, wyzwalacz w migracji | `tests/test_events.py` |
+| KPI liczone z ewidencji | `apps/reports/kpi.py` | `apps/reports/tests` |

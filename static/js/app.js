@@ -200,3 +200,21 @@ Deskly.ready(function () {
   update();
   window.setInterval(update, 30000);
 });
+
+/* Raporty: pod komórkami z wartością procentową rysuje pasek. */
+Deskly.ready(function () {
+  "use strict";
+
+  var PERCENT = /^\s*(\d+(?:[.,]\d+)?)\s*%/;
+
+  document.querySelectorAll("main td").forEach(function (cell) {
+    var match = PERCENT.exec(cell.textContent);
+    if (!match) {
+      return;
+    }
+    var value = Math.min(100, parseFloat(match[1].replace(",", ".")));
+    cell.classList.add("has-bar");
+    cell.style.setProperty("--percent", value);
+    cell.dataset.percent = value;
+  });
+});

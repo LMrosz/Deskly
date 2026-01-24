@@ -847,6 +847,29 @@ form[data-confirm] button[type="submit"]:hover {
   color: #ffffff;
 }
 
+/* Paski procentowe w tabelach raportów (dodawane przez JS) */
+td.has-bar {
+  position: relative;
+  min-width: 9rem;
+}
+
+td.has-bar::after {
+  content: "";
+  display: block;
+  height: 6px;
+  margin-top: 0.35rem;
+  border-radius: 3px;
+  background:
+    linear-gradient(#2563eb, #2563eb) left / calc(var(--percent, 0) * 1%) 100% no-repeat,
+    #eef1f5;
+}
+
+td.has-bar.is-peak::after {
+  background:
+    linear-gradient(#7a4b00, #7a4b00) left / calc(var(--percent, 0) * 1%) 100% no-repeat,
+    #eef1f5;
+}
+
 /* Logo obok nazwy aplikacji */
 body > header h1 a::before {
   content: "";

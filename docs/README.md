@@ -14,6 +14,7 @@ Opis działania i budowy aplikacji. Instrukcja uruchomienia jest w [README](../R
 - [Zadania w tle](background-jobs.md)
 - [Powiadomienia e-mail](notifications.md)
 - [Ewidencja zdarzeń](event-log.md)
+- [Wskaźniki KPI](kpi.md)
 - [Interfejs](frontend.md)
 
 ## Decyzje architektoniczne (ADR)

@@ -44,3 +44,12 @@ def test_reporting_requires_login(client):
 
     assert response.status_code == 302
     assert "login" in response.url
+
+
+@pytest.mark.django_db
+def test_desk_page_and_scan_page_link_to_fault_form(employee_client):
+    desk = make_desk("B-12")
+    url = reverse("maintenance:report", args=["B-12"])
+
+    assert url in employee_client.get(desk.get_absolute_url()).content.decode()
+    assert url in employee_client.get(desk.get_scan_url()).content.decode()

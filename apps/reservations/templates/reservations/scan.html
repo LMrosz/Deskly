@@ -9,4 +9,5 @@
     {% csrf_token %}
     <button type="submit" class="button-large">Potwierdzam obecność</button>
   </form>
+  <p><a href="{% url 'maintenance:report' desk.code %}">Coś nie działa? Zgłoś usterkę</a></p>
 {% endblock %}

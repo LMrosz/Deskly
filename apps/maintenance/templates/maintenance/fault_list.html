@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Usterki – {{ site_name }}{% endblock %}
+
+{% block content %}
+  <h2>Otwarte zgłoszenia usterek</h2>
+  {% if reports %}
+    <table>
+      <thead>
+        <tr><th>Stanowisko</th><th>Opis</th><th>Zgłosił(a)</th><th>Zgłoszono</th><th>Stan</th></tr>
+      </thead>
+      <tbody>
+        {% for report in reports %}
+          <tr>
+            <td><a href="{{ report.desk.get_absolute_url }}">{{ report.desk.code }}</a></td>
+            <td>{{ report.description|linebreaksbr }}</td>
+            <td>{{ report.reported_by.get_full_name|default:report.reported_by.username }}</td>
+            <td>{{ report.reported_at|date:"d.m.Y H:i" }}</td>
+            <td>{{ report.get_status_display }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>Brak otwartych zgłoszeń.</p>
+  {% endif %}
+{% endblock %}

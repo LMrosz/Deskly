@@ -1,0 +1,8 @@
+Cześć {{ user.first_name|default:user.username }},
+
+{{ report.reported_by.get_full_name|default:report.reported_by.username }} zgłosił(a) usterkę stanowiska {{ report.desk.code }}
+({{ reported_at|date:"d.m.Y H:i" }}):
+
+{{ report.description }}
+
+Lista otwartych zgłoszeń: {{ reports_url }}

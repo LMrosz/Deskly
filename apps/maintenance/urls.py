@@ -5,5 +5,6 @@ from . import views
 app_name = "maintenance"
 
 urlpatterns = [
+    path("", views.fault_list, name="list"),
     path("report/<str:code>/", views.report, name="report"),
 ]

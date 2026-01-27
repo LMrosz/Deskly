@@ -1,0 +1,1 @@
+[{{ site_name }}] Usterka stanowiska {{ report.desk.code }}

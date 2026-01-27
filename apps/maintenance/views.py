@@ -2,9 +2,11 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 
+from apps.accounts.decorators import office_manager_required
 from apps.desks.models import Desk
 
 from .forms import FaultReportForm
+from .models import FaultReport
 from .services import report_fault
 
 
@@ -19,3 +21,14 @@ def report(request, code):
         )
         return redirect(desk)
     return render(request, "maintenance/report.html", {"desk": desk, "form": form})
+
+
+@office_manager_required
+def fault_list(request):
+    """Otwarte zgłoszenia, najstarsze na górze – to je trzeba zlecić najpierw."""
+    reports = (
+        FaultReport.objects.filter(status__in=FaultReport.OPEN_STATUSES)
+        .select_related("desk", "reported_by")
+        .order_by("reported_at")
+    )
+    return render(request, "maintenance/fault_list.html", {"reports": reports})

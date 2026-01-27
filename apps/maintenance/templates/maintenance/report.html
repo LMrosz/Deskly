@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Zgłoś usterkę {{ desk.code }} – {{ site_name }}{% endblock %}
+
+{% block content %}
+  <h2>Zgłoś usterkę stanowiska {{ desk.code }}</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Zgłoś</button>
+  </form>
+  <p><a href="{{ desk.get_absolute_url }}">Anuluj</a></p>
+{% endblock %}

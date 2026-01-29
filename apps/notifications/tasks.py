@@ -35,3 +35,15 @@ def send_reminder(reservation_id, kind):
     if reservation.status != Reservation.Status.ACTIVE:
         return False  # anulowana między wyborem a wysyłką
     return REMINDERS[kind](reservation)
+
+
+@shared_task(autoretry_for=(OSError,), retry_backoff=True, max_retries=5)
+def send_fault_reported(report_id):
+    from apps.accounts.models import User
+    from apps.maintenance.models import FaultReport
+
+    report = FaultReport.objects.select_related("desk", "reported_by").get(pk=report_id)
+    managers = User.objects.filter(
+        role=User.Role.OFFICE_MANAGER, is_active=True
+    ).exclude(email="")
+    return sum(notify.fault_reported(report, manager) for manager in managers)

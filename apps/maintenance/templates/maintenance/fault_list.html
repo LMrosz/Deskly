@@ -16,7 +16,7 @@
             <td>{{ report.description|linebreaksbr }}</td>
             <td>{{ report.reported_by.get_full_name|default:report.reported_by.username }}</td>
             <td>{{ report.reported_at|date:"d.m.Y H:i" }}</td>
-            <td>{{ report.get_status_display }}</td>
+            <td><span class="badge badge-{{ report.status }}">{{ report.get_status_display }}</span></td>
           </tr>
         {% endfor %}
       </tbody>

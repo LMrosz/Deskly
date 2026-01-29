@@ -25,3 +25,16 @@ def test_fault_list_shows_only_open_reports(manager_client):
 
     assert "B-12" in content
     assert "B-14" not in content
+
+
+@pytest.mark.django_db
+def test_manager_orders_repair_from_list(manager_client):
+    report = FaultReport.objects.create(
+        desk=make_desk("B-12"), reported_by=make_user("p1"), description="Monitor"
+    )
+
+    response = manager_client.post(reverse("maintenance:order", args=[report.pk]))
+
+    report.refresh_from_db()
+    assert response.status_code == 302
+    assert report.status == FaultReport.Status.REPAIR_ORDERED

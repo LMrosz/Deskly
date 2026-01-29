@@ -1,13 +1,15 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_POST
 
 from apps.accounts.decorators import office_manager_required
 from apps.desks.models import Desk
 
+from .exceptions import MaintenanceError
 from .forms import FaultReportForm
 from .models import FaultReport
-from .services import report_fault
+from .services import order_repair, report_fault
 
 
 @login_required
@@ -32,3 +34,16 @@ def fault_list(request):
         .order_by("reported_at")
     )
     return render(request, "maintenance/fault_list.html", {"reports": reports})
+
+
+@office_manager_required
+@require_POST
+def order(request, pk):
+    report = get_object_or_404(FaultReport, pk=pk)
+    try:
+        order_repair(report)
+    except MaintenanceError as error:
+        messages.error(request, str(error))
+    else:
+        messages.success(request, f"Zlecono naprawę stanowiska {report.desk.code}.")
+    return redirect("maintenance:list")

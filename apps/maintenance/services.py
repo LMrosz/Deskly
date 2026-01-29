@@ -2,6 +2,9 @@
 
 from django.db import transaction
 
+from apps.core import clock
+
+from .exceptions import RepairAlreadyOrdered, ReportAlreadyResolved
 from .models import FaultReport
 
 
@@ -12,4 +15,18 @@ def report_fault(user, desk, description):
         desk=desk, reported_by=user, description=description.strip()
     )
     transaction.on_commit(lambda: send_fault_reported.delay(report.pk))
+    return report
+
+
+def order_repair(report):
+    """Zarządca zleca naprawę; czas od zgłoszenia do zlecenia to miara KPI."""
+    with transaction.atomic():
+        report = FaultReport.objects.select_for_update().get(pk=report.pk)
+        if report.status == FaultReport.Status.RESOLVED:
+            raise ReportAlreadyResolved
+        if report.status == FaultReport.Status.REPAIR_ORDERED:
+            raise RepairAlreadyOrdered
+        report.status = FaultReport.Status.REPAIR_ORDERED
+        report.repair_ordered_at = clock.now()
+        report.save(update_fields=["status", "repair_ordered_at"])
     return report

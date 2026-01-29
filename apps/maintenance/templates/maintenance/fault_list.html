@@ -7,7 +7,7 @@
   {% if reports %}
     <table>
       <thead>
-        <tr><th>Stanowisko</th><th>Opis</th><th>Zgłosił(a)</th><th>Zgłoszono</th><th>Stan</th></tr>
+        <tr><th>Stanowisko</th><th>Opis</th><th>Zgłosił(a)</th><th>Zgłoszono</th><th>Stan</th><th></th></tr>
       </thead>
       <tbody>
         {% for report in reports %}
@@ -17,6 +17,14 @@
             <td>{{ report.reported_by.get_full_name|default:report.reported_by.username }}</td>
             <td>{{ report.reported_at|date:"d.m.Y H:i" }}</td>
             <td><span class="badge badge-{{ report.status }}">{{ report.get_status_display }}</span></td>
+            <td>
+              {% if report.status == "new" %}
+                <form method="post" action="{% url 'maintenance:order' report.pk %}">
+                  {% csrf_token %}
+                  <button type="submit">Zleć naprawę</button>
+                </form>
+              {% endif %}
+            </td>
           </tr>
         {% endfor %}
       </tbody>

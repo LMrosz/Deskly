@@ -40,3 +40,21 @@ def test_ordering_repair_records_time(set_now):
     assert f"{timezone.localtime(report.repair_ordered_at):%H:%M}" == "11:00"
     with pytest.raises(RepairAlreadyOrdered):
         order_repair(report)
+
+
+@pytest.mark.django_db
+def test_taking_desk_out_of_order_cancels_its_reservations(set_now):
+    from apps.desks.models import Desk
+    from apps.maintenance.services import take_desk_out_of_order
+    from apps.reservations.models import Reservation
+    from apps.reservations.tests.factories import make_reservation
+
+    reservation = make_reservation()
+    set_now(2026, 11, 17, 8, 0)
+
+    cancelled = take_desk_out_of_order(reservation.desk)
+
+    reservation.refresh_from_db()
+    assert cancelled == [reservation]
+    assert reservation.status == Reservation.Status.CANCELLED_DESK_FAULT
+    assert Desk.objects.get().status == Desk.Status.OUT_OF_ORDER

@@ -9,7 +9,7 @@ from apps.desks.models import Desk
 from .exceptions import MaintenanceError
 from .forms import FaultReportForm
 from .models import FaultReport
-from .services import order_repair, report_fault
+from .services import order_repair, report_fault, take_desk_out_of_order
 
 
 @login_required
@@ -46,4 +46,17 @@ def order(request, pk):
         messages.error(request, str(error))
     else:
         messages.success(request, f"Zlecono naprawę stanowiska {report.desk.code}.")
+    return redirect("maintenance:list")
+
+
+@office_manager_required
+@require_POST
+def disable_desk(request, pk):
+    report = get_object_or_404(FaultReport.objects.select_related("desk"), pk=pk)
+    cancelled = take_desk_out_of_order(report.desk)
+    messages.success(
+        request,
+        f"Stanowisko {report.desk.code} wyłączone z rezerwacji. "
+        f"Anulowane rezerwacje: {len(cancelled)}.",
+    )
     return redirect("maintenance:list")

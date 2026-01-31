@@ -24,6 +24,12 @@
                   <button type="submit">Zleć naprawę</button>
                 </form>
               {% endif %}
+              {% if report.desk.is_operational %}
+                <form method="post" action="{% url 'maintenance:disable_desk' report.pk %}">
+                  {% csrf_token %}
+                  <button type="submit">Wyłącz stanowisko</button>
+                </form>
+              {% endif %}
             </td>
           </tr>
         {% endfor %}

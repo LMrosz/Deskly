@@ -3,6 +3,8 @@
 from django.db import transaction
 
 from apps.core import clock
+from apps.desks.models import Desk
+from apps.reservations.services import cancel_for_desk_fault
 
 from .exceptions import RepairAlreadyOrdered, ReportAlreadyResolved
 from .models import FaultReport
@@ -30,3 +32,11 @@ def order_repair(report):
         report.repair_ordered_at = clock.now()
         report.save(update_fields=["status", "repair_ordered_at"])
     return report
+
+
+def take_desk_out_of_order(desk):
+    """Wyłącza stanowisko z rezerwacji i anuluje jego aktywne rezerwacje."""
+    with transaction.atomic():
+        Desk.objects.filter(pk=desk.pk).update(status=Desk.Status.OUT_OF_ORDER)
+        desk.status = Desk.Status.OUT_OF_ORDER
+        return cancel_for_desk_fault(desk)

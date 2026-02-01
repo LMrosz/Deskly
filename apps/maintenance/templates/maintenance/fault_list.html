@@ -25,7 +25,7 @@
                 </form>
               {% endif %}
               {% if report.desk.is_operational %}
-                <form method="post" action="{% url 'maintenance:disable_desk' report.pk %}">
+                <form method="post" action="{% url 'maintenance:disable_desk' report.pk %}" data-confirm="disable-desk">
                   {% csrf_token %}
                   <button type="submit">Wyłącz stanowisko</button>
                 </form>

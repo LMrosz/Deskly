@@ -218,3 +218,8 @@ Deskly.ready(function () {
     cell.dataset.percent = value;
   });
 });
+
+Deskly.confirmations["disable-desk"] = {
+  pl: "Wyłączyć stanowisko? Wszystkie jego przyszłe rezerwacje zostaną anulowane, a pracownicy dostaną e-mail.",
+  en: "Take the desk out of order? All its upcoming reservations will be cancelled and employees notified by email."
+};

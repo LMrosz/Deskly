@@ -52,3 +52,15 @@ def test_manager_disables_desk_from_list(manager_client):
 
     assert response.status_code == 302
     assert Desk.objects.get().status == Desk.Status.OUT_OF_ORDER
+
+
+@pytest.mark.django_db
+def test_manager_resolves_fault_from_list(manager_client):
+    report = FaultReport.objects.create(
+        desk=make_desk("B-12"), reported_by=make_user("p1"), description="Monitor"
+    )
+
+    manager_client.post(reverse("maintenance:resolve", args=[report.pk]))
+
+    report.refresh_from_db()
+    assert report.status == FaultReport.Status.RESOLVED

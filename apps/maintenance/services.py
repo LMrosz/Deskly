@@ -49,3 +49,24 @@ def _notify_cancelled(reservations):
 
     for reservation in reservations:
         send_desk_fault_cancelled.delay(reservation.pk)
+
+
+def resolve_fault(report):
+    """Zamyka zgłoszenie; stanowisko wraca, gdy nie ma innych otwartych usterek."""
+    with transaction.atomic():
+        report = FaultReport.objects.select_for_update().get(pk=report.pk)
+        if report.status == FaultReport.Status.RESOLVED:
+            raise ReportAlreadyResolved
+        now = clock.now()
+        report.status = FaultReport.Status.RESOLVED
+        report.resolved_at = now
+        if report.repair_ordered_at is None:
+            report.repair_ordered_at = now
+        report.save(update_fields=["status", "resolved_at", "repair_ordered_at"])
+
+        still_faulty = FaultReport.objects.filter(
+            desk_id=report.desk_id, status__in=FaultReport.OPEN_STATUSES
+        ).exists()
+        if not still_faulty:
+            Desk.objects.filter(pk=report.desk_id).update(status=Desk.Status.OPERATIONAL)
+    return report

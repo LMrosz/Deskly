@@ -80,3 +80,25 @@ def test_owners_of_cancelled_reservations_are_emailed(
     assert mail.outbox[0].to == ["kasia@example.com"]
     assert "18.11.2026" in mail.outbox[0].body
     assert "/reservations/new/?date=2026-11-18" in mail.outbox[0].body
+
+
+@pytest.mark.django_db
+def test_resolving_last_fault_brings_desk_back(set_now):
+    from apps.desks.models import Desk
+    from apps.maintenance.models import FaultReport
+    from apps.maintenance.services import resolve_fault
+
+    desk = make_desk(status=Desk.Status.OUT_OF_ORDER)
+    reporter = make_user()
+    first = FaultReport.objects.create(desk=desk, reported_by=reporter, description="Monitor")
+    second = FaultReport.objects.create(desk=desk, reported_by=reporter, description="Krzesło")
+    set_now(2026, 11, 18, 9, 0)
+
+    resolve_fault(first)
+    desk.refresh_from_db()
+    assert desk.status == Desk.Status.OUT_OF_ORDER
+
+    resolved = resolve_fault(second)
+    desk.refresh_from_db()
+    assert desk.status == Desk.Status.OPERATIONAL
+    assert resolved.resolved_at == resolved.repair_ordered_at

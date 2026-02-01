@@ -47,3 +47,11 @@ def send_fault_reported(report_id):
         role=User.Role.OFFICE_MANAGER, is_active=True
     ).exclude(email="")
     return sum(notify.fault_reported(report, manager) for manager in managers)
+
+
+@shared_task(autoretry_for=(OSError,), retry_backoff=True, max_retries=5)
+def send_desk_fault_cancelled(reservation_id):
+    reservation = Reservation.objects.select_related("user", "desk").get(
+        pk=reservation_id
+    )
+    return notify.desk_fault_cancelled(reservation)

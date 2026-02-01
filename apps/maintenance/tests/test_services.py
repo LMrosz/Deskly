@@ -58,3 +58,25 @@ def test_taking_desk_out_of_order_cancels_its_reservations(set_now):
     assert cancelled == [reservation]
     assert reservation.status == Reservation.Status.CANCELLED_DESK_FAULT
     assert Desk.objects.get().status == Desk.Status.OUT_OF_ORDER
+
+
+@pytest.mark.django_db
+def test_owners_of_cancelled_reservations_are_emailed(
+    set_now, django_capture_on_commit_callbacks
+):
+    import datetime
+
+    from apps.maintenance.services import take_desk_out_of_order
+    from apps.reservations.tests.factories import make_reservation
+
+    reservation = make_reservation(
+        user=make_user("p1", email="kasia@example.com"), date=datetime.date(2026, 11, 18)
+    )
+    set_now(2026, 11, 17, 8, 0)
+
+    with django_capture_on_commit_callbacks(execute=True):
+        take_desk_out_of_order(reservation.desk)
+
+    assert mail.outbox[0].to == ["kasia@example.com"]
+    assert "18.11.2026" in mail.outbox[0].body
+    assert "/reservations/new/?date=2026-11-18" in mail.outbox[0].body

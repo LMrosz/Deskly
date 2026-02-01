@@ -39,4 +39,13 @@ def take_desk_out_of_order(desk):
     with transaction.atomic():
         Desk.objects.filter(pk=desk.pk).update(status=Desk.Status.OUT_OF_ORDER)
         desk.status = Desk.Status.OUT_OF_ORDER
-        return cancel_for_desk_fault(desk)
+        cancelled = cancel_for_desk_fault(desk)
+        transaction.on_commit(lambda: _notify_cancelled(cancelled))
+    return cancelled
+
+
+def _notify_cancelled(reservations):
+    from apps.notifications.tasks import send_desk_fault_cancelled
+
+    for reservation in reservations:
+        send_desk_fault_cancelled.delay(reservation.pk)

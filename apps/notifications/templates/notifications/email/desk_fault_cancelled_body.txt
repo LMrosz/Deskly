@@ -1,0 +1,6 @@
+Cześć {{ user.first_name|default:user.username }},
+
+stanowisko {{ reservation.desk.code }} ma usterkę, dlatego Twoja rezerwacja
+na {{ reservation.date|date:"d.m.Y" }} została anulowana.
+
+Zarezerwuj inne wolne stanowisko: {{ new_reservation_url }}

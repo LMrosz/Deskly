@@ -71,3 +71,13 @@ def fault_reported(report, manager):
             "reports_url": settings.SITE_URL + reverse("maintenance:list"),
         },
     )
+
+
+def desk_fault_cancelled(reservation):
+    """Pracownik od razu wie, że musi wybrać inne stanowisko."""
+    path = reverse("reservations:new") + f"?date={reservation.date:%Y-%m-%d}"
+    return send_template_email(
+        reservation.user,
+        "desk_fault_cancelled",
+        {"reservation": reservation, "new_reservation_url": settings.SITE_URL + path},
+    )

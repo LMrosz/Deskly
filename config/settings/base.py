@@ -189,6 +189,10 @@ KPI_RECOVERED_TARGET_PERCENT = float(
     os.environ.get('DESKLY_KPI_RECOVERED_TARGET_PERCENT', '40')
 )
 
+KPI_OPERATIONAL_DESK_TARGET_PERCENT = float(
+    os.environ.get('DESKLY_KPI_OPERATIONAL_DESK_TARGET_PERCENT', '95')
+)
+
 # Najwcześniejsza godzina check-in w dniu rezerwacji (RB-04).
 CHECK_IN_EARLIEST = os.environ.get('DESKLY_CHECK_IN_EARLIEST', '07:00')
 

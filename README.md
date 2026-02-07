@@ -74,6 +74,7 @@ Parametry z analizy są wartościami domyślnymi. Każdą można zmienić zmienn
 | `DESKLY_KPI_PEAK_WEEKDAYS` | `1,2,3` | dni szczytowe w raporcie KPI (0 = poniedziałek) |
 | `DESKLY_KPI_UNUSED_TARGET_PERCENT` | `10` | cel KPI-1: najwyżej tyle % niewykorzystanych |
 | `DESKLY_KPI_RECOVERED_TARGET_PERCENT` | `40` | cel KPI-3: co najmniej tyle % odzyskanych |
+| `DESKLY_KPI_OPERATIONAL_DESK_TARGET_PERCENT` | `95` | cel zarządcy: rezerwacje na sprawnych stanowiskach |
 | `DESKLY_CHECK_IN_EARLIEST` | `07:00` | od której godziny działa check-in (RB-04) |
 | `DESKLY_OUTAGE_GRACE_MINUTES` | `15` | przesunięcie terminu po awarii check-in (RB-09) |
 | `DESKLY_CHECK_IN_HEALTH_URL` | `http://localhost:8000/health/` | adres sprawdzany przez monitoring |

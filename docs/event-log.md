@@ -11,6 +11,7 @@ rezerwacja, przyczyna, status przed i po, chwila zdarzenia.
 | `no_check_in` | aktywna → zwolniona automatycznie |
 | `deadline_postponed` | przesunięcie terminu po awarii (status bez zmian) |
 | `desk_swapped` | zmiana stanowiska w rezerwacji |
+| `desk_fault` | aktywna → anulowana – usterka |
 
 Ewidencja jest tylko do dopisywania (RB-08): wyzwalacz w PostgreSQL odrzuca
 `UPDATE` i `DELETE`, a panel administracyjny pokazuje ją tylko do odczytu.

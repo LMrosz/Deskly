@@ -11,6 +11,8 @@ i wysyłane z adresu `DEFAULT_FROM_EMAIL`. Linki w treści prowadzą pod
 | `deadline_postponed` | termin przesunięty po awarii check-in | właściciel |
 | `evening_reminder` | o `DESKLY_EVENING_REMINDER_TIME` dnia poprzedniego | właściciel |
 | `morning_reminder` | `DESKLY_MORNING_REMINDER_MINUTES` przed przyjściem | właściciel |
+| `fault_reported` | nowe zgłoszenie usterki | zarządcy biura |
+| `desk_fault_cancelled` | rezerwacja anulowana z powodu usterki | właściciel |
 
 Przypomnienia zawierają podpisany link anulowania – działa bez logowania,
 tylko dla tej jednej rezerwacji i tylko do jej terminu potwierdzenia.

@@ -38,3 +38,5 @@ testować bez żądań HTTP, a widoki tylko je wywołują.
 - `apps/monitoring` – monitoring dostępności check-in i ewidencja awarii.
 
 - `apps/reports` – KPI i statystyki liczone z ewidencji zdarzeń.
+
+- `apps/maintenance` – zgłoszenia usterek i lista do sprzątania.

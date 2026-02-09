@@ -41,6 +41,25 @@
     </tbody>
   </table>
 
+  <h3>Zarządca biura</h3>
+  <table>
+    <tbody>
+      <tr>
+        <td>Naprawy zlecone w ciągu 1 dnia roboczego od zgłoszenia</td>
+        <td>{% include "reports/includes/ratio.html" with ratio=office.repairs_on_time %}</td>
+      </tr>
+      <tr>
+        <td>Rezerwacje zrealizowane na sprawnych stanowiskach (cel: co najmniej {{ targets.operational }}%)</td>
+        <td>
+          {% include "reports/includes/ratio.html" with ratio=office.operational %}
+          {% if office.operational.percent is not None %}
+            {% if office.operational.percent >= targets.operational %}– cel osiągnięty{% else %}– cel nieosiągnięty{% endif %}
+          {% endif %}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
   <p>
     KPI-1: rezerwacje zwolnione automatycznie lub anulowane po godzinie przyjścia
     wśród rezerwacji aktywnych o godzinie przyjścia.

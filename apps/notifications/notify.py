@@ -58,3 +58,26 @@ def morning_reminder(reservation):
     return send_template_email(
         reservation.user, "morning_reminder", _reminder_context(reservation)
     )
+
+
+def fault_reported(report, manager):
+    """Zgłoszenie usterki trafia od razu do zarządcy, zamiast ginąć w mailach."""
+    return send_template_email(
+        manager,
+        "fault_reported",
+        {
+            "report": report,
+            "reported_at": timezone.localtime(report.reported_at),
+            "reports_url": settings.SITE_URL + reverse("maintenance:list"),
+        },
+    )
+
+
+def desk_fault_cancelled(reservation):
+    """Pracownik od razu wie, że musi wybrać inne stanowisko."""
+    path = reverse("reservations:new") + f"?date={reservation.date:%Y-%m-%d}"
+    return send_template_email(
+        reservation.user,
+        "desk_fault_cancelled",
+        {"reservation": reservation, "new_reservation_url": settings.SITE_URL + path},
+    )

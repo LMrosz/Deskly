@@ -77,3 +77,13 @@ def test_kpi_page_compares_results_with_targets(manager_client, set_now, setting
 
     assert "cel: najwyżej 10" in content
     assert "cel nieosiągnięty" in content
+
+
+@pytest.mark.django_db
+def test_kpi_page_shows_office_manager_section(manager_client, set_now):
+    set_now(2026, 12, 2, 9, 0)
+
+    content = manager_client.get(reverse("reports:kpi")).content.decode()
+
+    assert "Naprawy zlecone w ciągu 1 dnia roboczego" in content
+    assert "cel: co najmniej 95" in content

@@ -870,6 +870,21 @@ td.has-bar.is-peak::after {
     #eef1f5;
 }
 
+.badge-new {
+  background: #fdeaea;
+  color: #9b1c1c;
+}
+
+.badge-repair_ordered {
+  background: #fff4d6;
+  color: #7a4b00;
+}
+
+.badge-resolved {
+  background: #e5f5eb;
+  color: #17633a;
+}
+
 /* Logo obok nazwy aplikacji */
 body > header h1 a::before {
   content: "";

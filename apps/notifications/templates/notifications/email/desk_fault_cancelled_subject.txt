@@ -1,0 +1,1 @@
+[{{ site_name }}] Rezerwacja {{ reservation.desk.code }} anulowana z powodu usterki

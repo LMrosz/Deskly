@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     'apps.notifications',
     'apps.monitoring',
     'apps.reports',
+    'apps.maintenance',
 ]
 
 MIDDLEWARE = [
@@ -186,6 +187,10 @@ KPI_PEAK_WEEKDAYS = [
 KPI_UNUSED_TARGET_PERCENT = float(os.environ.get('DESKLY_KPI_UNUSED_TARGET_PERCENT', '10'))
 KPI_RECOVERED_TARGET_PERCENT = float(
     os.environ.get('DESKLY_KPI_RECOVERED_TARGET_PERCENT', '40')
+)
+
+KPI_OPERATIONAL_DESK_TARGET_PERCENT = float(
+    os.environ.get('DESKLY_KPI_OPERATIONAL_DESK_TARGET_PERCENT', '95')
 )
 
 # Najwcześniejsza godzina check-in w dniu rezerwacji (RB-04).

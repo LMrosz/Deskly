@@ -25,3 +25,11 @@ zwolnione stanowiska, na których tego samego dnia ktoś inny zrobił check-in
 Raport pokazuje trzy wiersze: wszystkie dni robocze, dni szczytowe
 (`DESKLY_KPI_PEAK_WEEKDAYS`, 0 = poniedziałek) oraz osobno dni, w których
 obowiązywało przesunięcie terminów po awarii – żeby awaria nie zafałszowała wyniku.
+
+## Zarządca biura
+
+- **Naprawy zlecone na czas** – zgłoszenia, dla których naprawę zlecono najpóźniej
+  w następnym dniu roboczym po zgłoszeniu.
+- **Rezerwacje na sprawnych stanowiskach** (cel: `DESKLY_KPI_OPERATIONAL_DESK_TARGET_PERCENT`,
+  domyślnie 95%) – rezerwacje z potwierdzoną obecnością, przy których tego dnia nikt
+  nie zgłosił usterki stanowiska.

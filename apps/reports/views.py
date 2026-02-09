@@ -6,8 +6,10 @@ from django.shortcuts import render
 from apps.accounts.decorators import office_manager_required
 from apps.core import clock
 
+from apps.maintenance.kpi import reservations_on_operational_desks, repairs_ordered_on_time
+
 from .forms import PeriodForm
-from .kpi import build_report
+from .kpi import build_report, working_days
 
 DEFAULT_PERIOD_DAYS = 30
 
@@ -25,9 +27,16 @@ def kpi(request):
     targets = {
         "unused": settings.KPI_UNUSED_TARGET_PERCENT,
         "recovered": settings.KPI_RECOVERED_TARGET_PERCENT,
+        "operational": settings.KPI_OPERATIONAL_DESK_TARGET_PERCENT,
+    }
+    office = {
+        "repairs_on_time": repairs_ordered_on_time(report.start, report.end),
+        "operational": reservations_on_operational_desks(
+            working_days(report.start, report.end)
+        ),
     }
     return render(
         request,
         "reports/kpi.html",
-        {"form": form, "report": report, "targets": targets},
+        {"form": form, "report": report, "targets": targets, "office": office},
     )

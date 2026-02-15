@@ -223,3 +223,56 @@ Deskly.confirmations["disable-desk"] = {
   pl: "Wyłączyć stanowisko? Wszystkie jego przyszłe rezerwacje zostaną anulowane, a pracownicy dostaną e-mail.",
   en: "Take the desk out of order? All its upcoming reservations will be cancelled and employees notified by email."
 };
+
+/* Lista sprzątania: kliknięcie odhacza stanowisko; stan pamiętany w przeglądarce dla danego dnia. */
+Deskly.ready(function () {
+  "use strict";
+
+  document.querySelectorAll(".checklist").forEach(function (list) {
+    var key = "deskly-checklist:" + window.location.pathname + window.location.search;
+    var done = {};
+    try {
+      done = JSON.parse(window.localStorage.getItem(key)) || {};
+    } catch (error) {
+      done = {};
+    }
+
+    function save() {
+      try {
+        window.localStorage.setItem(key, JSON.stringify(done));
+      } catch (error) {
+        /* Brak dostępu do pamięci przeglądarki – odhaczenia działają do odświeżenia strony. */
+      }
+    }
+
+    list.querySelectorAll("li").forEach(function (item) {
+      var id = item.textContent.trim();
+      item.setAttribute("role", "checkbox");
+      item.tabIndex = 0;
+
+      function render() {
+        item.classList.toggle("is-done", !!done[id]);
+        item.setAttribute("aria-checked", done[id] ? "true" : "false");
+      }
+
+      function flip() {
+        if (done[id]) {
+          delete done[id];
+        } else {
+          done[id] = true;
+        }
+        save();
+        render();
+      }
+
+      item.addEventListener("click", flip);
+      item.addEventListener("keydown", function (event) {
+        if (event.key === " " || event.key === "Enter") {
+          event.preventDefault();
+          flip();
+        }
+      });
+      render();
+    });
+  });
+});

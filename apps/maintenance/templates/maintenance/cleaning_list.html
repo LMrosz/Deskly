@@ -10,7 +10,7 @@
   </form>
   {% if desks %}
     <p>Używane stanowiska: {{ desks|length }}.</p>
-    <ul>
+    <ul class="checklist">
       {% for desk in desks %}
         <li>{{ desk.code }}{% if desk.zone %} ({{ desk.zone }}){% endif %}</li>
       {% endfor %}

@@ -12,3 +12,7 @@ class FaultReportForm(forms.ModelForm):
                 attrs={"rows": 4, "placeholder": "Np. nie działa monitor, brak krzesła."}
             )
         }
+
+
+class CleaningDayForm(forms.Form):
+    date = forms.DateField(label="Dzień", widget=forms.DateInput(attrs={"type": "date"}))

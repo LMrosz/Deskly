@@ -19,3 +19,10 @@ Na liście otwartych zgłoszeń (`/maintenance/`) zarządca może:
   innych otwartych zgłoszeń.
 
 Potwierdzone dzisiejsze rezerwacje nie są anulowane – ta osoba już siedzi przy biurku.
+
+## Lista do sprzątania
+
+`/maintenance/cleaning/` pokazuje stanowiska, przy których danego dnia ktoś
+potwierdził obecność – tylko te trzeba sprzątać i dezynfekować. Domyślnie dzień
+bieżący; listę można wydrukować albo odhaczać na telefonie (stan odhaczenia
+zostaje tylko w tej przeglądarce).

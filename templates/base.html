@@ -16,6 +16,7 @@
       {% if can_manage_office %}
         <a href="{% url 'desks:qr_sheet' %}">Kody QR</a>
         <a href="{% url 'maintenance:list' %}">Usterki</a>
+        <a href="{% url 'maintenance:cleaning' %}">Sprzątanie</a>
         <a href="{% url 'reports:kpi' %}">KPI</a>
       {% endif %}
       {% if user.is_authenticated %}

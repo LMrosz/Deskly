@@ -4,11 +4,13 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
 from apps.accounts.decorators import office_manager_required
+from apps.core import clock
 from apps.desks.models import Desk
 
 from .exceptions import MaintenanceError
-from .forms import FaultReportForm
+from .forms import CleaningDayForm, FaultReportForm
 from .models import FaultReport
+from .selectors import used_desks
 from .services import (
     order_repair,
     report_fault,
@@ -78,3 +80,15 @@ def resolve(request, pk):
     else:
         messages.success(request, f"Usterka stanowiska {report.desk.code} usunięta.")
     return redirect("maintenance:list")
+
+
+@office_manager_required
+def cleaning_list(request):
+    """Lista dla ekipy sprzątającej: tylko faktycznie używane stanowiska."""
+    form = CleaningDayForm(request.GET or None, initial={"date": clock.today()})
+    day = form.cleaned_data["date"] if form.is_valid() else clock.today()
+    return render(
+        request,
+        "maintenance/cleaning_list.html",
+        {"form": form, "day": day, "desks": used_desks(day)},
+    )

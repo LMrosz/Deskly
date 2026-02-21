@@ -19,3 +19,16 @@ def office_manager_required(view):
         return view(request, *args, **kwargs)
 
     return wrapper
+
+
+def team_lead_required(view):
+    """Widoki kierownika zespołu: tylko osoby, które prowadzą jakiś zespół."""
+
+    @login_required
+    @wraps(view)
+    def wrapper(request, *args, **kwargs):
+        if not request.user.led_teams.exists():
+            raise PermissionDenied
+        return view(request, *args, **kwargs)
+
+    return wrapper

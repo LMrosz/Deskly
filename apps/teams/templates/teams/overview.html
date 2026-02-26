@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Moje zespoły – {{ site_name }}{% endblock %}
+
+{% block content %}
+  <h2>Moje zespoły</h2>
+  {% for row in rows %}
+    <section>
+      <h3>{{ row.team.name }} ({{ row.team.members.all|length }} os.)</h3>
+      {% if row.upcoming %}
+        <ul>
+          {% for day in row.upcoming %}
+            <li>
+              <a href="{% url 'teams:day' day.pk %}">{{ day.date|date:"l, d.m.Y" }}</a>
+              {% if day.note %}– {{ day.note }}{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>Brak zaplanowanych dni zespołowych.</p>
+      {% endif %}
+      <form method="post" action="{% url 'teams:plan_day' row.team.pk %}">
+        {% csrf_token %}
+        {{ row.form.as_p }}
+        <button type="submit">Zaplanuj dzień zespołowy</button>
+      </form>
+    </section>
+  {% endfor %}
+{% endblock %}

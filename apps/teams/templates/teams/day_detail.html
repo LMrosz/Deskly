@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}{{ day }} – {{ site_name }}{% endblock %}
+
+{% block content %}
+  <h2>{{ day.team.name }}: {{ day.date|date:"l, d.m.Y" }}</h2>
+  {% if day.note %}<p>{{ day.note }}</p>{% endif %}
+  <table>
+    <thead><tr><th>Osoba</th><th>Stan</th><th>Stanowisko</th></tr></thead>
+    <tbody>
+      {% for item in presence %}
+        <tr>
+          <td>{{ item.member.get_full_name|default:item.member.username }}</td>
+          <td>{{ item.state }}</td>
+          <td>{{ item.desk|default:"—" }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p><a href="{% url 'teams:overview' %}">Wróć do zespołów</a></p>
+{% endblock %}

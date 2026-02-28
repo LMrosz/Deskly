@@ -36,9 +36,19 @@ from .services import (
 
 @login_required
 def my_reservations(request):
-    reservations = upcoming_reservations(request.user, clock.today())
+    from apps.teams.selectors import upcoming_team_days
+
+    today = clock.today()
+    reservations = upcoming_reservations(request.user, today)
+    booked_dates = {reservation.date for reservation in reservations}
+    team_days = [
+        {"day": day, "booked": day.date in booked_dates}
+        for day in upcoming_team_days(request.user, today)
+    ]
     return render(
-        request, "reservations/my_reservations.html", {"reservations": reservations}
+        request,
+        "reservations/my_reservations.html",
+        {"reservations": reservations, "team_days": team_days},
     )
 
 

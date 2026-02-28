@@ -44,3 +44,12 @@ def team_day_presence(team_day):
         else:
             presence.append(MemberPresence(member, MemberPresence.ABSENT))
     return presence
+
+
+def upcoming_team_days(user, from_date):
+    """Dni zespołowe zespołów, do których należy pracownik."""
+    from .models import TeamDay
+
+    return TeamDay.objects.filter(team__members=user, date__gte=from_date).select_related(
+        "team"
+    )

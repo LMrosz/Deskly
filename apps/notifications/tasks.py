@@ -55,3 +55,12 @@ def send_desk_fault_cancelled(reservation_id):
         pk=reservation_id
     )
     return notify.desk_fault_cancelled(reservation)
+
+
+@shared_task(autoretry_for=(OSError,), retry_backoff=True, max_retries=5)
+def send_team_day_planned(team_day_id):
+    from apps.teams.models import TeamDay
+
+    team_day = TeamDay.objects.select_related("team__lead").get(pk=team_day_id)
+    members = team_day.team.members.filter(is_active=True)
+    return sum(notify.team_day_planned(team_day, member) for member in members)

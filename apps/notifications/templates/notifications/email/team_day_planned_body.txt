@@ -1,0 +1,8 @@
+Cześć {{ user.first_name|default:user.username }},
+
+{{ team_day.team.lead.get_full_name|default:team_day.team.lead.username }} zaplanował(a) dzień zespołowy
+zespołu {{ team_day.team.name }}: {{ team_day.date|date:"l, d.m.Y" }}.
+{% if team_day.note %}
+Cel: {{ team_day.note }}
+{% endif %}
+Zarezerwuj stanowisko na ten dzień: {{ booking_url }}

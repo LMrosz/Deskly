@@ -40,3 +40,20 @@ def test_same_day_cannot_be_planned_twice(set_now):
 
     with pytest.raises(TeamDayAlreadyPlanned):
         plan_team_day(team, datetime.date(2026, 11, 17))
+
+
+@pytest.mark.django_db
+def test_members_are_emailed_about_planned_day(set_now, django_capture_on_commit_callbacks):
+    from django.core import mail
+
+    from apps.reservations.tests.factories import make_user
+
+    team = make_team(members=[make_user("p1", email="kasia@example.com"), make_user("p2")])
+    set_now(2026, 11, 10, 12, 0)
+
+    with django_capture_on_commit_callbacks(execute=True):
+        plan_team_day(team, datetime.date(2026, 11, 17), "Sprint")
+
+    assert [message.to for message in mail.outbox] == [["kasia@example.com"]]
+    assert "17.11.2026" in mail.outbox[0].subject
+    assert "?date=2026-11-17" in mail.outbox[0].body

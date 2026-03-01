@@ -1,0 +1,1 @@
+[{{ site_name }}] Dzień zespołowy {{ team_day.team.name }} – {{ team_day.date|date:"d.m.Y" }}

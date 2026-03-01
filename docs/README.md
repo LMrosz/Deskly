@@ -16,6 +16,7 @@ Opis działania i budowy aplikacji. Instrukcja uruchomienia jest w [README](../R
 - [Ewidencja zdarzeń](event-log.md)
 - [Wskaźniki KPI](kpi.md)
 - [Obsługa biura](office.md)
+- [Zespoły i dni zespołowe](teams.md)
 - [Interfejs](frontend.md)
 
 ## Decyzje architektoniczne (ADR)

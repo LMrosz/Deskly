@@ -13,6 +13,7 @@ i wysyłane z adresu `DEFAULT_FROM_EMAIL`. Linki w treści prowadzą pod
 | `morning_reminder` | `DESKLY_MORNING_REMINDER_MINUTES` przed przyjściem | właściciel |
 | `fault_reported` | nowe zgłoszenie usterki | zarządcy biura |
 | `desk_fault_cancelled` | rezerwacja anulowana z powodu usterki | właściciel |
+| `team_day_planned` | kierownik zaplanował dzień zespołowy | członkowie zespołu |
 
 Przypomnienia zawierają podpisany link anulowania – działa bez logowania,
 tylko dla tej jednej rezerwacji i tylko do jej terminu potwierdzenia.

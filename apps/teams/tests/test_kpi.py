@@ -34,8 +34,8 @@ def test_counts_past_team_days_with_75_percent_presence(set_now):
         check_in(member, good)  # 3 z 4 = 75%
     for member in members[:2]:
         check_in(member, bad)  # 2 z 4 = 50%
-    make_team("Pusty")  # zespół bez członków nie wchodzi do wyniku
-    TeamDay.objects.create(team=TeamDay.objects.get(date=good).team.__class__.objects.get(name="Pusty"), date=good)
+    empty = make_team("Pusty")  # zespół bez członków nie wchodzi do wyniku
+    TeamDay.objects.create(team=empty, date=good)
     set_now(2026, 11, 20, 12, 0)
 
     assert team_days_with_quorum(datetime.date(2026, 11, 1), datetime.date(2026, 11, 30)) == Ratio(1, 2)

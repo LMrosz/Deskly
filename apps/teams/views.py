@@ -3,28 +3,46 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
 from apps.accounts.decorators import team_lead_required
+import datetime
+
+from django.conf import settings
+
 from apps.core import clock
 
 from .exceptions import TeamDayError
 from .forms import TeamDayForm
+from .kpi import team_days_with_quorum
 from .models import TeamDay
 from .selectors import team_day_presence
 from .services import plan_team_day
+
+RECENT_DAYS = 30
 
 
 @team_lead_required
 def overview(request):
     teams = request.user.led_teams.prefetch_related("members")
     today = clock.today()
+    since = today - datetime.timedelta(days=RECENT_DAYS)
     rows = [
         {
             "team": team,
             "upcoming": team.days.filter(date__gte=today),
             "form": TeamDayForm(prefix=f"team-{team.pk}"),
+            "recent": team.days.filter(date__lt=today, date__gte=since).order_by("-date"),
+            "quorum": team_days_with_quorum(since, today, teams=[team]),
         }
         for team in teams
     ]
-    return render(request, "teams/overview.html", {"rows": rows})
+    targets = {
+        "presence": settings.KPI_TEAM_PRESENCE_THRESHOLD_PERCENT,
+        "days": settings.KPI_TEAM_DAYS_TARGET_PERCENT,
+    }
+    return render(
+        request,
+        "teams/overview.html",
+        {"rows": rows, "targets": targets, "recent_days": RECENT_DAYS},
+    )
 
 
 @team_lead_required

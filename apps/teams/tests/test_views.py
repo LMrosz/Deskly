@@ -69,3 +69,13 @@ def test_day_detail_lists_members(lead_client, team):
 
     assert "Kasia" in content
     assert "brak rezerwacji" in content
+
+
+def test_overview_shows_recent_team_days_result(lead_client, team, set_now):
+    TeamDay.objects.create(team=team, date=datetime.date(2026, 11, 17))
+    set_now(2026, 11, 20, 12, 0)
+
+    content = lead_client.get(reverse("teams:overview")).content.decode()
+
+    assert "co najmniej 75" in content
+    assert "0,0% (0 z 1)" in content

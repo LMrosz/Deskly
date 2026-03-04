@@ -8,6 +8,8 @@ from apps.core import clock
 
 from apps.maintenance.kpi import reservations_on_operational_desks, repairs_ordered_on_time
 
+from apps.teams.kpi import team_days_with_quorum
+
 from .forms import PeriodForm
 from .kpi import build_report, working_days
 
@@ -28,7 +30,10 @@ def kpi(request):
         "unused": settings.KPI_UNUSED_TARGET_PERCENT,
         "recovered": settings.KPI_RECOVERED_TARGET_PERCENT,
         "operational": settings.KPI_OPERATIONAL_DESK_TARGET_PERCENT,
+        "team_presence": settings.KPI_TEAM_PRESENCE_THRESHOLD_PERCENT,
+        "team_days": settings.KPI_TEAM_DAYS_TARGET_PERCENT,
     }
+    team_days = team_days_with_quorum(report.start, report.end)
     office = {
         "repairs_on_time": repairs_ordered_on_time(report.start, report.end),
         "operational": reservations_on_operational_desks(
@@ -38,5 +43,5 @@ def kpi(request):
     return render(
         request,
         "reports/kpi.html",
-        {"form": form, "report": report, "targets": targets, "office": office},
+        {"form": form, "report": report, "targets": targets, "office": office, "team_days": team_days},
     )

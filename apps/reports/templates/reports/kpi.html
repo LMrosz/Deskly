@@ -60,6 +60,16 @@
     </tbody>
   </table>
 
+  <h3>Kierownicy zespołów</h3>
+  <p>
+    Dni zespołowe z obecnością co najmniej {{ targets.team_presence }}% członków
+    (cel: co najmniej {{ targets.team_days }}%):
+    {% include "reports/includes/ratio.html" with ratio=team_days %}
+    {% if team_days.percent is not None %}
+      {% if team_days.percent >= targets.team_days %}– cel osiągnięty{% else %}– cel nieosiągnięty{% endif %}
+    {% endif %}
+  </p>
+
   <p>
     KPI-1: rezerwacje zwolnione automatycznie lub anulowane po godzinie przyjścia
     wśród rezerwacji aktywnych o godzinie przyjścia.

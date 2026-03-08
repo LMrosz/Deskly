@@ -81,3 +81,12 @@ def desk_fault_cancelled(reservation):
         "desk_fault_cancelled",
         {"reservation": reservation, "new_reservation_url": settings.SITE_URL + path},
     )
+
+
+def team_day_planned(team_day, member):
+    path = reverse("reservations:new") + f"?date={team_day.date:%Y-%m-%d}"
+    return send_template_email(
+        member,
+        "team_day_planned",
+        {"team_day": team_day, "booking_url": settings.SITE_URL + path},
+    )

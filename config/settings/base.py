@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     'apps.monitoring',
     'apps.reports',
     'apps.maintenance',
+    'apps.teams',
 ]
 
 MIDDLEWARE = [
@@ -192,6 +193,12 @@ KPI_RECOVERED_TARGET_PERCENT = float(
 KPI_OPERATIONAL_DESK_TARGET_PERCENT = float(
     os.environ.get('DESKLY_KPI_OPERATIONAL_DESK_TARGET_PERCENT', '95')
 )
+
+# Kierownik zespołu: dzień zespołowy jest udany przy obecności co najmniej N% członków.
+KPI_TEAM_PRESENCE_THRESHOLD_PERCENT = float(
+    os.environ.get('DESKLY_KPI_TEAM_PRESENCE_THRESHOLD_PERCENT', '75')
+)
+KPI_TEAM_DAYS_TARGET_PERCENT = float(os.environ.get('DESKLY_KPI_TEAM_DAYS_TARGET_PERCENT', '80'))
 
 # Najwcześniejsza godzina check-in w dniu rezerwacji (RB-04).
 CHECK_IN_EARLIEST = os.environ.get('DESKLY_CHECK_IN_EARLIEST', '07:00')

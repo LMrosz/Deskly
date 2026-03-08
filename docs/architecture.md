@@ -40,3 +40,5 @@ testować bez żądań HTTP, a widoki tylko je wywołują.
 - `apps/reports` – KPI i statystyki liczone z ewidencji zdarzeń.
 
 - `apps/maintenance` – zgłoszenia usterek i lista do sprzątania.
+
+- `apps/teams` – zespoły i dni zespołowe.

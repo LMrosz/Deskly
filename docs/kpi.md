@@ -33,3 +33,9 @@ obowiązywało przesunięcie terminów po awarii – żeby awaria nie zafałszow
 - **Rezerwacje na sprawnych stanowiskach** (cel: `DESKLY_KPI_OPERATIONAL_DESK_TARGET_PERCENT`,
   domyślnie 95%) – rezerwacje z potwierdzoną obecnością, przy których tego dnia nikt
   nie zgłosił usterki stanowiska.
+
+## Kierownicy zespołów
+
+**Dni zespołowe z obecnością** – odsetek dni zespołowych, w których obecność
+potwierdziło co najmniej `DESKLY_KPI_TEAM_PRESENCE_THRESHOLD_PERCENT` (75%)
+członków zespołu. Cel: `DESKLY_KPI_TEAM_DAYS_TARGET_PERCENT` (80%).

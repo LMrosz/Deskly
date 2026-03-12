@@ -29,3 +29,13 @@ def test_team_lead_role():
 
     assert user.is_team_lead
     assert not user.is_office_manager
+
+
+@pytest.mark.django_db
+def test_management_role():
+    from apps.accounts.models import User
+
+    user = User.objects.create_user("zarzad", role=User.Role.MANAGEMENT)
+
+    assert user.is_management
+    assert not user.is_office_manager

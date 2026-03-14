@@ -8,6 +8,24 @@ def can_manage_office(user):
     return user.is_authenticated and (user.is_staff or user.is_office_manager)
 
 
+def can_view_statistics(user):
+    """Statystyki biura: zarząd i zarządca biura."""
+    return user.is_authenticated and (
+        user.is_staff or user.is_office_manager or user.is_management
+    )
+
+
+def statistics_required(view):
+    @login_required
+    @wraps(view)
+    def wrapper(request, *args, **kwargs):
+        if not can_view_statistics(request.user):
+            raise PermissionDenied
+        return view(request, *args, **kwargs)
+
+    return wrapper
+
+
 def office_manager_required(view):
     """Gość trafia na logowanie, zalogowany pracownik dostaje 403."""
 

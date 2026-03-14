@@ -3,7 +3,7 @@ import datetime
 import pytest
 from django.utils import timezone
 
-from apps.reports.occupancy import DayUsage, daily_usage, weekday_averages
+from apps.reports.occupancy import DayUsage, daily_usage, usage_summary, weekday_averages
 from apps.reservations.models import Reservation, ReservationEvent
 from apps.reservations.tests.factories import make_desk, make_reservation, make_user
 
@@ -60,3 +60,18 @@ def test_weekday_averages():
     assert (monday.name, monday.days, monday.average_used) == ("poniedziałek", 1, 3.0)
     assert (tuesday.name, tuesday.days, tuesday.average_used) == ("wtorek", 2, 8.5)
     assert tuesday.average_used_percent == 85.0
+
+
+def test_summary_shows_peak_and_spare_desks():
+    usages = [
+        DayUsage(date=datetime.date(2026, 11, 16), desks=80, reserved=40, used=30),
+        DayUsage(date=datetime.date(2026, 11, 17), desks=80, reserved=75, used=62),
+    ]
+
+    summary = usage_summary(usages)
+
+    assert (summary.peak_used, summary.peak_date) == (62, datetime.date(2026, 11, 17))
+    assert summary.spare_at_peak == 18
+    assert summary.peak_used_percent == 77.5
+    assert summary.average_used == 46.0
+    assert usage_summary([]) is None

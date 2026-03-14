@@ -94,3 +94,32 @@ def weekday_averages(usages):
             )
         )
     return result
+
+
+@dataclass(frozen=True)
+class UsageSummary:
+    desks: int
+    peak_used: int
+    peak_date: object
+    average_used: float
+
+    @property
+    def spare_at_peak(self):
+        """Stanowiska wolne nawet w najbardziej obłożonym dniu."""
+        return self.desks - self.peak_used
+
+    @property
+    def peak_used_percent(self):
+        return _percent(self.peak_used, self.desks)
+
+
+def usage_summary(usages):
+    if not usages:
+        return None
+    peak = max(usages, key=lambda usage: usage.used)
+    return UsageSummary(
+        desks=peak.desks,
+        peak_used=peak.used,
+        peak_date=peak.date,
+        average_used=round(sum(u.used for u in usages) / len(usages), 1),
+    )

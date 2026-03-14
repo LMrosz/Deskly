@@ -3,7 +3,7 @@ import datetime
 import pytest
 from django.utils import timezone
 
-from apps.reports.occupancy import DayUsage, daily_usage
+from apps.reports.occupancy import DayUsage, daily_usage, weekday_averages
 from apps.reservations.models import Reservation, ReservationEvent
 from apps.reservations.tests.factories import make_desk, make_reservation, make_user
 
@@ -46,3 +46,17 @@ def test_daily_usage_counts_reserved_and_used_desks():
 
     assert tuesday_usage == DayUsage(date=TUESDAY, desks=5, reserved=3, used=2)
     assert wednesday_usage == DayUsage(date=wednesday, desks=5, reserved=0, used=0)
+
+
+def test_weekday_averages():
+    usages = [
+        DayUsage(date=datetime.date(2026, 11, 16), desks=10, reserved=4, used=3),
+        DayUsage(date=datetime.date(2026, 11, 17), desks=10, reserved=9, used=8),
+        DayUsage(date=datetime.date(2026, 11, 24), desks=10, reserved=9, used=9),
+    ]
+
+    monday, tuesday = weekday_averages(usages)
+
+    assert (monday.name, monday.days, monday.average_used) == ("poniedziałek", 1, 3.0)
+    assert (tuesday.name, tuesday.days, tuesday.average_used) == ("wtorek", 2, 8.5)
+    assert tuesday.average_used_percent == 85.0

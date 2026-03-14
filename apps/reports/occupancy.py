@@ -58,3 +58,39 @@ def daily_usage(days):
         )
         for day in days
     ]
+
+
+WEEKDAY_NAMES = ["poniedziałek", "wtorek", "środa", "czwartek", "piątek", "sobota", "niedziela"]
+
+
+@dataclass(frozen=True)
+class WeekdayUsage:
+    weekday: int
+    days: int
+    average_used: float
+    average_used_percent: object
+
+    @property
+    def name(self):
+        return WEEKDAY_NAMES[self.weekday]
+
+
+def weekday_averages(usages):
+    """Średnie zajęcie w poszczególne dni tygodnia – widać, kiedy biuro jest pełne."""
+    by_weekday = {}
+    for usage in usages:
+        by_weekday.setdefault(usage.date.weekday(), []).append(usage)
+    result = []
+    for weekday in sorted(by_weekday):
+        items = by_weekday[weekday]
+        average = sum(item.used for item in items) / len(items)
+        desks = sum(item.desks for item in items) / len(items)
+        result.append(
+            WeekdayUsage(
+                weekday=weekday,
+                days=len(items),
+                average_used=round(average, 1),
+                average_used_percent=_percent(average, desks),
+            )
+        )
+    return result

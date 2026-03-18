@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Statystyki biura – {{ site_name }}{% endblock %}
+
+{% block content %}
+  <h2>Statystyki biura</h2>
+  <form method="get">
+    {{ form.as_p }}
+    <button type="submit">Pokaż</button>
+  </form>
+  <p>Okres: {{ start|date:"d.m.Y" }} – {{ end|date:"d.m.Y" }} (dni robocze).</p>
+
+  {% if summary %}
+    <h3>Podsumowanie</h3>
+    <dl>
+      <dt>Stanowiska w biurze</dt><dd>{{ summary.desks }}</dd>
+      <dt>Średnio używanych dziennie</dt><dd>{{ summary.average_used }}</dd>
+      <dt>Najwięcej używanych</dt>
+      <dd>{{ summary.peak_used }} ({{ summary.peak_used_percent|default:"—" }}%) – {{ summary.peak_date|date:"l, d.m.Y" }}</dd>
+      <dt>Wolne nawet w szczycie</dt><dd>{{ summary.spare_at_peak }}</dd>
+    </dl>
+
+    <h3>Dni tygodnia</h3>
+    <table>
+      <thead><tr><th>Dzień</th><th>Liczba dni</th><th>Średnio używanych</th><th>Zajętość</th></tr></thead>
+      <tbody>
+        {% for weekday in weekdays %}
+          <tr>
+            <td>{{ weekday.name }}</td>
+            <td>{{ weekday.days }}</td>
+            <td>{{ weekday.average_used }}</td>
+            <td>{{ weekday.average_used_percent|default:"—" }}%</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <h3>Dzień po dniu</h3>
+    <table>
+      <thead><tr><th>Dzień</th><th>Zarezerwowane</th><th>Używane (check-in)</th><th>Zajętość</th></tr></thead>
+      <tbody>
+        {% for usage in usages %}
+          <tr>
+            <td>{{ usage.date|date:"D d.m.Y" }}</td>
+            <td>{{ usage.reserved }}</td>
+            <td>{{ usage.used }}</td>
+            <td>{{ usage.used_percent|default:"—" }}%</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>Brak zamkniętych dni roboczych w wybranym okresie.</p>
+  {% endif %}
+{% endblock %}

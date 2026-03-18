@@ -6,4 +6,5 @@ app_name = "reports"
 
 urlpatterns = [
     path("kpi/", views.kpi, name="kpi"),
+    path("statistics/", views.statistics, name="statistics"),
 ]

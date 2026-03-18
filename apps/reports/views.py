@@ -3,13 +3,14 @@ import datetime
 from django.conf import settings
 from django.shortcuts import render
 
-from apps.accounts.decorators import office_manager_required
+from apps.accounts.decorators import office_manager_required, statistics_required
 from apps.core import clock
 from apps.maintenance.kpi import reservations_on_operational_desks, repairs_ordered_on_time
 from apps.teams.kpi import team_days_with_quorum
 
 from .forms import PeriodForm
 from .kpi import build_report, working_days
+from .occupancy import daily_usage, usage_summary, weekday_averages
 
 DEFAULT_PERIOD_DAYS = 30
 
@@ -54,5 +55,29 @@ def kpi(request):
             "targets": targets,
             "office": office,
             "team_days": team_days_with_quorum(report.start, report.end),
+        },
+    )
+
+
+def _usage_for(start, end):
+    end = min(end, clock.today() - datetime.timedelta(days=1))
+    return start, end, daily_usage(working_days(start, end))
+
+
+@statistics_required
+def statistics(request):
+    """Zajętość biura dla zarządu: ile stanowisk faktycznie jest potrzebnych."""
+    form, start, end = period_from_request(request)
+    start, end, usages = _usage_for(start, end)
+    return render(
+        request,
+        "reports/statistics.html",
+        {
+            "form": form,
+            "start": start,
+            "end": end,
+            "usages": usages,
+            "weekdays": weekday_averages(usages),
+            "summary": usage_summary(usages),
         },
     )

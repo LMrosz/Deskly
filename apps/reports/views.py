@@ -1,6 +1,8 @@
+import csv
 import datetime
 
 from django.conf import settings
+from django.http import HttpResponse
 from django.shortcuts import render
 
 from apps.accounts.decorators import office_manager_required, statistics_required
@@ -81,3 +83,28 @@ def statistics(request):
             "summary": usage_summary(usages),
         },
     )
+
+
+@statistics_required
+def statistics_csv(request):
+    """Dane dzienne do arkusza zarządu (separator ; dla polskiego Excela)."""
+    _, start, end = period_from_request(request)
+    start, end, usages = _usage_for(start, end)
+    response = HttpResponse(content_type="text/csv; charset=utf-8")
+    response["Content-Disposition"] = (
+        f'attachment; filename="zajetosc_{start:%Y%m%d}_{end:%Y%m%d}.csv"'
+    )
+    response.write("﻿")  # BOM, żeby Excel poprawnie odczytał polskie znaki
+    writer = csv.writer(response, delimiter=";")
+    writer.writerow(["dzień", "stanowiska", "zarezerwowane", "używane", "zajętość %"])
+    for usage in usages:
+        writer.writerow(
+            [
+                usage.date.isoformat(),
+                usage.desks,
+                usage.reserved,
+                usage.used,
+                "" if usage.used_percent is None else str(usage.used_percent).replace(".", ","),
+            ]
+        )
+    return response

@@ -5,7 +5,7 @@ from django.conf import settings
 from django.http import HttpResponse
 from django.shortcuts import render
 
-from apps.accounts.decorators import office_manager_required, statistics_required
+from apps.accounts.decorators import statistics_required
 from apps.core import clock
 from apps.maintenance.kpi import reservations_on_operational_desks, repairs_ordered_on_time
 from apps.teams.kpi import team_days_with_quorum
@@ -31,7 +31,7 @@ def period_from_request(request):
     return form, period["start"], period["end"]
 
 
-@office_manager_required
+@statistics_required
 def kpi(request):
     form, start, end = period_from_request(request)
     report = build_report(start, end)

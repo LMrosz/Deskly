@@ -17,7 +17,10 @@
         <a href="{% url 'desks:qr_sheet' %}">Kody QR</a>
         <a href="{% url 'maintenance:list' %}">Usterki</a>
         <a href="{% url 'maintenance:cleaning' %}">Sprzątanie</a>
+      {% endif %}
+      {% if can_view_statistics %}
         <a href="{% url 'reports:kpi' %}">KPI</a>
+        <a href="{% url 'reports:statistics' %}">Statystyki</a>
       {% endif %}
       {% if user.is_authenticated %}
         <a href="{% url 'reservations:new' %}">Zarezerwuj</a>

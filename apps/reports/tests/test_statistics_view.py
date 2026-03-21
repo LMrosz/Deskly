@@ -47,3 +47,14 @@ def test_statistics_csv_export(manager_client, set_now):
         "2026-11-16;1;0;0;0,0",
         "2026-11-17;1;0;0;0,0",
     ]
+
+
+@pytest.mark.django_db
+def test_management_sees_kpi_and_statistics_links(client, set_now):
+    client.force_login(User.objects.create_user("zarzad", role=User.Role.MANAGEMENT))
+    set_now(2026, 12, 2, 9, 0)
+
+    content = client.get(reverse("reports:kpi")).content.decode()
+
+    assert reverse("reports:statistics") in content
+    assert reverse("maintenance:list") not in content

@@ -25,3 +25,21 @@ def test_staff_member_can_manage_office():
     )
 
     assert can_manage_office(admin)
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    "role, allowed",
+    [
+        (User.Role.EMPLOYEE, False),
+        (User.Role.TEAM_LEAD, False),
+        (User.Role.OFFICE_MANAGER, True),
+        (User.Role.MANAGEMENT, True),
+    ],
+)
+def test_statistics_access_by_role(role, allowed):
+    from apps.accounts.decorators import can_view_statistics
+
+    user = User.objects.create_user(f"u-{role}", role=role)
+
+    assert can_view_statistics(user) is allowed

@@ -7,6 +7,7 @@ class User(AbstractUser):
         EMPLOYEE = "employee", "pracownik"
         OFFICE_MANAGER = "office_manager", "zarządca biura"
         TEAM_LEAD = "team_lead", "kierownik zespołu"
+        MANAGEMENT = "management", "zarząd"
 
     role = models.CharField(
         "rola",
@@ -30,3 +31,7 @@ class User(AbstractUser):
     @property
     def is_team_lead(self):
         return self.role == self.Role.TEAM_LEAD
+
+    @property
+    def is_management(self):
+        return self.role == self.Role.MANAGEMENT

@@ -276,3 +276,28 @@ Deskly.ready(function () {
     });
   });
 });
+
+/* Statystyki: w każdej kolumnie z paskami wyróżnia najwyższą wartość. */
+Deskly.ready(function () {
+  "use strict";
+
+  document.querySelectorAll("main table").forEach(function (table) {
+    var columns = {};
+    table.querySelectorAll("td.has-bar").forEach(function (cell) {
+      (columns[cell.cellIndex] = columns[cell.cellIndex] || []).push(cell);
+    });
+    Object.keys(columns).forEach(function (index) {
+      var cells = columns[index];
+      if (cells.length < 3) {
+        return;
+      }
+      var peak = cells.reduce(function (best, cell) {
+        return parseFloat(cell.dataset.percent) > parseFloat(best.dataset.percent) ? cell : best;
+      });
+      if (parseFloat(peak.dataset.percent) > 0) {
+        peak.classList.add("is-peak");
+        peak.title = Deskly.text({ pl: "Najwyższa wartość", en: "Highest value" });
+      }
+    });
+  });
+});

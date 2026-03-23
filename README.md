@@ -42,13 +42,28 @@ docker compose exec web python -m pytest
 
 Technologie: Python 3.9, Django 4.2 LTS, PostgreSQL 17.
 
+## Role
+
+| Rola | Co może |
+|---|---|
+| pracownik | rezerwuje stanowiska, potwierdza obecność kodem QR, zgłasza usterki, widzi dni zespołowe |
+| zarządca biura | obsługuje usterki (zlecenie naprawy, wyłączenie stanowiska), lista do sprzątania, kody QR, KPI i statystyki |
+| kierownik zespołu | planuje dni zespołowe i sprawdza obecność zespołu (rolę daje prowadzenie zespołu w panelu admina) |
+| zarząd | KPI oraz statystyki zajętości biura z eksportem CSV |
+
 ## Struktura projektu
 
 ```
 apps/                 aplikacje Django
   accounts/           użytkownicy, role, logowanie
   core/               strona główna i elementy wspólne
-  desks/              stanowiska
+  desks/              stanowiska i kody QR
+  maintenance/        zgłoszenia usterek, lista do sprzątania
+  monitoring/         wykrywanie awarii usługi check-in (RB-09)
+  notifications/      powiadomienia e-mail
+  reports/            KPI i statystyki zajętości biura
+  reservations/       rezerwacje, check-in, zwalnianie, ewidencja zdarzeń
+  teams/              zespoły i dni zespołowe
   <app>/tests/        testy danej aplikacji
 config/               konfiguracja projektu
   settings/           base, development, test

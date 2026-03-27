@@ -4,14 +4,34 @@ Wszystkie liczby pochodzą z DemoConfig – przykład z analizy (80 biurek,
 120 osób) to tylko wartości domyślne.
 """
 
+import datetime
 import random
 from dataclasses import dataclass
 
 from django.contrib.auth.hashers import make_password
 from django.db import transaction
+from django.utils import timezone
 
 from apps.accounts.models import User
+from apps.core import clock
 from apps.desks.models import Desk, Zone
+from apps.reports.kpi import working_days
+from apps.reservations.models import Reservation, ReservationEvent
+from apps.reservations.rules import arrival_time_choices
+
+Status = Reservation.Status
+Reason = ReservationEvent.Reason
+
+# Jaka część pracowników chce przyjść w dany dzień tygodnia (pon.–pt.).
+DEMAND = {0: 0.45, 1: 0.75, 2: 0.8, 3: 0.7, 4: 0.35}
+
+# Wynik rezerwacji: (status końcowy, powód zdarzenia, prawdopodobieństwo).
+OUTCOMES = [
+    (Status.CONFIRMED, Reason.CHECK_IN, 0.78),
+    (Status.RELEASED, Reason.NO_CHECK_IN, 0.10),
+    (Status.CANCELLED_LATE, Reason.CANCELLED_BY_USER, 0.04),
+    (Status.CANCELLED_ON_TIME, Reason.CANCELLED_BY_USER, 0.08),
+]
 
 FIRST_NAMES = ["Kasia", "Tomek", "Ania", "Piotr", "Ola", "Marek", "Ewa", "Kuba", "Magda", "Paweł"]
 LAST_NAMES = ["Nowak", "Kowalski", "Wiśniewska", "Wójcik", "Kamińska", "Lewandowski", "Zając"]
@@ -40,7 +60,12 @@ def seed_demo(config):
     with transaction.atomic():
         desks = _create_desks(config)
         users = _create_users(config, rng)
-    return {"stanowiska": len(desks), "pracownicy": len(users)}
+        history = _create_history(config, rng, desks, users)
+    return {
+        "stanowiska": len(desks),
+        "pracownicy": len(users),
+        "rezerwacje historyczne": len(history),
+    }
 
 
 def _create_desks(config):
@@ -81,3 +106,97 @@ def _create_users(config, rng):
         user.email = f"{user.username}@example.com"
     User.objects.bulk_create(staff)
     return User.objects.bulk_create(employees)
+
+
+def _at(day, time, minutes=0):
+    moment = datetime.datetime.combine(day, time) + datetime.timedelta(minutes=minutes)
+    return timezone.make_aware(moment)
+
+
+def _morning_arrivals():
+    return [t for t in arrival_time_choices() if t <= datetime.time(10, 0)]
+
+
+def _pick_outcome(rng):
+    roll = rng.random()
+    for status, reason, probability in OUTCOMES:
+        if roll < probability:
+            return status, reason
+        roll -= probability
+    return OUTCOMES[0][:2]
+
+
+def _history_days(config):
+    today = clock.today()
+    return working_days(
+        today - datetime.timedelta(days=config.history_days),
+        today - datetime.timedelta(days=1),
+    )
+
+
+def _create_history(config, rng, desks, users):
+    """Minione dni robocze: rezerwacje z kompletną ewidencją zdarzeń (RB-08)."""
+    arrivals = _morning_arrivals()
+    reservations, outcomes = [], []
+    for day in _history_days(config):
+        demand = DEMAND[day.weekday()] * rng.uniform(0.9, 1.1)
+        wanting = rng.sample(users, min(len(users), round(len(users) * demand)))
+        for user, desk in zip(wanting, rng.sample(desks, len(desks))):
+            booked_days_before = rng.randint(1, 10)
+            reservation = Reservation(
+                user=user,
+                desk=desk,
+                date=day,
+                arrival_time=rng.choice(arrivals),
+                created_at=_at(
+                    day - datetime.timedelta(days=booked_days_before),
+                    datetime.time(rng.randint(8, 20), rng.randint(0, 59)),
+                ),
+            )
+            reservation.confirmation_deadline = reservation.default_confirmation_deadline()
+            reservation.status, reason = _pick_outcome(rng)
+            reservations.append(reservation)
+            outcomes.append(reason)
+
+    Reservation.objects.bulk_create(reservations)
+    events = []
+    for reservation, reason in zip(reservations, outcomes):
+        events.append(_event(reservation, "", Status.ACTIVE, Reason.CREATED, reservation.created_at))
+        events.append(
+            _event(
+                reservation,
+                Status.ACTIVE,
+                reservation.status,
+                reason,
+                _final_event_time(rng, reservation),
+            )
+        )
+        if reservation.status == Status.CONFIRMED:
+            reservation.checked_in_at = events[-1].occurred_at
+    Reservation.objects.bulk_update(
+        [r for r in reservations if r.checked_in_at], ["checked_in_at"]
+    )
+    ReservationEvent.objects.bulk_create(events)
+    return reservations
+
+
+def _final_event_time(rng, reservation):
+    arrival = reservation.arrival_at
+    if reservation.status == Status.CONFIRMED:
+        return arrival + datetime.timedelta(minutes=rng.randint(-20, 40))
+    if reservation.status == Status.RELEASED:
+        return reservation.confirmation_deadline
+    if reservation.status == Status.CANCELLED_LATE:
+        return arrival + datetime.timedelta(minutes=rng.randint(5, 50))
+    earliest = reservation.created_at + datetime.timedelta(minutes=5)
+    return max(earliest, arrival - datetime.timedelta(minutes=rng.randint(30, 900)))
+
+
+def _event(reservation, from_status, to_status, reason, at):
+    return ReservationEvent(
+        reservation=reservation,
+        from_status=from_status,
+        to_status=to_status,
+        reason=reason,
+        occurred_at=at.replace(microsecond=0),
+    )

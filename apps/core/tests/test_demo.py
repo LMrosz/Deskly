@@ -26,3 +26,30 @@ def test_creates_desks_in_zones_and_users(seeded):
 def test_refuses_to_seed_twice(seeded):
     with pytest.raises(CommandError, match="pustej bazy"):
         call_command("seed_demo", desks=5, users=5)
+
+
+
+def test_history_has_complete_event_log(seeded):
+    from apps.reservations.models import Reservation, ReservationEvent
+
+    reservations = Reservation.objects.all()
+    assert reservations.exists()
+    assert not reservations.filter(status=Reservation.Status.ACTIVE).filter(
+        date__lt="2026-12-02"
+    ).exists()
+    for reservation in reservations:
+        reasons = list(reservation.events.order_by("occurred_at").values_list("reason", flat=True))
+        assert reasons[0] == ReservationEvent.Reason.CREATED
+        assert len(reasons) == 2
+
+
+def test_history_gives_sensible_kpi(seeded):
+    import datetime
+
+    from apps.reports.kpi import build_report
+
+    report = build_report(datetime.date(2026, 11, 1), datetime.date(2026, 12, 1))
+
+    everything = report.rows[0]
+    assert everything.unused.denominator > 0
+    assert 0 < everything.unused.percent < 40

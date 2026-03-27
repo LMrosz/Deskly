@@ -8,6 +8,7 @@ import datetime
 import random
 from dataclasses import dataclass
 
+from django.conf import settings
 from django.contrib.auth.hashers import make_password
 from django.db import transaction
 from django.utils import timezone
@@ -32,6 +33,9 @@ OUTCOMES = [
     (Status.CANCELLED_LATE, Reason.CANCELLED_BY_USER, 0.04),
     (Status.CANCELLED_ON_TIME, Reason.CANCELLED_BY_USER, 0.08),
 ]
+
+# Szansa, że zwolnione stanowisko zajmie tego samego dnia ktoś inny (KPI-3).
+TAKEOVER_PROBABILITY = 0.45
 
 FIRST_NAMES = ["Kasia", "Tomek", "Ania", "Piotr", "Ola", "Marek", "Ewa", "Kuba", "Magda", "Paweł"]
 LAST_NAMES = ["Nowak", "Kowalski", "Wiśniewska", "Wójcik", "Kamińska", "Lewandowski", "Zając"]
@@ -61,6 +65,7 @@ def seed_demo(config):
         desks = _create_desks(config)
         users = _create_users(config, rng)
         history = _create_history(config, rng, desks, users)
+        history += _take_over_released_desks(rng, history, users)
     return {
         "stanowiska": len(desks),
         "pracownicy": len(users),
@@ -200,3 +205,56 @@ def _event(reservation, from_status, to_status, reason, at):
         reason=reason,
         occurred_at=at.replace(microsecond=0),
     )
+
+
+def _take_over_released_desks(rng, history, users):
+    """Ktoś bez rezerwacji rezerwuje zwolnione biurko i potwierdza obecność."""
+    busy = {}
+    for reservation in history:
+        busy.setdefault(reservation.date, set()).add(reservation.user_id)
+    step = datetime.timedelta(minutes=settings.ARRIVAL_TIME_STEP_MINUTES)
+    latest = arrival_time_choices()[-1]
+
+    taken_over = []
+    for released in [r for r in history if r.status == Status.RELEASED]:
+        if rng.random() >= TAKEOVER_PROBABILITY:
+            continue
+        candidates = [u for u in users if u.pk not in busy[released.date]]
+        arrival = (released.confirmation_deadline + step).astimezone(
+            timezone.get_current_timezone()
+        )
+        arrival_time = arrival.time().replace(minute=arrival.minute // 15 * 15, second=0, microsecond=0)
+        if not candidates or arrival_time > latest:
+            continue
+        user = rng.choice(candidates)
+        busy[released.date].add(user.pk)
+        reservation = Reservation(
+            user=user,
+            desk=released.desk,
+            date=released.date,
+            arrival_time=arrival_time,
+            status=Status.CONFIRMED,
+            created_at=released.confirmation_deadline + datetime.timedelta(minutes=2),
+        )
+        reservation.confirmation_deadline = reservation.default_confirmation_deadline()
+        reservation.checked_in_at = (
+            reservation.created_at + datetime.timedelta(minutes=10)
+        ).replace(microsecond=0)
+        taken_over.append(reservation)
+
+    Reservation.objects.bulk_create(taken_over)
+    ReservationEvent.objects.bulk_create(
+        event
+        for reservation in taken_over
+        for event in (
+            _event(reservation, "", Status.ACTIVE, Reason.CREATED, reservation.created_at),
+            _event(
+                reservation,
+                Status.ACTIVE,
+                Status.CONFIRMED,
+                Reason.CHECK_IN,
+                reservation.checked_in_at,
+            ),
+        )
+    )
+    return taken_over

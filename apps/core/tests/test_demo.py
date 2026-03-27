@@ -53,3 +53,19 @@ def test_history_gives_sensible_kpi(seeded):
     everything = report.rows[0]
     assert everything.unused.denominator > 0
     assert 0 < everything.unused.percent < 40
+
+
+
+@pytest.mark.django_db
+def test_some_released_desks_are_taken_over(set_now):
+    import datetime
+
+    from apps.reports.kpi import recovered_capacity, working_days
+
+    set_now(2026, 12, 2, 12, 0)
+    seed_demo(DemoConfig(desks=20, users=30, zones=2, history_days=30, upcoming_days=0))
+
+    ratio = recovered_capacity(
+        working_days(datetime.date(2026, 11, 1), datetime.date(2026, 12, 1))
+    )
+    assert 0 < ratio.numerator < ratio.denominator

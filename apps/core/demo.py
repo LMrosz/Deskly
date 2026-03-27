@@ -223,7 +223,10 @@ def _take_over_released_desks(rng, history, users):
         arrival = (released.confirmation_deadline + step).astimezone(
             timezone.get_current_timezone()
         )
-        arrival_time = arrival.time().replace(minute=arrival.minute // 15 * 15, second=0, microsecond=0)
+        minutes = settings.ARRIVAL_TIME_STEP_MINUTES
+        arrival_time = arrival.time().replace(
+            minute=arrival.minute // minutes * minutes, second=0, microsecond=0
+        )
         if not candidates or arrival_time > latest:
             continue
         user = rng.choice(candidates)

@@ -69,3 +69,13 @@ def test_some_released_desks_are_taken_over(set_now):
         working_days(datetime.date(2026, 11, 1), datetime.date(2026, 12, 1))
     )
     assert 0 < ratio.numerator < ratio.denominator
+
+
+
+def test_teams_with_weekly_team_days(seeded):
+    from apps.teams.models import Team, TeamDay
+
+    team = Team.objects.get()
+    assert team.members.count() == 8
+    assert team.lead.role == User.Role.TEAM_LEAD
+    assert TeamDay.objects.filter(team=team).count() >= 2

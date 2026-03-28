@@ -19,6 +19,7 @@ from apps.desks.models import Desk, Zone
 from apps.reports.kpi import working_days
 from apps.reservations.models import Reservation, ReservationEvent
 from apps.reservations.rules import arrival_time_choices
+from apps.teams.models import Team, TeamDay
 
 Status = Reservation.Status
 Reason = ReservationEvent.Reason
@@ -33,6 +34,11 @@ OUTCOMES = [
     (Status.CANCELLED_LATE, Reason.CANCELLED_BY_USER, 0.04),
     (Status.CANCELLED_ON_TIME, Reason.CANCELLED_BY_USER, 0.08),
 ]
+
+TEAM_SIZE = 8
+TEAM_NAMES = ["Backend", "Frontend", "Mobile", "Dane", "QA", "DevOps", "Sprzedaż", "HR"]
+# W dzień zespołowy członek zespołu przychodzi z tym prawdopodobieństwem.
+TEAM_DAY_ATTENDANCE = 0.85
 
 # Szansa, że zwolnione stanowisko zajmie tego samego dnia ktoś inny (KPI-3).
 TAKEOVER_PROBABILITY = 0.45
@@ -64,12 +70,14 @@ def seed_demo(config):
     with transaction.atomic():
         desks = _create_desks(config)
         users = _create_users(config, rng)
-        history = _create_history(config, rng, desks, users)
+        team_days = _create_teams(config, rng, users)
+        history = _create_history(config, rng, desks, users, team_days)
         history += _take_over_released_desks(rng, history, users)
     return {
         "stanowiska": len(desks),
         "pracownicy": len(users),
         "rezerwacje historyczne": len(history),
+        "dni zespołowe": len(team_days),
     }
 
 
@@ -139,13 +147,50 @@ def _history_days(config):
     )
 
 
-def _create_history(config, rng, desks, users):
+def _create_teams(config, rng, users):
+    """Zespoły po kilka osób; każdy ma co tydzień dzień zespołowy (wt.–czw.)."""
+    team_count = min(len(TEAM_NAMES), len(users) // TEAM_SIZE)
+    members_pool = rng.sample(users, team_count * TEAM_SIZE)
+    today = clock.today()
+    days = working_days(
+        today - datetime.timedelta(days=config.history_days),
+        today + datetime.timedelta(days=config.upcoming_days),
+    )
+    team_days = []
+    for index in range(team_count):
+        members = members_pool[index * TEAM_SIZE:(index + 1) * TEAM_SIZE]
+        lead = members[0]
+        lead.role = User.Role.TEAM_LEAD
+        lead.save(update_fields=["role"])
+        team = Team.objects.create(name=TEAM_NAMES[index], lead=lead)
+        team.members.set(members)
+        weekday = 1 + index % 3
+        team_days += [
+            TeamDay(team=team, date=day, note="Planowanie i wspólna praca")
+            for day in days
+            if day.weekday() == weekday
+        ]
+    return TeamDay.objects.bulk_create(team_days)
+
+
+def _create_history(config, rng, desks, users, team_days):
     """Minione dni robocze: rezerwacje z kompletną ewidencją zdarzeń (RB-08)."""
     arrivals = _morning_arrivals()
+    expected = {}
+    for team_day in team_days:
+        expected.setdefault(team_day.date, set()).update(
+            team_day.team.members.values_list("pk", flat=True)
+        )
     reservations, outcomes = [], []
     for day in _history_days(config):
         demand = DEMAND[day.weekday()] * rng.uniform(0.9, 1.1)
-        wanting = rng.sample(users, min(len(users), round(len(users) * demand)))
+        coming = [
+            u for u in users
+            if u.pk in expected.get(day, ()) and rng.random() < TEAM_DAY_ATTENDANCE
+        ]
+        others = [u for u in users if u.pk not in expected.get(day, ())]
+        extra = max(0, min(len(others), round(len(users) * demand) - len(coming)))
+        wanting = coming + rng.sample(others, extra)
         for user, desk in zip(wanting, rng.sample(desks, len(desks))):
             booked_days_before = rng.randint(1, 10)
             reservation = Reservation(

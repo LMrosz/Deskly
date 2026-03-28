@@ -38,7 +38,9 @@ OUTCOMES = [
 TEAM_SIZE = 8
 TEAM_NAMES = ["Backend", "Frontend", "Mobile", "Dane", "QA", "DevOps", "Sprzedaż", "HR"]
 # W dzień zespołowy członek zespołu przychodzi z tym prawdopodobieństwem.
-TEAM_DAY_ATTENDANCE = 0.85
+TEAM_DAY_ATTENDANCE = 0.9
+# Kto umówił się z zespołem, prawie zawsze potwierdza obecność.
+TEAM_DAY_CHECK_IN = 0.92
 
 # Szansa, że zwolnione stanowisko zajmie tego samego dnia ktoś inny (KPI-3).
 TAKEOVER_PROBABILITY = 0.45
@@ -204,7 +206,10 @@ def _create_history(config, rng, desks, users, team_days):
                 ),
             )
             reservation.confirmation_deadline = reservation.default_confirmation_deadline()
-            reservation.status, reason = _pick_outcome(rng)
+            if user in coming and rng.random() < TEAM_DAY_CHECK_IN:
+                reservation.status, reason = Status.CONFIRMED, Reason.CHECK_IN
+            else:
+                reservation.status, reason = _pick_outcome(rng)
             reservations.append(reservation)
             outcomes.append(reason)
 

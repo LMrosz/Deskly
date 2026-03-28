@@ -79,3 +79,18 @@ def test_teams_with_weekly_team_days(seeded):
     assert team.members.count() == 8
     assert team.lead.role == User.Role.TEAM_LEAD
     assert TeamDay.objects.filter(team=team).count() >= 2
+
+
+
+@pytest.mark.django_db
+def test_most_team_days_reach_quorum(set_now):
+    import datetime
+
+    from apps.teams.kpi import team_days_with_quorum
+
+    set_now(2026, 12, 2, 12, 0)
+    seed_demo(DemoConfig(desks=40, users=48, zones=2, history_days=42, upcoming_days=0))
+
+    ratio = team_days_with_quorum(datetime.date(2026, 10, 1), datetime.date(2026, 12, 1))
+    assert ratio.denominator > 0
+    assert ratio.percent >= 50

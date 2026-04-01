@@ -88,12 +88,14 @@ def seed_demo(config):
         history = _create_history(config, rng, desks, users, team_days)
         history += _take_over_released_desks(rng, history, users)
         faults = _create_faults(config, rng, desks, users)
+        upcoming = _create_upcoming(config, rng, desks, users)
     return {
         "stanowiska": len(desks),
         "pracownicy": len(users),
         "rezerwacje historyczne": len(history),
         "dni zespołowe": len(team_days),
         "zgłoszenia usterek": len(faults),
+        "nadchodzące rezerwacje": len(upcoming),
     }
 
 
@@ -357,3 +359,36 @@ def _create_faults(config, rng, desks, users):
     latest.status = FaultReport.Status.NEW
     latest.repair_ordered_at = latest.resolved_at = None
     return FaultReport.objects.bulk_create(reports)
+
+
+def _create_upcoming(config, rng, desks, users):
+    """Aktywne rezerwacje od jutra; pierwszy pracownik demo ma jedną na pewno."""
+    today = clock.today()
+    days = working_days(
+        today + datetime.timedelta(days=1),
+        today + datetime.timedelta(days=config.upcoming_days),
+    )
+    arrivals = _morning_arrivals()
+    created_at = clock.now().replace(microsecond=0)
+    reservations = []
+    for position, day in enumerate(days):
+        # Im dalej w przyszłość, tym mniej osób już zarezerwowało.
+        share = DEMAND[day.weekday()] * (0.9 - 0.1 * position)
+        wanting = rng.sample(users[1:], min(len(users) - 1, round(len(users) * share)))
+        if position == 0:
+            wanting = [users[0]] + wanting
+        for user, desk in zip(wanting, rng.sample(desks, len(desks))):
+            reservation = Reservation(
+                user=user,
+                desk=desk,
+                date=day,
+                arrival_time=rng.choice(arrivals),
+                created_at=created_at,
+            )
+            reservation.confirmation_deadline = reservation.default_confirmation_deadline()
+            reservations.append(reservation)
+    Reservation.objects.bulk_create(reservations)
+    ReservationEvent.objects.bulk_create(
+        _event(r, "", Status.ACTIVE, Reason.CREATED, created_at) for r in reservations
+    )
+    return reservations

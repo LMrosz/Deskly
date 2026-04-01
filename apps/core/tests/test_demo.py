@@ -32,7 +32,7 @@ def test_refuses_to_seed_twice(seeded):
 def test_history_has_complete_event_log(seeded):
     from apps.reservations.models import Reservation, ReservationEvent
 
-    reservations = Reservation.objects.all()
+    reservations = Reservation.objects.filter(date__lt="2026-12-02")
     assert reservations.exists()
     assert not reservations.filter(status=Reservation.Status.ACTIVE).filter(
         date__lt="2026-12-02"
@@ -102,3 +102,13 @@ def test_faults_mostly_resolved_with_one_open(seeded):
 
     assert FaultReport.objects.filter(status=FaultReport.Status.NEW).count() == 1
     assert FaultReport.objects.filter(status=FaultReport.Status.RESOLVED).exists()
+
+
+
+def test_upcoming_reservations_are_active(seeded):
+    from apps.reservations.models import Reservation
+
+    upcoming = Reservation.objects.filter(date__gt="2026-12-02")
+    assert upcoming.exists()
+    assert set(upcoming.values_list("status", flat=True)) == {Reservation.Status.ACTIVE}
+    assert upcoming.filter(user__username="demo-p001").exists()

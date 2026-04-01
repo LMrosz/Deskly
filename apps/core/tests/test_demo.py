@@ -94,3 +94,11 @@ def test_most_team_days_reach_quorum(set_now):
     ratio = team_days_with_quorum(datetime.date(2026, 10, 1), datetime.date(2026, 12, 1))
     assert ratio.denominator > 0
     assert ratio.percent >= 50
+
+
+
+def test_faults_mostly_resolved_with_one_open(seeded):
+    from apps.maintenance.models import FaultReport
+
+    assert FaultReport.objects.filter(status=FaultReport.Status.NEW).count() == 1
+    assert FaultReport.objects.filter(status=FaultReport.Status.RESOLVED).exists()

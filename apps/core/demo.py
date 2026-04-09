@@ -57,8 +57,11 @@ TEAM_DAY_CHECK_IN = 0.92
 # Szansa, że zwolnione stanowisko zajmie tego samego dnia ktoś inny (KPI-3).
 TAKEOVER_PROBABILITY = 0.45
 
-FIRST_NAMES = ["Kasia", "Tomek", "Ania", "Piotr", "Ola", "Marek", "Ewa", "Kuba", "Magda", "Paweł"]
-LAST_NAMES = ["Nowak", "Kowalski", "Wiśniewska", "Wójcik", "Kamińska", "Lewandowski", "Zając"]
+# Imiona i pasujące do nich formy nazwisk (polskie nazwiska odmieniają się przez rodzaj).
+NAMES = [
+    (["Kasia", "Ania", "Ola", "Ewa", "Magda"], ["Nowak", "Kowalska", "Wiśniewska", "Wójcik", "Kamińska", "Zając"]),
+    (["Tomek", "Piotr", "Marek", "Kuba", "Paweł"], ["Nowak", "Kowalski", "Wiśniewski", "Wójcik", "Kamiński", "Zając"]),
+]
 
 
 @dataclass
@@ -124,14 +127,16 @@ def _create_users(config, rng):
         User(username="demo-zarzadca", role=User.Role.OFFICE_MANAGER, first_name="Mateusz"),
         User(username="demo-zarzad", role=User.Role.MANAGEMENT, first_name="Zarząd"),
     ]
-    employees = [
-        User(
-            username=f"demo-p{number:03d}",
-            first_name=rng.choice(FIRST_NAMES),
-            last_name=rng.choice(LAST_NAMES),
+    employees = []
+    for number in range(1, config.users + 1):
+        first_names, last_names = rng.choice(NAMES)
+        employees.append(
+            User(
+                username=f"demo-p{number:03d}",
+                first_name=rng.choice(first_names),
+                last_name=rng.choice(last_names),
+            )
         )
-        for number in range(1, config.users + 1)
-    ]
     for user in staff + employees:
         user.password = password
         user.email = f"{user.username}@example.com"

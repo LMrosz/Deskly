@@ -112,3 +112,12 @@ def test_upcoming_reservations_are_active(seeded):
     assert upcoming.exists()
     assert set(upcoming.values_list("status", flat=True)) == {Reservation.Status.ACTIVE}
     assert upcoming.filter(user__username="demo-p001").exists()
+
+
+
+def test_names_match_grammatical_gender(seeded):
+    from apps.core.demo import NAMES
+
+    for user in User.objects.filter(username__startswith="demo-p"):
+        group = next(g for g in NAMES if user.first_name in g[0])
+        assert user.last_name in group[1]

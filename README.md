@@ -34,6 +34,31 @@ Usługi uruchamiane przez Docker Compose:
 | `beat` | harmonogram: co minutę zwalnianie rezerwacji, przypomnienia i sprawdzenie dostępności |
 | `mailpit` | lokalna skrzynka do podglądu e-maili: http://localhost:8025 |
 
+### Dane demonstracyjne
+
+Do pustej bazy można wgrać biuro z historią rezerwacji, usterkami i zespołami,
+żeby od razu zobaczyć KPI i statystyki:
+
+```sh
+docker compose exec web python manage.py seed_demo
+```
+
+Domyślnie: 80 stanowisk w 4 strefach, 120 pracowników, 60 dni historii i 7 dni
+nadchodzących rezerwacji. Każdą liczbę można zmienić, np.
+`seed_demo --desks 200 --users 300 --zones 6 --history-days 90 --seed 7`.
+
+Konta demo (hasło `deskly-demo`, zmiana: `--password`):
+
+| Login | Rola |
+|---|---|
+| `demo-admin` | administrator (panel `/admin/`) |
+| `demo-zarzadca` | zarządca biura |
+| `demo-zarzad` | zarząd |
+| `demo-p001` … | pracownicy; pierwsza osoba z każdego zespołu jest kierownikiem |
+
+Ewidencja zdarzeń jest niezmienna (RB-08), więc danych demo nie da się usunąć
+z poziomu aplikacji. Żeby zacząć od pustej bazy: `docker compose down -v`.
+
 Testy:
 
 ```sh

@@ -1,0 +1,9 @@
+<form method="post" action="{% url 'core:set_theme' %}" class="theme-toggle">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ request.get_full_path }}">
+  <button type="submit" name="theme" value="dark" class="theme-to-dark" title="Przełącz na ciemny motyw">Ciemny motyw</button>
+  <button type="submit" name="theme" value="light" class="theme-to-light" title="Przełącz na jasny motyw">Jasny motyw</button>
+  {% if theme != "system" %}
+    <button type="submit" name="theme" value="system" class="theme-system">Jak w systemie</button>
+  {% endif %}
+</form>

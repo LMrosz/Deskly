@@ -35,3 +35,19 @@ def test_external_redirect_is_blocked(client):
 
 def test_theme_change_requires_post(client):
     assert client.get(reverse("core:set_theme")).status_code == 405
+
+
+
+def test_navigation_has_theme_toggle(client):
+    content = client.get(reverse("core:home")).content.decode()
+
+    assert reverse("core:set_theme") in content
+    assert 'value="dark"' in content
+    assert 'value="light"' in content
+    assert 'value="system"' not in content
+
+
+def test_reset_to_system_offered_after_manual_choice(client):
+    client.cookies["deskly_theme"] = "light"
+
+    assert 'value="system"' in client.get(reverse("core:home")).content.decode()

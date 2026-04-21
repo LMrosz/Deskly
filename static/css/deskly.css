@@ -1039,6 +1039,49 @@ main section form {
   border-top: 1px solid var(--border);
 }
 
+/* Przełącznik motywu: widać tylko przycisk przeciwnego motywu. */
+.theme-toggle {
+  display: inline-flex;
+  gap: 0.25rem;
+  margin: 0;
+}
+
+.theme-toggle button {
+  background: transparent;
+  color: var(--text-muted);
+  border-color: var(--border);
+  padding: 0.25rem 0.6rem;
+  font-size: 0.85rem;
+}
+
+.theme-toggle button:hover {
+  color: var(--text);
+  background: var(--surface-sunken);
+  border-color: var(--border);
+}
+
+.theme-to-light {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-to-dark {
+    display: none;
+  }
+
+  :root:not([data-theme="light"]) .theme-to-light {
+    display: inline-flex;
+  }
+}
+
+:root[data-theme="dark"] .theme-to-dark {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-to-light {
+  display: inline-flex;
+}
+
 /* Logo obok nazwy aplikacji */
 body > header h1 a::before {
   content: "";

@@ -4,6 +4,7 @@ from django import forms
 from django.conf import settings
 
 from apps.core import clock
+from apps.core.widgets import NativeDateInput
 from apps.desks.models import Desk
 
 from .rules import arrival_time_choices, default_arrival_time
@@ -16,7 +17,7 @@ def _time_choices():
 class DayForm(forms.Form):
     """Wybór dnia, dla którego pokazujemy wolne stanowiska."""
 
-    date = forms.DateField(label="Dzień", widget=forms.DateInput(attrs={"type": "date"}))
+    date = forms.DateField(label="Dzień", widget=NativeDateInput())
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

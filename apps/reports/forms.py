@@ -1,9 +1,11 @@
 from django import forms
 
+from apps.core.widgets import NativeDateInput
+
 
 class PeriodForm(forms.Form):
-    start = forms.DateField(label="Od", widget=forms.DateInput(attrs={"type": "date"}))
-    end = forms.DateField(label="Do", widget=forms.DateInput(attrs={"type": "date"}))
+    start = forms.DateField(label="Od", widget=NativeDateInput())
+    end = forms.DateField(label="Do", widget=NativeDateInput())
 
     def clean(self):
         cleaned = super().clean()

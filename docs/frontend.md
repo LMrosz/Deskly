@@ -24,3 +24,17 @@ Usprawnienia są dopisywane jako osobne bloki w `app.js`, np. zamykanie
 komunikatów, blokada podwójnego wysłania formularza, menu na telefonie,
 pytanie o potwierdzenie (`<form data-confirm="klucz">` + `Deskly.confirmations`)
 i odliczanie do terminu (`data-deadline` z datą ISO 8601).
+
+## Motyw jasny i ciemny
+
+Kolory są zdefiniowane wyłącznie jako zmienne CSS na `:root`. Ciemny motyw
+nadpisuje te same zmienne:
+
+- `@media (prefers-color-scheme: dark)` z `:root:not([data-theme="light"])` –
+  zgodnie z systemem, o ile użytkownik nie wybrał jasnego,
+- `:root[data-theme="dark"]` – wybrany ręcznie.
+
+Wybór zapisuje widok `core:set_theme` w ciasteczku `deskly_theme`
+(`light`/`dark`/`system`), a szablon bazowy ustawia `data-theme` już po stronie
+serwera – strona nie mruga przy wczytywaniu i działa bez JavaScriptu.
+Nowe kolory dodajemy zawsze jako zmienną w obu motywach.

@@ -28,3 +28,8 @@ def test_health_endpoint_reports_ok(client):
 
     assert response.status_code == 200
     assert response.json() == {"status": "ok"}
+
+
+@pytest.mark.django_db
+def test_pages_use_project_stylesheet(client):
+    assert "css/deskly.css" in client.get(reverse("core:home")).content.decode()

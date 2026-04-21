@@ -94,6 +94,7 @@ config/               konfiguracja projektu
   settings/           base, development, test
 docker/web/           Dockerfile i skrypt startowy aplikacji
 requirements/         zależności: base (produkcyjne), dev (testy, narzędzia)
+static/               style i pliki statyczne wspólne dla projektu
 templates/            szablony wspólne dla całego projektu
 ```
 

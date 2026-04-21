@@ -1,5 +1,7 @@
 from django import forms
 
+from apps.core.widgets import NativeDateInput
+
 from .models import FaultReport
 
 
@@ -15,4 +17,4 @@ class FaultReportForm(forms.ModelForm):
 
 
 class CleaningDayForm(forms.Form):
-    date = forms.DateField(label="Dzień", widget=forms.DateInput(attrs={"type": "date"}))
+    date = forms.DateField(label="Dzień", widget=NativeDateInput())

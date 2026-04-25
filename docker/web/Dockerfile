@@ -5,6 +5,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
+# gettext: makemessages / compilemessages (tłumaczenia PL/EN).
+RUN apt-get update     && apt-get install -y --no-install-recommends gettext     && rm -rf /var/lib/apt/lists/*
+
 COPY requirements/ requirements/
 RUN pip install --no-cache-dir -r requirements/dev.txt
 

@@ -1,0 +1,22 @@
+from django.urls import reverse
+
+
+def test_polish_by_default_even_for_english_browser(client):
+    response = client.get(reverse("core:home"), HTTP_ACCEPT_LANGUAGE="en-US,en")
+
+    assert response["Content-Language"] == "pl"
+
+
+def test_language_switch_sets_cookie(client):
+    response = client.post(reverse("set_language"), {"language": "en", "next": "/desks/"})
+
+    assert response.status_code == 302
+    assert response.url == "/desks/"
+    assert response.cookies["django_language"].value == "en"
+    assert client.get(reverse("core:home"))["Content-Language"] == "en"
+
+
+def test_unknown_language_cookie_falls_back_to_polish(client):
+    client.cookies["django_language"] = "de"
+
+    assert client.get(reverse("core:home"))["Content-Language"] == "pl"

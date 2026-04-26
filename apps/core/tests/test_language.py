@@ -20,3 +20,12 @@ def test_unknown_language_cookie_falls_back_to_polish(client):
     client.cookies["django_language"] = "de"
 
     assert client.get(reverse("core:home"))["Content-Language"] == "pl"
+
+
+
+def test_navigation_has_language_switch(client):
+    content = client.get(reverse("core:home")).content.decode()
+
+    assert reverse("set_language") in content
+    assert '<html lang="pl"' in content
+    assert 'value="en"' in content

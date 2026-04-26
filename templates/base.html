@@ -1,5 +1,5 @@
-{% load static %}<!DOCTYPE html>
-<html lang="pl"{% if theme != "system" %} data-theme="{{ theme }}"{% endif %}>
+{% load static i18n %}{% get_current_language as LANGUAGE_CODE %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}"{% if theme != "system" %} data-theme="{{ theme }}"{% endif %}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,6 +23,7 @@
         <a href="{% url 'reports:statistics' %}">Statystyki</a>
       {% endif %}
       {% include "includes/theme_toggle.html" %}
+      {% include "includes/language_switch.html" %}
       {% if user.is_authenticated %}
         <a href="{% url 'reservations:new' %}">Zarezerwuj</a>
         <a href="{% url 'reservations:mine' %}">Moje rezerwacje</a>

@@ -1,9 +1,10 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Stanowiska – {{ site_name }}{% endblock %}
+{% block title %}{% translate "Stanowiska" %} – {{ site_name }}{% endblock %}
 
 {% block content %}
-  <h2>Stanowiska</h2>
+  <h2>{% translate "Stanowiska" %}</h2>
 
   {% if zones %}
     {% include "desks/includes/zone_filter.html" %}
@@ -13,7 +14,7 @@
     {% for desk in desks %}
       <li><a href="{{ desk.get_absolute_url }}">{{ desk.code }}</a>{% if desk.zone %} ({{ desk.zone }}){% endif %} – <span class="badge badge-{{ desk.status }}">{{ desk.get_status_display }}</span></li>
     {% empty %}
-      <li>Brak stanowisk.</li>
+      <li>{% translate "Brak stanowisk." %}</li>
     {% endfor %}
   </ul>
 

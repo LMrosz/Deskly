@@ -1,13 +1,14 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Kod QR {{ desk.code }} – {{ site_name }}{% endblock %}
+{% block title %}{% blocktranslate with code=desk.code %}Kod QR {{ code }}{% endblocktranslate %} – {{ site_name }}{% endblock %}
 
 {% block content %}
-  <h2>Kod QR stanowiska {{ desk.code }}</h2>
+  <h2>{% blocktranslate with code=desk.code %}Kod QR stanowiska {{ code }}{% endblocktranslate %}</h2>
   <figure>
     {{ qr_svg|safe }}
-    <figcaption>{{ desk.code }} – zeskanuj, aby potwierdzić obecność</figcaption>
+    <figcaption>{{ desk.code }} – {% translate "zeskanuj, aby potwierdzić obecność" %}</figcaption>
   </figure>
   <p><small>{{ scan_url }}</small></p>
-  <button type="button" onclick="window.print()">Drukuj</button>
+  <button type="button" onclick="window.print()">{% translate "Drukuj" %}</button>
 {% endblock %}

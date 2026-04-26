@@ -1,22 +1,23 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Stanowisko {{ desk.code }} – {{ site_name }}{% endblock %}
+{% block title %}{% blocktranslate with code=desk.code %}Stanowisko {{ code }}{% endblocktranslate %} – {{ site_name }}{% endblock %}
 
 {% block content %}
-  <h2>Stanowisko {{ desk.code }}</h2>
+  <h2>{% blocktranslate with code=desk.code %}Stanowisko {{ code }}{% endblocktranslate %}</h2>
   <dl>
-    <dt>Strefa</dt>
+    <dt>{% translate "Strefa" %}</dt>
     <dd>{{ desk.zone|default:"—" }}</dd>
-    <dt>Stan</dt>
+    <dt>{% translate "Stan" %}</dt>
     <dd><span class="badge badge-{{ desk.status }}">{{ desk.get_status_display }}</span></dd>
     {% if desk.description %}
-      <dt>Opis</dt>
+      <dt>{% translate "Opis" %}</dt>
       <dd>{{ desk.description|linebreaksbr }}</dd>
     {% endif %}
   </dl>
-  <p><a href="{% url 'maintenance:report' desk.code %}">Zgłoś usterkę</a></p>
+  <p><a href="{% url 'maintenance:report' desk.code %}">{% translate "Zgłoś usterkę" %}</a></p>
   {% if can_manage_office %}
-    <p><a href="{% url 'desks:qr' desk.code %}">Kod QR do wydruku</a></p>
+    <p><a href="{% url 'desks:qr' desk.code %}">{% translate "Kod QR do wydruku" %}</a></p>
   {% endif %}
-  <p><a href="{% url 'desks:list' %}">Wróć do listy stanowisk</a></p>
+  <p><a href="{% url 'desks:list' %}">{% translate "Wróć do listy stanowisk" %}</a></p>
 {% endblock %}

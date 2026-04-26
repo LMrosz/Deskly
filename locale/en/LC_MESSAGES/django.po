@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 18:55+0100\n"
+"POT-Creation-Date: 2026-12-02 18:56+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -38,11 +38,59 @@ msgstr "Find a free desk"
 msgid "<a href=\"%(login_url)s\">Zaloguj się</a>, aby zarezerwować stanowisko."
 msgstr "<a href=\"%(login_url)s\">Log in</a> to book a desk."
 
+#, python-format
+msgid "Stanowisko %(code)s"
+msgstr "Desk %(code)s"
+
+msgid "Strefa"
+msgstr "Zone"
+
+msgid "Stan"
+msgstr "Status"
+
+msgid "Opis"
+msgstr "Description"
+
+msgid "Zgłoś usterkę"
+msgstr "Report a fault"
+
+msgid "Kod QR do wydruku"
+msgstr "Printable QR code"
+
+msgid "Wróć do listy stanowisk"
+msgstr "Back to desk list"
+
 msgid "Stanowiska"
 msgstr "Desks"
 
+msgid "Brak stanowisk."
+msgstr "No desks."
+
+#, python-format
+msgid "Kod QR %(code)s"
+msgstr "QR code %(code)s"
+
+#, python-format
+msgid "Kod QR stanowiska %(code)s"
+msgstr "QR code for desk %(code)s"
+
+msgid "zeskanuj, aby potwierdzić obecność"
+msgstr "scan to confirm you are here"
+
+msgid "Drukuj"
+msgstr "Print"
+
 msgid "Kody QR"
 msgstr "QR codes"
+
+msgid "Kody QR stanowisk"
+msgstr "Desk QR codes"
+
+msgid "wszystkie"
+msgstr "all"
+
+msgid "Filtruj"
+msgstr "Filter"
 
 msgid "Usterki"
 msgstr "Faults"

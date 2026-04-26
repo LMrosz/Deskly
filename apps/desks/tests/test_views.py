@@ -198,3 +198,14 @@ def test_employee_cannot_open_qr_sheet(employee_client):
     response = employee_client.get(reverse("desks:qr_sheet"))
 
     assert response.status_code == 403
+
+
+@pytest.mark.django_db
+def test_desk_list_in_english(employee_client):
+    employee_client.cookies["django_language"] = "en"
+    Zone.objects.create(name="Piętro 1")
+
+    content = employee_client.get(reverse("desks:list")).content.decode()
+
+    assert "No desks." in content
+    assert ">Filter<" in content

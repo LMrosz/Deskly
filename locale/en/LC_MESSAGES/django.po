@@ -1,0 +1,97 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-02 18:55+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Logowanie"
+msgstr "Log in"
+
+msgid "Zaloguj"
+msgstr "Log in"
+
+#, python-format
+msgid "Witaj w %(site_name)s"
+msgstr "Welcome to %(site_name)s"
+
+msgid "Zarezerwuj stanowisko w biurze na wybrany dzień."
+msgstr "Book a desk in the office for the day you choose."
+
+msgid "Znajdź wolne stanowisko"
+msgstr "Find a free desk"
+
+#, python-format
+msgid "<a href=\"%(login_url)s\">Zaloguj się</a>, aby zarezerwować stanowisko."
+msgstr "<a href=\"%(login_url)s\">Log in</a> to book a desk."
+
+msgid "Stanowiska"
+msgstr "Desks"
+
+msgid "Kody QR"
+msgstr "QR codes"
+
+msgid "Usterki"
+msgstr "Faults"
+
+msgid "Sprzątanie"
+msgstr "Cleaning"
+
+msgid "KPI"
+msgstr "KPI"
+
+msgid "Statystyki"
+msgstr "Statistics"
+
+msgid "Zarezerwuj"
+msgstr "Book"
+
+msgid "Moje rezerwacje"
+msgstr "My bookings"
+
+msgid "Moje zespoły"
+msgstr "My teams"
+
+msgid "Wyloguj"
+msgstr "Log out"
+
+msgid "Strony"
+msgstr "Pages"
+
+msgid "Poprzednia"
+msgstr "Previous"
+
+#, python-format
+msgid "Strona %(number)s z %(total)s"
+msgstr "Page %(number)s of %(total)s"
+
+msgid "Następna"
+msgstr "Next"
+
+msgid "Przełącz na ciemny motyw"
+msgstr "Switch to dark theme"
+
+msgid "Ciemny motyw"
+msgstr "Dark theme"
+
+msgid "Przełącz na jasny motyw"
+msgstr "Switch to light theme"
+
+msgid "Jasny motyw"
+msgstr "Light theme"
+
+msgid "Jak w systemie"
+msgstr "Match system"

@@ -29,3 +29,14 @@ def test_navigation_has_language_switch(client):
     assert reverse("set_language") in content
     assert '<html lang="pl"' in content
     assert 'value="en"' in content
+
+
+def test_home_page_in_english(client):
+    client.cookies["django_language"] = "en"
+
+    content = client.get(reverse("core:home")).content.decode()
+
+    assert '<html lang="en"' in content
+    assert "Find a free desk" not in content  # tylko dla zalogowanych
+    assert "Log in</a> to book a desk." in content
+    assert ">Desks<" in content

@@ -1,17 +1,18 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Moje rezerwacje – {{ site_name }}{% endblock %}
+{% block title %}{% translate "Moje rezerwacje" %} – {{ site_name }}{% endblock %}
 
 {% block content %}
-  <h2>Moje rezerwacje</h2>
+  <h2>{% translate "Moje rezerwacje" %}</h2>
   <table>
     <thead>
       <tr>
-        <th>Dzień</th>
-        <th>Stanowisko</th>
-        <th>Przyjście</th>
-        <th>Potwierdź do</th>
-        <th>Status</th>
+        <th>{% translate "Dzień" %}</th>
+        <th>{% translate "Stanowisko" %}</th>
+        <th>{% translate "Przyjście" %}</th>
+        <th>{% translate "Potwierdź do" %}</th>
+        <th>{% translate "Status" %}</th>
         <th></th>
       </tr>
     </thead>
@@ -30,26 +31,26 @@
             {% if reservation.status == "active" %}
               <form method="post" action="{% url 'reservations:cancel' reservation.pk %}" data-confirm="cancel-reservation">
                 {% csrf_token %}
-                <button type="submit">Anuluj</button>
+                <button type="submit">{% translate "Anuluj" %}</button>
               </form>
             {% endif %}
           </td>
         </tr>
       {% empty %}
-        <tr><td colspan="6">Nie masz zaplanowanych rezerwacji.</td></tr>
+        <tr><td colspan="6">{% translate "Nie masz zaplanowanych rezerwacji." %}</td></tr>
       {% endfor %}
     </tbody>
   </table>
   {% if team_days %}
-    <h3>Dni zespołowe</h3>
+    <h3>{% translate "Dni zespołowe" %}</h3>
     <ul>
       {% for item in team_days %}
         <li>
           {{ item.day.date|date:"l, d.m.Y" }} – {{ item.day.team.name }}{% if item.day.note %}: {{ item.day.note }}{% endif %}
           {% if item.booked %}
-            (masz rezerwację)
+            ({% translate "masz rezerwację" %})
           {% else %}
-            <a href="{% url 'reservations:new' %}?date={{ item.day.date|date:'Y-m-d' }}">Zarezerwuj stanowisko</a>
+            <a href="{% url 'reservations:new' %}?date={{ item.day.date|date:'Y-m-d' }}">{% translate "Zarezerwuj stanowisko" %}</a>
           {% endif %}
         </li>
       {% endfor %}

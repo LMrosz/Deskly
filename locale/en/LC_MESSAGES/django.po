@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 18:56+0100\n"
+"POT-Creation-Date: 2026-12-02 18:57+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -92,6 +92,135 @@ msgstr "all"
 msgid "Filtruj"
 msgstr "Filter"
 
+msgid "Anulowanie rezerwacji"
+msgstr "Cancel booking"
+
+msgid "Rezerwacja anulowana"
+msgstr "Booking cancelled"
+
+#, python-format
+msgid "Stanowisko %(code)s na %(date)s jest już wolne dla innych. Dziękujemy!"
+msgstr "Desk %(code)s on %(date)s is now free for others. Thank you!"
+
+msgid "Nie można anulować"
+msgstr "Cannot cancel"
+
+msgid "Anulować rezerwację?"
+msgstr "Cancel this booking?"
+
+#, python-format
+msgid "Stanowisko <strong>%(code)s</strong>, %(date)s, przyjście %(arrival)s."
+msgstr "Desk <strong>%(code)s</strong>, %(date)s, arrival %(arrival)s."
+
+msgid "Anuluj rezerwację"
+msgstr "Cancel booking"
+
+msgid "Rezerwacja nieaktywna"
+msgstr "Booking not active"
+
+#, python-format
+msgid "Ta rezerwacja ma status „%(status)s”."
+msgstr "This booking has the status “%(status)s”."
+
+msgid "Moje rezerwacje"
+msgstr "My bookings"
+
+msgid "Dzień"
+msgstr "Day"
+
+msgid "Stanowisko"
+msgstr "Desk"
+
+msgid "Przyjście"
+msgstr "Arrival"
+
+msgid "Potwierdź do"
+msgstr "Confirm by"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Anuluj"
+msgstr "Cancel"
+
+msgid "Nie masz zaplanowanych rezerwacji."
+msgstr "You have no upcoming bookings."
+
+msgid "Dni zespołowe"
+msgstr "Team days"
+
+msgid "masz rezerwację"
+msgstr "you have a booking"
+
+msgid "Zarezerwuj stanowisko"
+msgstr "Book a desk"
+
+msgid "Pokaż wolne"
+msgstr "Show free desks"
+
+#, python-format
+msgid "Wolne stanowiska – %(day)s"
+msgstr "Free desks – %(day)s"
+
+msgid "Zarezerwuj"
+msgstr "Book"
+
+msgid "Brak wolnych stanowisk w tym dniu."
+msgstr "No free desks on this day."
+
+msgid "Potwierdzam obecność"
+msgstr "I'm here – confirm"
+
+msgid "Coś nie działa? Zgłoś usterkę"
+msgstr "Something broken? Report a fault"
+
+msgid "Zamiana stanowiska"
+msgstr "Change desk"
+
+msgid "Masz już rezerwację na ten dzień"
+msgstr "You already have a booking for this day"
+
+#, python-format
+msgid ""
+"%(date)s masz zarezerwowane stanowisko <strong>%(code)s</strong> (przyjście "
+"%(arrival)s). Możesz mieć tylko jedną rezerwację dziennie."
+msgstr ""
+"On %(date)s you have desk <strong>%(code)s</strong> booked (arrival "
+"%(arrival)s). You can have only one booking per day."
+
+#, python-format
+msgid "Zamień na %(code)s"
+msgstr "Switch to %(code)s"
+
+#, python-format
+msgid "Zostaw %(code)s"
+msgstr "Keep %(code)s"
+
+msgid "Inne stanowisko"
+msgstr "Different desk"
+
+msgid "To nie jest Twoje stanowisko"
+msgstr "This is not your desk"
+
+#, python-format
+msgid ""
+"Twoja dzisiejsza rezerwacja dotyczy stanowiska <strong>%(mine)s</strong>, a "
+"zeskanowano kod stanowiska <strong>%(scanned)s</strong>."
+msgstr ""
+"Today's booking is for desk <strong>%(mine)s</strong>, but you scanned the "
+"code of desk <strong>%(scanned)s</strong>."
+
+#, python-format
+msgid "Przenieś rezerwację na %(code)s i potwierdź obecność"
+msgstr "Move my booking to %(code)s and confirm I'm here"
+
+#, python-format
+msgid "Stanowisko %(scanned)s jest zajęte. Usiądź przy %(mine)s."
+msgstr "Desk %(scanned)s is taken. Please sit at %(mine)s."
+
+msgid "Nie zmieniaj rezerwacji"
+msgstr "Keep my booking"
+
 msgid "Usterki"
 msgstr "Faults"
 
@@ -103,12 +232,6 @@ msgstr "KPI"
 
 msgid "Statystyki"
 msgstr "Statistics"
-
-msgid "Zarezerwuj"
-msgstr "Book"
-
-msgid "Moje rezerwacje"
-msgstr "My bookings"
 
 msgid "Moje zespoły"
 msgstr "My teams"

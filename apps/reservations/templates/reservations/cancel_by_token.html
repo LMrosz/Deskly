@@ -1,29 +1,28 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Anulowanie rezerwacji – {{ site_name }}{% endblock %}
+{% block title %}{% translate "Anulowanie rezerwacji" %} – {{ site_name }}{% endblock %}
 
 {% block content %}
   {% if cancelled %}
-    <h2>Rezerwacja anulowana</h2>
+    <h2>{% translate "Rezerwacja anulowana" %}</h2>
     <p>
-      Stanowisko {{ reservation.desk.code }} na {{ reservation.date|date:"d.m.Y" }}
-      jest już wolne dla innych. Dziękujemy!
+      {% blocktranslate with code=reservation.desk.code date=reservation.date|date:"d.m.Y" %}Stanowisko {{ code }} na {{ date }} jest już wolne dla innych. Dziękujemy!{% endblocktranslate %}
     </p>
   {% elif error %}
-    <h2>Nie można anulować</h2>
+    <h2>{% translate "Nie można anulować" %}</h2>
     <p>{{ error }}</p>
   {% elif reservation.status == "active" %}
-    <h2>Anulować rezerwację?</h2>
+    <h2>{% translate "Anulować rezerwację?" %}</h2>
     <p>
-      Stanowisko <strong>{{ reservation.desk.code }}</strong>,
-      {{ reservation.date|date:"l, d.m.Y" }}, przyjście {{ reservation.arrival_time|time:"H:i" }}.
+      {% blocktranslate with code=reservation.desk.code date=reservation.date|date:"l, d.m.Y" arrival=reservation.arrival_time|time:"H:i" %}Stanowisko <strong>{{ code }}</strong>, {{ date }}, przyjście {{ arrival }}.{% endblocktranslate %}
     </p>
     <form method="post">
       {% csrf_token %}
-      <button type="submit">Anuluj rezerwację</button>
+      <button type="submit">{% translate "Anuluj rezerwację" %}</button>
     </form>
   {% else %}
-    <h2>Rezerwacja nieaktywna</h2>
-    <p>Ta rezerwacja ma status „{{ reservation.get_status_display }}”.</p>
+    <h2>{% translate "Rezerwacja nieaktywna" %}</h2>
+    <p>{% blocktranslate with status=reservation.get_status_display %}Ta rezerwacja ma status „{{ status }}”.{% endblocktranslate %}</p>
   {% endif %}
 {% endblock %}

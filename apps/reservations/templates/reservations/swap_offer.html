@@ -1,19 +1,17 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Zamiana stanowiska – {{ site_name }}{% endblock %}
+{% block title %}{% translate "Zamiana stanowiska" %} – {{ site_name }}{% endblock %}
 
 {% block content %}
-  <h2>Masz już rezerwację na ten dzień</h2>
+  <h2>{% translate "Masz już rezerwację na ten dzień" %}</h2>
   <p>
-    {{ existing.date|date:"l, d.m.Y" }} masz zarezerwowane stanowisko
-    <strong>{{ existing.desk.code }}</strong>
-    (przyjście {{ existing.arrival_time|time:"H:i" }}).
-    Możesz mieć tylko jedną rezerwację dziennie.
+    {% blocktranslate with date=existing.date|date:"l, d.m.Y" code=existing.desk.code arrival=existing.arrival_time|time:"H:i" %}{{ date }} masz zarezerwowane stanowisko <strong>{{ code }}</strong> (przyjście {{ arrival }}). Możesz mieć tylko jedną rezerwację dziennie.{% endblocktranslate %}
   </p>
   <form method="post" action="{% url 'reservations:swap' existing.pk %}">
     {% csrf_token %}
     <input type="hidden" name="desk" value="{{ desk.code }}">
-    <button type="submit">Zamień na {{ desk.code }}</button>
-    <a href="{% url 'reservations:mine' %}">Zostaw {{ existing.desk.code }}</a>
+    <button type="submit">{% blocktranslate with code=desk.code %}Zamień na {{ code }}{% endblocktranslate %}</button>
+    <a href="{% url 'reservations:mine' %}">{% blocktranslate with code=existing.desk.code %}Zostaw {{ code }}{% endblocktranslate %}</a>
   </form>
 {% endblock %}

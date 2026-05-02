@@ -1,4 +1,5 @@
 from django import forms
+from django.utils.translation import gettext_lazy as _
 
 from apps.core.widgets import NativeDateInput
 
@@ -11,10 +12,10 @@ class FaultReportForm(forms.ModelForm):
         fields = ["description"]
         widgets = {
             "description": forms.Textarea(
-                attrs={"rows": 4, "placeholder": "Np. nie działa monitor, brak krzesła."}
+                attrs={"rows": 4, "placeholder": _("Np. nie działa monitor, brak krzesła.")}
             )
         }
 
 
 class CleaningDayForm(forms.Form):
-    date = forms.DateField(label="Dzień", widget=NativeDateInput())
+    date = forms.DateField(label=_("Dzień"), widget=NativeDateInput())

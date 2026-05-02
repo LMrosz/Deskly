@@ -1,21 +1,22 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Sprzątanie – {{ site_name }}{% endblock %}
+{% block title %}{% translate "Sprzątanie" %} – {{ site_name }}{% endblock %}
 
 {% block content %}
-  <h2>Stanowiska do sprzątania – {{ day|date:"d.m.Y" }}</h2>
+  <h2>{% blocktranslate with day=day|date:"d.m.Y" %}Stanowiska do sprzątania – {{ day }}{% endblocktranslate %}</h2>
   <form method="get">
     {{ form.as_p }}
-    <button type="submit">Pokaż</button>
+    <button type="submit">{% translate "Pokaż" %}</button>
   </form>
   {% if desks %}
-    <p>Używane stanowiska: {{ desks|length }}.</p>
+    <p>{% blocktranslate with count=desks|length %}Używane stanowiska: {{ count }}.{% endblocktranslate %}</p>
     <ul class="checklist">
       {% for desk in desks %}
         <li>{{ desk.code }}{% if desk.zone %} ({{ desk.zone }}){% endif %}</li>
       {% endfor %}
     </ul>
   {% else %}
-    <p>Tego dnia nikt nie potwierdził obecności – nie ma czego sprzątać.</p>
+    <p>{% translate "Tego dnia nikt nie potwierdził obecności – nie ma czego sprzątać." %}</p>
   {% endif %}
 {% endblock %}

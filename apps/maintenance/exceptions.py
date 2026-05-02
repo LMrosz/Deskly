@@ -1,13 +1,16 @@
+from django.utils.translation import gettext_lazy as _
+
+
 class MaintenanceError(Exception):
-    message = "Nie można wykonać tej operacji na zgłoszeniu."
+    message = _("Nie można wykonać tej operacji na zgłoszeniu.")
 
     def __str__(self):
-        return self.message
+        return str(self.message)
 
 
 class RepairAlreadyOrdered(MaintenanceError):
-    message = "Naprawa tej usterki została już zlecona."
+    message = _("Naprawa tej usterki została już zlecona.")
 
 
 class ReportAlreadyResolved(MaintenanceError):
-    message = "To zgłoszenie jest już zamknięte."
+    message = _("To zgłoszenie jest już zamknięte.")

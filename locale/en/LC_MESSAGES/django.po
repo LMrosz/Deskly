@@ -92,6 +92,99 @@ msgstr "all"
 msgid "Filtruj"
 msgstr "Filter"
 
+msgid "Nie można wykonać tej operacji na zgłoszeniu."
+msgstr "This action cannot be performed on the report."
+
+msgid "Naprawa tej usterki została już zlecona."
+msgstr "A repair for this fault has already been ordered."
+
+msgid "To zgłoszenie jest już zamknięte."
+msgstr "This report is already closed."
+
+msgid "Np. nie działa monitor, brak krzesła."
+msgstr "E.g. the monitor does not work, the chair is missing."
+
+msgid "Dzień"
+msgstr "Day"
+
+msgid "Sprzątanie"
+msgstr "Cleaning"
+
+#, python-format
+msgid "Stanowiska do sprzątania – %(day)s"
+msgstr "Desks to clean – %(day)s"
+
+msgid "Pokaż"
+msgstr "Show"
+
+#, python-format
+msgid "Używane stanowiska: %(count)s."
+msgstr "Desks used: %(count)s."
+
+msgid "Tego dnia nikt nie potwierdził obecności – nie ma czego sprzątać."
+msgstr "Nobody checked in on this day – nothing to clean."
+
+msgid "Usterki"
+msgstr "Faults"
+
+msgid "Otwarte zgłoszenia usterek"
+msgstr "Open fault reports"
+
+msgid "Stanowisko"
+msgstr "Desk"
+
+msgid "Zgłosił(a)"
+msgstr "Reported by"
+
+msgid "Zgłoszono"
+msgstr "Reported"
+
+msgid "Zleć naprawę"
+msgstr "Order repair"
+
+msgid "Naprawione"
+msgstr "Fixed"
+
+msgid "Wyłącz stanowisko"
+msgstr "Take desk out of use"
+
+msgid "Brak otwartych zgłoszeń."
+msgstr "No open reports."
+
+#, python-format
+msgid "Zgłoś usterkę %(code)s"
+msgstr "Report a fault %(code)s"
+
+#, python-format
+msgid "Zgłoś usterkę stanowiska %(code)s"
+msgstr "Report a fault at desk %(code)s"
+
+msgid "Zgłoś"
+msgstr "Report"
+
+msgid "Anuluj"
+msgstr "Cancel"
+
+#, python-format
+msgid "Dziękujemy, usterka stanowiska %(desk)s została zgłoszona."
+msgstr "Thank you, the fault at desk %(desk)s has been reported."
+
+#, python-format
+msgid "Zlecono naprawę stanowiska %(desk)s."
+msgstr "Repair ordered for desk %(desk)s."
+
+#, python-format
+msgid ""
+"Stanowisko %(desk)s wyłączone z rezerwacji. Anulowano %(count)d rezerwację."
+msgid_plural ""
+"Stanowisko %(desk)s wyłączone z rezerwacji. Anulowano %(count)d rezerwacji."
+msgstr[0] "Desk %(desk)s taken out of use. %(count)d booking cancelled."
+msgstr[1] "Desk %(desk)s taken out of use. %(count)d bookings cancelled."
+
+#, python-format
+msgid "Usterka stanowiska %(desk)s usunięta."
+msgstr "Fault at desk %(desk)s fixed."
+
 msgid "Nie można utworzyć rezerwacji."
 msgstr "The booking could not be created."
 
@@ -168,9 +261,6 @@ msgstr ""
 msgid "Tej rezerwacji nie można już anulować."
 msgstr "This booking can no longer be cancelled."
 
-msgid "Dzień"
-msgstr "Day"
-
 msgid "Godzina przyjścia"
 msgstr "Arrival time"
 
@@ -213,9 +303,6 @@ msgstr "This booking has the status “%(status)s”."
 msgid "Moje rezerwacje"
 msgstr "My bookings"
 
-msgid "Stanowisko"
-msgstr "Desk"
-
 msgid "Przyjście"
 msgstr "Arrival"
 
@@ -224,9 +311,6 @@ msgstr "Confirm by"
 
 msgid "Status"
 msgstr "Status"
-
-msgid "Anuluj"
-msgstr "Cancel"
 
 msgid "Nie masz zaplanowanych rezerwacji."
 msgstr "You have no upcoming bookings."
@@ -336,12 +420,6 @@ msgid ""
 msgstr ""
 "Booking of desk %(desk)s for %(date)s cancelled. Thank you – the desk is now"
 " free for others."
-
-msgid "Usterki"
-msgstr "Faults"
-
-msgid "Sprzątanie"
-msgstr "Cleaning"
 
 msgid "KPI"
 msgstr "KPI"

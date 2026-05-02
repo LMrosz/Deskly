@@ -1,13 +1,14 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Zgłoś usterkę {{ desk.code }} – {{ site_name }}{% endblock %}
+{% block title %}{% blocktranslate with code=desk.code %}Zgłoś usterkę {{ code }}{% endblocktranslate %} – {{ site_name }}{% endblock %}
 
 {% block content %}
-  <h2>Zgłoś usterkę stanowiska {{ desk.code }}</h2>
+  <h2>{% blocktranslate with code=desk.code %}Zgłoś usterkę stanowiska {{ code }}{% endblocktranslate %}</h2>
   <form method="post">
     {% csrf_token %}
     {{ form.as_p }}
-    <button type="submit">Zgłoś</button>
+    <button type="submit">{% translate "Zgłoś" %}</button>
   </form>
-  <p><a href="{{ desk.get_absolute_url }}">Anuluj</a></p>
+  <p><a href="{{ desk.get_absolute_url }}">{% translate "Anuluj" %}</a></p>
 {% endblock %}

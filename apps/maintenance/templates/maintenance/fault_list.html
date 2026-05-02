@@ -1,13 +1,14 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Usterki – {{ site_name }}{% endblock %}
+{% block title %}{% translate "Usterki" %} – {{ site_name }}{% endblock %}
 
 {% block content %}
-  <h2>Otwarte zgłoszenia usterek</h2>
+  <h2>{% translate "Otwarte zgłoszenia usterek" %}</h2>
   {% if reports %}
     <table>
       <thead>
-        <tr><th>Stanowisko</th><th>Opis</th><th>Zgłosił(a)</th><th>Zgłoszono</th><th>Stan</th><th></th></tr>
+        <tr><th>{% translate "Stanowisko" %}</th><th>{% translate "Opis" %}</th><th>{% translate "Zgłosił(a)" %}</th><th>{% translate "Zgłoszono" %}</th><th>{% translate "Stan" %}</th><th></th></tr>
       </thead>
       <tbody>
         {% for report in reports %}
@@ -21,17 +22,17 @@
               {% if report.status == "new" %}
                 <form method="post" action="{% url 'maintenance:order' report.pk %}">
                   {% csrf_token %}
-                  <button type="submit">Zleć naprawę</button>
+                  <button type="submit">{% translate "Zleć naprawę" %}</button>
                 </form>
               {% endif %}
               <form method="post" action="{% url 'maintenance:resolve' report.pk %}">
                 {% csrf_token %}
-                <button type="submit">Naprawione</button>
+                <button type="submit">{% translate "Naprawione" %}</button>
               </form>
               {% if report.desk.is_operational %}
                 <form method="post" action="{% url 'maintenance:disable_desk' report.pk %}" data-confirm="disable-desk">
                   {% csrf_token %}
-                  <button type="submit">Wyłącz stanowisko</button>
+                  <button type="submit">{% translate "Wyłącz stanowisko" %}</button>
                 </form>
               {% endif %}
             </td>
@@ -40,6 +41,6 @@
       </tbody>
     </table>
   {% else %}
-    <p>Brak otwartych zgłoszeń.</p>
+    <p>{% translate "Brak otwartych zgłoszeń." %}</p>
   {% endif %}
 {% endblock %}

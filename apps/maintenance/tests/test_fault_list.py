@@ -64,3 +64,13 @@ def test_manager_resolves_fault_from_list(manager_client):
 
     report.refresh_from_db()
     assert report.status == FaultReport.Status.RESOLVED
+
+
+@pytest.mark.django_db
+def test_fault_list_in_english(manager_client):
+    manager_client.cookies["django_language"] = "en"
+
+    content = manager_client.get(reverse("maintenance:list")).content.decode()
+
+    assert "Open fault reports" in content
+    assert "No open reports." in content

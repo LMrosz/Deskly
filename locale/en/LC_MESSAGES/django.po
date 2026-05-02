@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 18:57+0100\n"
+"POT-Creation-Date: 2026-12-02 18:59+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -92,6 +92,94 @@ msgstr "all"
 msgid "Filtruj"
 msgstr "Filter"
 
+msgid "Nie można utworzyć rezerwacji."
+msgstr "The booking could not be created."
+
+msgid "Nie można rezerwować na dzień, który już minął."
+msgstr "You cannot book a day that has already passed."
+
+msgid "Wybierz godzinę przyjścia z listy dostępnych godzin."
+msgstr "Choose an arrival time from the list."
+
+msgid "To stanowisko jest niedostępne z powodu usterki."
+msgstr "This desk is unavailable because of a fault."
+
+msgid ""
+"Termin potwierdzenia dla tej godziny przyjścia już minął. Wybierz późniejszą"
+" godzinę."
+msgstr ""
+"The confirmation deadline for this arrival time has already passed. Choose a"
+" later time."
+
+#, python-format
+msgid ""
+"Masz już rezerwację stanowiska %(desk)s na ten dzień. Możesz zamienić "
+"stanowisko."
+msgstr ""
+"You already have desk %(desk)s booked for this day. You can switch desks."
+
+msgid "To stanowisko zostało właśnie zajęte. Wybierz inne z listy wolnych."
+msgstr "This desk has just been taken. Choose another free desk."
+
+msgid "Tej rezerwacji nie można już zmienić."
+msgstr "This booking can no longer be changed."
+
+msgid "Nie można potwierdzić obecności."
+msgstr "Your presence could not be confirmed."
+
+msgid "Nie masz dziś rezerwacji stanowiska."
+msgstr "You have no desk booked for today."
+
+#, python-format
+msgid "Check-in jest możliwy tylko w dniu rezerwacji (%(date)s)."
+msgstr "Check-in is only possible on the day of the booking (%(date)s)."
+
+#, python-format
+msgid "Check-in będzie możliwy od %(time)s."
+msgstr "Check-in opens at %(time)s."
+
+#, python-format
+msgid ""
+"Twoja rezerwacja stanowiska %(desk)s została zwolniona o %(time)s, bo nie "
+"potwierdzono obecności. Wybierz wolne stanowisko."
+msgstr ""
+"Your booking of desk %(desk)s was released at %(time)s because presence was "
+"not confirmed. Choose a free desk."
+
+#, python-format
+msgid ""
+"Twoja rezerwacja dotyczy stanowiska %(mine)s, a zeskanowano %(scanned)s."
+msgstr "Your booking is for desk %(mine)s, but you scanned %(scanned)s."
+
+#, python-format
+msgid "Obecność przy stanowisku %(desk)s potwierdzono już o %(time)s."
+msgstr "Presence at desk %(desk)s was already confirmed at %(time)s."
+
+msgid "Nie można anulować rezerwacji."
+msgstr "The booking could not be cancelled."
+
+msgid ""
+"Termin potwierdzenia minął – rezerwacja została lub zaraz zostanie zwolniona"
+" automatycznie."
+msgstr ""
+"The confirmation deadline has passed – the booking has been or will soon be "
+"released automatically."
+
+msgid "Tej rezerwacji nie można już anulować."
+msgstr "This booking can no longer be cancelled."
+
+msgid "Dzień"
+msgstr "Day"
+
+msgid "Godzina przyjścia"
+msgstr "Arrival time"
+
+#, python-format
+msgid "Rezerwacje są możliwe najwyżej %(days)d dzień naprzód."
+msgid_plural "Rezerwacje są możliwe najwyżej %(days)d dni naprzód."
+msgstr[0] "Bookings are possible at most %(days)d day ahead."
+msgstr[1] "Bookings are possible at most %(days)d days ahead."
+
 msgid "Anulowanie rezerwacji"
 msgstr "Cancel booking"
 
@@ -124,9 +212,6 @@ msgstr "This booking has the status “%(status)s”."
 
 msgid "Moje rezerwacje"
 msgstr "My bookings"
-
-msgid "Dzień"
-msgstr "Day"
 
 msgid "Stanowisko"
 msgstr "Desk"
@@ -220,6 +305,37 @@ msgstr "Desk %(scanned)s is taken. Please sit at %(mine)s."
 
 msgid "Nie zmieniaj rezerwacji"
 msgstr "Keep my booking"
+
+msgid "Niepoprawne dane rezerwacji."
+msgstr "Invalid booking data."
+
+#, python-format
+msgid ""
+"Zarezerwowano stanowisko %(desk)s na %(date)s. Potwierdź obecność do "
+"%(deadline)s."
+msgstr ""
+"Desk %(desk)s booked for %(date)s. Confirm your presence by %(deadline)s."
+
+#, python-format
+msgid "Zamieniono stanowisko na %(desk)s na %(date)s."
+msgstr "Switched to desk %(desk)s for %(date)s."
+
+#, python-format
+msgid ""
+"Potwierdzono obecność przy stanowisku %(desk)s o %(time)s. Miłej pracy!"
+msgstr "Presence at desk %(desk)s confirmed at %(time)s. Have a good day!"
+
+#, python-format
+msgid "Przeniesiono rezerwację na %(desk)s i potwierdzono obecność."
+msgstr "Booking moved to %(desk)s and presence confirmed."
+
+#, python-format
+msgid ""
+"Anulowano rezerwację stanowiska %(desk)s na %(date)s. Dziękujemy – biurko "
+"jest już wolne dla innych."
+msgstr ""
+"Booking of desk %(desk)s for %(date)s cancelled. Thank you – the desk is now"
+" free for others."
 
 msgid "Usterki"
 msgstr "Faults"

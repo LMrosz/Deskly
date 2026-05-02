@@ -2,6 +2,7 @@ import datetime
 
 from django import forms
 from django.conf import settings
+from django.utils.translation import gettext_lazy as _
 
 from apps.core import clock
 from apps.core.widgets import NativeDateInput
@@ -17,7 +18,7 @@ def _time_choices():
 class DayForm(forms.Form):
     """Wybór dnia, dla którego pokazujemy wolne stanowiska."""
 
-    date = forms.DateField(label="Dzień", widget=NativeDateInput())
+    date = forms.DateField(label=_("Dzień"), widget=NativeDateInput())
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -33,7 +34,7 @@ class ReservationForm(forms.Form):
         queryset=Desk.objects.all(), to_field_name="code", widget=forms.HiddenInput
     )
     date = forms.DateField(widget=forms.HiddenInput)
-    arrival_time = forms.TimeField(label="Godzina przyjścia", widget=forms.Select)
+    arrival_time = forms.TimeField(label=_("Godzina przyjścia"), widget=forms.Select)
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

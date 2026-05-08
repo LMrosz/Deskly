@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 
 from django.db.models import Count, Q
+from django.utils.translation import gettext_lazy as _
 
 from apps.desks.models import Desk
 from apps.reservations.models import Reservation, ReservationEvent
@@ -60,7 +61,15 @@ def daily_usage(days):
     ]
 
 
-WEEKDAY_NAMES = ["poniedziałek", "wtorek", "środa", "czwartek", "piątek", "sobota", "niedziela"]
+WEEKDAY_NAMES = [
+    _("poniedziałek"),
+    _("wtorek"),
+    _("środa"),
+    _("czwartek"),
+    _("piątek"),
+    _("sobota"),
+    _("niedziela"),
+]
 
 
 @dataclass(frozen=True)

@@ -5,6 +5,7 @@ from dataclasses import dataclass
 
 from django.conf import settings
 from django.db.models import Exists, OuterRef
+from django.utils.translation import gettext_lazy
 
 from apps.core import clock
 
@@ -114,9 +115,9 @@ def build_report(start, end):
     peak = [day for day in normal if day.weekday() in settings.KPI_PEAK_WEEKDAYS]
 
     rows = [
-        _row("Wszystkie dni robocze", normal),
-        _row("Dni szczytowe", peak),
-        _row("Dni z przesunięciem terminów (RB-09)", outage),
+        _row(gettext_lazy("Wszystkie dni robocze"), normal),
+        _row(gettext_lazy("Dni szczytowe"), peak),
+        _row(gettext_lazy("Dni z przesunięciem terminów (RB-09)"), outage),
     ]
     return KpiReport(start=start, end=end, rows=rows, outage_days=outage)
 

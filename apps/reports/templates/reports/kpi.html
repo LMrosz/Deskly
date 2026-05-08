@@ -1,22 +1,23 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Wskaźniki KPI – {{ site_name }}{% endblock %}
+{% block title %}{% translate "Wskaźniki KPI" %} – {{ site_name }}{% endblock %}
 
 {% block content %}
-  <h2>Wskaźniki KPI</h2>
+  <h2>{% translate "Wskaźniki KPI" %}</h2>
   <form method="get">
     {{ form.as_p }}
-    <button type="submit">Pokaż</button>
+    <button type="submit">{% translate "Pokaż" %}</button>
   </form>
-  <p>Okres: {{ report.start|date:"d.m.Y" }} – {{ report.end|date:"d.m.Y" }}. Dane z ewidencji zdarzeń rezerwacji.</p>
+  <p>{% blocktranslate with start=report.start|date:"d.m.Y" end=report.end|date:"d.m.Y" %}Okres: {{ start }} – {{ end }}. Dane z ewidencji zdarzeń rezerwacji.{% endblocktranslate %}</p>
 
   <table>
     <thead>
       <tr>
-        <th>Dni</th>
-        <th>Liczba dni</th>
-        <th>KPI-1: niewykorzystane rezerwacje (cel: najwyżej {{ targets.unused }}%)</th>
-        <th>KPI-3: odzyskana pojemność (cel: co najmniej {{ targets.recovered }}%)</th>
+        <th>{% translate "Dni" %}</th>
+        <th>{% translate "Liczba dni" %}</th>
+        <th>{% blocktranslate with target=targets.unused %}KPI-1: niewykorzystane rezerwacje (cel: najwyżej {{ target }}%){% endblocktranslate %}</th>
+        <th>{% blocktranslate with target=targets.recovered %}KPI-3: odzyskana pojemność (cel: co najmniej {{ target }}%){% endblocktranslate %}</th>
       </tr>
     </thead>
     <tbody>
@@ -27,13 +28,13 @@
           <td>
             {% include "reports/includes/ratio.html" with ratio=row.unused %}
             {% if row.unused.percent is not None %}
-              {% if row.unused.percent <= targets.unused %}– cel osiągnięty{% else %}– cel nieosiągnięty{% endif %}
+              {% if row.unused.percent <= targets.unused %}– {% translate "cel osiągnięty" %}{% else %}– {% translate "cel nieosiągnięty" %}{% endif %}
             {% endif %}
           </td>
           <td>
             {% include "reports/includes/ratio.html" with ratio=row.recovered %}
             {% if row.recovered.percent is not None %}
-              {% if row.recovered.percent >= targets.recovered %}– cel osiągnięty{% else %}– cel nieosiągnięty{% endif %}
+              {% if row.recovered.percent >= targets.recovered %}– {% translate "cel osiągnięty" %}{% else %}– {% translate "cel nieosiągnięty" %}{% endif %}
             {% endif %}
           </td>
         </tr>
@@ -41,38 +42,36 @@
     </tbody>
   </table>
 
-  <h3>Zarządca biura</h3>
+  <h3>{% translate "Zarządca biura" %}</h3>
   <table>
     <tbody>
       <tr>
-        <td>Naprawy zlecone w ciągu 1 dnia roboczego od zgłoszenia</td>
+        <td>{% translate "Naprawy zlecone w ciągu 1 dnia roboczego od zgłoszenia" %}</td>
         <td>{% include "reports/includes/ratio.html" with ratio=office.repairs_on_time %}</td>
       </tr>
       <tr>
-        <td>Rezerwacje zrealizowane na sprawnych stanowiskach (cel: co najmniej {{ targets.operational }}%)</td>
+        <td>{% blocktranslate with target=targets.operational %}Rezerwacje zrealizowane na sprawnych stanowiskach (cel: co najmniej {{ target }}%){% endblocktranslate %}</td>
         <td>
           {% include "reports/includes/ratio.html" with ratio=office.operational %}
           {% if office.operational.percent is not None %}
-            {% if office.operational.percent >= targets.operational %}– cel osiągnięty{% else %}– cel nieosiągnięty{% endif %}
+            {% if office.operational.percent >= targets.operational %}– {% translate "cel osiągnięty" %}{% else %}– {% translate "cel nieosiągnięty" %}{% endif %}
           {% endif %}
         </td>
       </tr>
     </tbody>
   </table>
 
-  <h3>Kierownicy zespołów</h3>
+  <h3>{% translate "Kierownicy zespołów" %}</h3>
   <p>
-    Dni zespołowe z obecnością co najmniej {{ targets.team_presence }}% członków
-    (cel: co najmniej {{ targets.team_days }}%):
+    {% blocktranslate with presence=targets.team_presence target=targets.team_days %}Dni zespołowe z obecnością co najmniej {{ presence }}% członków (cel: co najmniej {{ target }}%):{% endblocktranslate %}
     {% include "reports/includes/ratio.html" with ratio=team_days %}
     {% if team_days.percent is not None %}
-      {% if team_days.percent >= targets.team_days %}– cel osiągnięty{% else %}– cel nieosiągnięty{% endif %}
+      {% if team_days.percent >= targets.team_days %}– {% translate "cel osiągnięty" %}{% else %}– {% translate "cel nieosiągnięty" %}{% endif %}
     {% endif %}
   </p>
 
   <p>
-    KPI-1: rezerwacje zwolnione automatycznie lub anulowane po godzinie przyjścia
-    wśród rezerwacji aktywnych o godzinie przyjścia.
-    KPI-3: automatycznie zwolnione stanowiska, na których tego samego dnia ktoś inny wykonał check-in.
+    {% translate "KPI-1: rezerwacje zwolnione automatycznie lub anulowane po godzinie przyjścia wśród rezerwacji aktywnych o godzinie przyjścia." %}
+    {% translate "KPI-3: automatycznie zwolnione stanowiska, na których tego samego dnia ktoś inny wykonał check-in." %}
   </p>
 {% endblock %}

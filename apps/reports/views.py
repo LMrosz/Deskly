@@ -4,6 +4,7 @@ import datetime
 from django.conf import settings
 from django.http import HttpResponse
 from django.shortcuts import render
+from django.utils.translation import gettext as _
 
 from apps.accounts.decorators import statistics_required
 from apps.core import clock
@@ -88,7 +89,7 @@ def statistics(request):
 @statistics_required
 def statistics_csv(request):
     """Dane dzienne do arkusza zarządu (separator ; dla polskiego Excela)."""
-    _, start, end = period_from_request(request)
+    _form, start, end = period_from_request(request)
     start, end, usages = _usage_for(start, end)
     response = HttpResponse(content_type="text/csv; charset=utf-8")
     response["Content-Disposition"] = (
@@ -96,7 +97,9 @@ def statistics_csv(request):
     )
     response.write("﻿")  # BOM, żeby Excel poprawnie odczytał polskie znaki
     writer = csv.writer(response, delimiter=";")
-    writer.writerow(["dzień", "stanowiska", "zarezerwowane", "używane", "zajętość %"])
+    writer.writerow(
+        [_("dzień"), _("stanowiska"), _("zarezerwowane"), _("używane"), _("zajętość %")]
+    )
     for usage in usages:
         writer.writerow(
             [

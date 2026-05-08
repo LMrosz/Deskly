@@ -106,3 +106,15 @@ def test_period_form_prefills_dates(manager_client, set_now):
 
     assert 'value="2026-11-02"' in content
     assert 'value="2026-12-01"' in content
+
+
+@pytest.mark.django_db
+def test_kpi_page_in_english(manager_client, set_now):
+    manager_client.cookies["django_language"] = "en"
+    set_now(2026, 12, 2, 9, 0)
+
+    content = manager_client.get(reverse("reports:kpi")).content.decode()
+
+    assert "All working days" in content
+    assert "KPI-1: unused bookings (target: at most 10" in content
+    assert "no data" in content

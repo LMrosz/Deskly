@@ -1,29 +1,30 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Statystyki biura – {{ site_name }}{% endblock %}
+{% block title %}{% translate "Statystyki biura" %} – {{ site_name }}{% endblock %}
 
 {% block content %}
-  <h2>Statystyki biura</h2>
+  <h2>{% translate "Statystyki biura" %}</h2>
   <form method="get">
     {{ form.as_p }}
-    <button type="submit">Pokaż</button>
+    <button type="submit">{% translate "Pokaż" %}</button>
   </form>
-  <p>Okres: {{ start|date:"d.m.Y" }} – {{ end|date:"d.m.Y" }} (dni robocze).</p>
-  <p><a href="{% url 'reports:statistics_csv' %}?start={{ start|date:'Y-m-d' }}&amp;end={{ end|date:'Y-m-d' }}">Pobierz CSV</a></p>
+  <p>{% blocktranslate with start=start|date:"d.m.Y" end=end|date:"d.m.Y" %}Okres: {{ start }} – {{ end }} (dni robocze).{% endblocktranslate %}</p>
+  <p><a href="{% url 'reports:statistics_csv' %}?start={{ start|date:'Y-m-d' }}&amp;end={{ end|date:'Y-m-d' }}">{% translate "Pobierz CSV" %}</a></p>
 
   {% if summary %}
-    <h3>Podsumowanie</h3>
+    <h3>{% translate "Podsumowanie" %}</h3>
     <dl>
-      <dt>Stanowiska w biurze</dt><dd>{{ summary.desks }}</dd>
-      <dt>Średnio używanych dziennie</dt><dd>{{ summary.average_used }}</dd>
-      <dt>Najwięcej używanych</dt>
+      <dt>{% translate "Stanowiska w biurze" %}</dt><dd>{{ summary.desks }}</dd>
+      <dt>{% translate "Średnio używanych dziennie" %}</dt><dd>{{ summary.average_used }}</dd>
+      <dt>{% translate "Najwięcej używanych" %}</dt>
       <dd>{{ summary.peak_used }} ({{ summary.peak_used_percent|default:"—" }}%) – {{ summary.peak_date|date:"l, d.m.Y" }}</dd>
-      <dt>Wolne nawet w szczycie</dt><dd>{{ summary.spare_at_peak }}</dd>
+      <dt>{% translate "Wolne nawet w szczycie" %}</dt><dd>{{ summary.spare_at_peak }}</dd>
     </dl>
 
-    <h3>Dni tygodnia</h3>
+    <h3>{% translate "Dni tygodnia" %}</h3>
     <table>
-      <thead><tr><th>Dzień</th><th>Liczba dni</th><th>Średnio używanych</th><th>Zajętość</th></tr></thead>
+      <thead><tr><th>{% translate "Dzień" %}</th><th>{% translate "Liczba dni" %}</th><th>{% translate "Średnio używanych" %}</th><th>{% translate "Zajętość" %}</th></tr></thead>
       <tbody>
         {% for weekday in weekdays %}
           <tr>
@@ -36,9 +37,9 @@
       </tbody>
     </table>
 
-    <h3>Dzień po dniu</h3>
+    <h3>{% translate "Dzień po dniu" %}</h3>
     <table>
-      <thead><tr><th>Dzień</th><th>Zarezerwowane</th><th>Używane (check-in)</th><th>Zajętość</th></tr></thead>
+      <thead><tr><th>{% translate "Dzień" %}</th><th>{% translate "Zarezerwowane" %}</th><th>{% translate "Używane (check-in)" %}</th><th>{% translate "Zajętość" %}</th></tr></thead>
       <tbody>
         {% for usage in usages %}
           <tr>
@@ -51,6 +52,6 @@
       </tbody>
     </table>
   {% else %}
-    <p>Brak zamkniętych dni roboczych w wybranym okresie.</p>
+    <p>{% translate "Brak zamkniętych dni roboczych w wybranym okresie." %}</p>
   {% endif %}
 {% endblock %}

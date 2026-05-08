@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 19:00+0100\n"
+"POT-Creation-Date: 2026-12-02 19:01+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -184,6 +184,177 @@ msgstr[1] "Desk %(desk)s taken out of use. %(count)d bookings cancelled."
 #, python-format
 msgid "Usterka stanowiska %(desk)s usunięta."
 msgstr "Fault at desk %(desk)s fixed."
+
+msgid "Od"
+msgstr "From"
+
+msgid "Do"
+msgstr "To"
+
+msgid "Początek okresu musi być przed jego końcem."
+msgstr "The start of the period must be before its end."
+
+msgid "Wszystkie dni robocze"
+msgstr "All working days"
+
+msgid "Dni szczytowe"
+msgstr "Peak days"
+
+msgid "Dni z przesunięciem terminów (RB-09)"
+msgstr "Days with postponed deadlines (RB-09)"
+
+msgid "poniedziałek"
+msgstr "Monday"
+
+msgid "wtorek"
+msgstr "Tuesday"
+
+msgid "środa"
+msgstr "Wednesday"
+
+msgid "czwartek"
+msgstr "Thursday"
+
+msgid "piątek"
+msgstr "Friday"
+
+msgid "sobota"
+msgstr "Saturday"
+
+msgid "niedziela"
+msgstr "Sunday"
+
+msgid "brak danych"
+msgstr "no data"
+
+#, python-format
+msgid "%(percent)s%% (%(numerator)s z %(denominator)s)"
+msgstr "%(percent)s%% (%(numerator)s of %(denominator)s)"
+
+msgid "Wskaźniki KPI"
+msgstr "KPI"
+
+#, python-format
+msgid "Okres: %(start)s – %(end)s. Dane z ewidencji zdarzeń rezerwacji."
+msgstr "Period: %(start)s – %(end)s. Data from the booking event log."
+
+msgid "Dni"
+msgstr "Days"
+
+msgid "Liczba dni"
+msgstr "Number of days"
+
+#, python-format
+msgid "KPI-1: niewykorzystane rezerwacje (cel: najwyżej %(target)s%%)"
+msgstr "KPI-1: unused bookings (target: at most %(target)s%%)"
+
+#, python-format
+msgid "KPI-3: odzyskana pojemność (cel: co najmniej %(target)s%%)"
+msgstr "KPI-3: recovered capacity (target: at least %(target)s%%)"
+
+msgid "cel osiągnięty"
+msgstr "target met"
+
+msgid "cel nieosiągnięty"
+msgstr "target missed"
+
+msgid "Zarządca biura"
+msgstr "Office manager"
+
+msgid "Naprawy zlecone w ciągu 1 dnia roboczego od zgłoszenia"
+msgstr "Repairs ordered within 1 working day of the report"
+
+#, python-format
+msgid ""
+"Rezerwacje zrealizowane na sprawnych stanowiskach (cel: co najmniej "
+"%(target)s%%)"
+msgstr "Bookings used on working desks (target: at least %(target)s%%)"
+
+msgid "Kierownicy zespołów"
+msgstr "Team leads"
+
+#, python-format
+msgid ""
+"Dni zespołowe z obecnością co najmniej %(presence)s%% członków (cel: co "
+"najmniej %(target)s%%):"
+msgstr ""
+"Team days with at least %(presence)s%% of members present (target: at least "
+"%(target)s%%):"
+
+msgid ""
+"KPI-1: rezerwacje zwolnione automatycznie lub anulowane po godzinie "
+"przyjścia wśród rezerwacji aktywnych o godzinie przyjścia."
+msgstr ""
+"KPI-1: bookings released automatically or cancelled after the arrival time, "
+"among bookings still active at the arrival time."
+
+msgid ""
+"KPI-3: automatycznie zwolnione stanowiska, na których tego samego dnia ktoś "
+"inny wykonał check-in."
+msgstr ""
+"KPI-3: automatically released desks where someone else checked in on the "
+"same day."
+
+msgid "Statystyki biura"
+msgstr "Office statistics"
+
+#, python-format
+msgid "Okres: %(start)s – %(end)s (dni robocze)."
+msgstr "Period: %(start)s – %(end)s (working days)."
+
+msgid "Pobierz CSV"
+msgstr "Download CSV"
+
+msgid "Podsumowanie"
+msgstr "Summary"
+
+msgid "Stanowiska w biurze"
+msgstr "Desks in the office"
+
+msgid "Średnio używanych dziennie"
+msgstr "Average desks used per day"
+
+msgid "Najwięcej używanych"
+msgstr "Most desks used"
+
+msgid "Wolne nawet w szczycie"
+msgstr "Free even at peak"
+
+msgid "Dni tygodnia"
+msgstr "Days of the week"
+
+msgid "Średnio używanych"
+msgstr "Average used"
+
+msgid "Zajętość"
+msgstr "Occupancy"
+
+msgid "Dzień po dniu"
+msgstr "Day by day"
+
+msgid "Zarezerwowane"
+msgstr "Booked"
+
+msgid "Używane (check-in)"
+msgstr "Used (check-in)"
+
+msgid "Brak zamkniętych dni roboczych w wybranym okresie."
+msgstr "No completed working days in the selected period."
+
+msgid "dzień"
+msgstr "day"
+
+msgid "stanowiska"
+msgstr "desks"
+
+msgid "zarezerwowane"
+msgstr "booked"
+
+msgid "używane"
+msgstr "used"
+
+msgid "zajętość %"
+msgstr "occupancy %"
 
 msgid "Nie można utworzyć rezerwacji."
 msgstr "The booking could not be created."

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 18:59+0100\n"
+"POT-Creation-Date: 2026-12-02 19:00+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -421,14 +421,69 @@ msgstr ""
 "Booking of desk %(desk)s for %(date)s cancelled. Thank you – the desk is now"
 " free for others."
 
+msgid "Nie można zaplanować dnia zespołowego."
+msgstr "The team day could not be planned."
+
+msgid "Dnia zespołowego nie można zaplanować wstecz."
+msgstr "A team day cannot be planned in the past."
+
+msgid "Dzień zespołowy musi przypadać w dzień roboczy."
+msgstr "A team day must fall on a working day."
+
+msgid "Ten dzień jest już zaplanowany dla zespołu."
+msgstr "This day is already planned for the team."
+
+msgid "obecny/a"
+msgstr "present"
+
+msgid "ma rezerwację"
+msgstr "booked"
+
+msgid "brak rezerwacji"
+msgstr "no booking"
+
+msgid "Osoba"
+msgstr "Person"
+
+msgid "Wróć do zespołów"
+msgstr "Back to teams"
+
+msgid "Moje zespoły"
+msgstr "My teams"
+
+#, python-format
+msgid "%(name)s (%(count)s os.)"
+msgstr "%(name)s (%(count)s people)"
+
+msgid "Brak zaplanowanych dni zespołowych."
+msgstr "No team days planned."
+
+#, python-format
+msgid ""
+"Ostatnie %(days)s dni – dni z obecnością co najmniej %(presence)s%% zespołu:"
+msgstr ""
+"Last %(days)s days – team days with at least %(presence)s%% of the team "
+"present:"
+
+#, python-format
+msgid "cel: co najmniej %(target)s%%"
+msgstr "target: at least %(target)s%%"
+
+msgid "Zaplanuj dzień zespołowy"
+msgstr "Plan a team day"
+
+msgid "Podaj poprawną datę dnia zespołowego."
+msgstr "Enter a valid date for the team day."
+
+#, python-format
+msgid "Zaplanowano dzień zespołowy %(date)s."
+msgstr "Team day planned for %(date)s."
+
 msgid "KPI"
 msgstr "KPI"
 
 msgid "Statystyki"
 msgstr "Statistics"
-
-msgid "Moje zespoły"
-msgstr "My teams"
 
 msgid "Wyloguj"
 msgstr "Log out"

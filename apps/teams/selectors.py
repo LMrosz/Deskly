@@ -2,14 +2,16 @@
 
 from dataclasses import dataclass
 
+from django.utils.translation import gettext_lazy as _
+
 from apps.reservations.models import Reservation, ReservationEvent
 
 
 @dataclass(frozen=True)
 class MemberPresence:
-    PRESENT = "obecny/a"
-    BOOKED = "ma rezerwację"
-    ABSENT = "brak rezerwacji"
+    PRESENT = _("obecny/a")
+    BOOKED = _("ma rezerwację")
+    ABSENT = _("brak rezerwacji")
 
     member: object
     state: str

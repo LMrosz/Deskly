@@ -79,3 +79,13 @@ def test_overview_shows_recent_team_days_result(lead_client, team, set_now):
 
     assert "co najmniej 75" in content
     assert "0,0% (0 z 1)" in content
+
+
+def test_day_detail_in_english(lead_client, team):
+    lead_client.cookies["django_language"] = "en"
+    day = TeamDay.objects.create(team=team, date=datetime.date(2026, 11, 17))
+
+    content = lead_client.get(reverse("teams:day", args=[day.pk])).content.decode()
+
+    assert "no booking" in content
+    assert "Back to teams" in content

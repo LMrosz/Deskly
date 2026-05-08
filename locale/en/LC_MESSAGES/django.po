@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 19:01+0100\n"
+"POT-Creation-Date: 2026-12-02 19:02+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,6 +17,27 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "pracownik"
+msgstr "employee"
+
+msgid "zarządca biura"
+msgstr "office manager"
+
+msgid "kierownik zespołu"
+msgstr "team lead"
+
+msgid "zarząd"
+msgstr "management"
+
+msgid "rola"
+msgstr "role"
+
+msgid "użytkownik"
+msgstr "user"
+
+msgid "użytkownicy"
+msgstr "users"
 
 msgid "Logowanie"
 msgstr "Log in"
@@ -37,6 +58,51 @@ msgstr "Find a free desk"
 #, python-format
 msgid "<a href=\"%(login_url)s\">Zaloguj się</a>, aby zarezerwować stanowisko."
 msgstr "<a href=\"%(login_url)s\">Log in</a> to book a desk."
+
+msgid ""
+"Kod może zawierać wielkie litery i cyfry oddzielone myślnikami, np. B-12."
+msgstr ""
+"The code may contain capital letters and digits separated by hyphens, e.g. "
+"B-12."
+
+msgid "nazwa"
+msgstr "name"
+
+msgid "strefa"
+msgstr "zone"
+
+msgid "strefy"
+msgstr "zones"
+
+msgid "sprawne"
+msgstr "working"
+
+msgid "niedostępne (usterka)"
+msgstr "unavailable (fault)"
+
+msgid "kod"
+msgstr "code"
+
+msgid "opis"
+msgstr "description"
+
+msgid "Np. wyposażenie stanowiska lub wskazówki, jak do niego trafić."
+msgstr "E.g. the desk equipment or directions to find it."
+
+msgid "token kodu QR"
+msgstr "QR code token"
+
+msgid "Zakodowany w naklejce QR na stanowisku; potwierdza obecność."
+msgstr "Encoded in the QR sticker on the desk; confirms presence."
+
+msgid "stan"
+msgstr "status"
+
+msgid "stanowisko"
+msgstr "desk"
+
+msgid "stanowiska"
+msgstr "desks"
 
 #, python-format
 msgid "Stanowisko %(code)s"
@@ -106,6 +172,33 @@ msgstr "E.g. the monitor does not work, the chair is missing."
 
 msgid "Dzień"
 msgstr "Day"
+
+msgid "nowe"
+msgstr "new"
+
+msgid "zlecono naprawę"
+msgstr "repair ordered"
+
+msgid "naprawione"
+msgstr "fixed"
+
+msgid "zgłaszający"
+msgstr "reported by"
+
+msgid "opis usterki"
+msgstr "fault description"
+
+msgid "zgłoszono"
+msgstr "reported at"
+
+msgid "naprawiono"
+msgstr "fixed at"
+
+msgid "zgłoszenie usterki"
+msgstr "fault report"
+
+msgid "zgłoszenia usterek"
+msgstr "fault reports"
 
 msgid "Sprzątanie"
 msgstr "Cleaning"
@@ -184,6 +277,18 @@ msgstr[1] "Desk %(desk)s taken out of use. %(count)d bookings cancelled."
 #, python-format
 msgid "Usterka stanowiska %(desk)s usunięta."
 msgstr "Fault at desk %(desk)s fixed."
+
+msgid "początek"
+msgstr "start"
+
+msgid "koniec"
+msgstr "end"
+
+msgid "awaria usługi"
+msgstr "service outage"
+
+msgid "awarie usługi"
+msgstr "service outages"
 
 msgid "Od"
 msgstr "From"
@@ -344,9 +449,6 @@ msgstr "No completed working days in the selected period."
 msgid "dzień"
 msgstr "day"
 
-msgid "stanowiska"
-msgstr "desks"
-
 msgid "zarezerwowane"
 msgstr "booked"
 
@@ -434,6 +536,90 @@ msgstr "This booking can no longer be cancelled."
 
 msgid "Godzina przyjścia"
 msgstr "Arrival time"
+
+msgid "aktywna"
+msgstr "active"
+
+msgid "potwierdzona"
+msgstr "confirmed"
+
+msgid "anulowana w terminie"
+msgstr "cancelled on time"
+
+msgid "anulowana po terminie"
+msgstr "cancelled late"
+
+msgid "zwolniona automatycznie"
+msgstr "released automatically"
+
+msgid "anulowana – usterka"
+msgstr "cancelled – desk fault"
+
+msgid "godzina przyjścia"
+msgstr "arrival time"
+
+msgid "termin potwierdzenia"
+msgstr "confirmation deadline"
+
+msgid "status"
+msgstr "status"
+
+msgid "potwierdzono obecność"
+msgstr "checked in at"
+
+msgid "wysłano przypomnienie wieczorne"
+msgstr "evening reminder sent at"
+
+msgid "wysłano przypomnienie poranne"
+msgstr "morning reminder sent at"
+
+msgid "utworzono"
+msgstr "created at"
+
+msgid "rezerwacja"
+msgstr "booking"
+
+msgid "rezerwacje"
+msgstr "bookings"
+
+msgid "utworzenie rezerwacji"
+msgstr "booking created"
+
+msgid "check-in QR"
+msgstr "QR check-in"
+
+msgid "anulowanie przez pracownika"
+msgstr "cancelled by employee"
+
+msgid "brak check-in"
+msgstr "no check-in"
+
+msgid "usterka stanowiska"
+msgstr "desk fault"
+
+msgid "zmiana stanowiska"
+msgstr "desk changed"
+
+msgid "przesunięcie terminu po awarii"
+msgstr "deadline postponed after outage"
+
+msgid "poprzedni status"
+msgstr "previous status"
+
+msgid "nowy status"
+msgstr "new status"
+
+msgid "przyczyna"
+msgstr "reason"
+
+msgid "czas"
+msgstr "time"
+
+msgid "zdarzenie rezerwacji"
+msgstr "booking event"
+
+msgid "ewidencja zdarzeń"
+msgstr "event log"
 
 #, python-format
 msgid "Rezerwacje są możliwe najwyżej %(days)d dzień naprzód."
@@ -603,6 +789,27 @@ msgstr "A team day must fall on a working day."
 
 msgid "Ten dzień jest już zaplanowany dla zespołu."
 msgstr "This day is already planned for the team."
+
+msgid "kierownik"
+msgstr "lead"
+
+msgid "członkowie"
+msgstr "members"
+
+msgid "zespół"
+msgstr "team"
+
+msgid "zespoły"
+msgstr "teams"
+
+msgid "cel spotkania"
+msgstr "purpose"
+
+msgid "dzień zespołowy"
+msgstr "team day"
+
+msgid "dni zespołowe"
+msgstr "team days"
 
 msgid "obecny/a"
 msgstr "present"

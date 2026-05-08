@@ -47,3 +47,16 @@ def test_booking_error_in_english(english_client, set_now):
     assert [str(m) for m in get_messages(response.wsgi_request)] == [
         "Bookings are possible at most 14 days ahead."
     ]
+
+
+@pytest.mark.django_db
+def test_booking_status_in_english(english_client, employee, set_now):
+    from .factories import make_reservation
+
+    make_reservation(user=employee)
+    set_now(2026, 11, 10, 12, 0)
+
+    content = english_client.get(reverse("reservations:mine")).content.decode()
+
+    assert "active" in content
+    assert "aktywna" not in content

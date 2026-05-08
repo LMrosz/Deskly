@@ -8,6 +8,7 @@ from apps.core import clock
 from apps.desks.models import Desk
 
 from .rules import default_arrival_time
+from django.utils.translation import gettext_lazy as _
 
 
 def _now():
@@ -19,47 +20,47 @@ class Reservation(models.Model):
     """Przypisanie jednego stanowiska jednemu pracownikowi na jeden dzień."""
 
     class Status(models.TextChoices):
-        ACTIVE = "active", "aktywna"
-        CONFIRMED = "confirmed", "potwierdzona"
-        CANCELLED_ON_TIME = "cancelled_on_time", "anulowana w terminie"
-        CANCELLED_LATE = "cancelled_late", "anulowana po terminie"
-        RELEASED = "released", "zwolniona automatycznie"
-        CANCELLED_DESK_FAULT = "cancelled_desk_fault", "anulowana – usterka"
+        ACTIVE = "active", _("aktywna")
+        CONFIRMED = "confirmed", _("potwierdzona")
+        CANCELLED_ON_TIME = "cancelled_on_time", _("anulowana w terminie")
+        CANCELLED_LATE = "cancelled_late", _("anulowana po terminie")
+        RELEASED = "released", _("zwolniona automatycznie")
+        CANCELLED_DESK_FAULT = "cancelled_desk_fault", _("anulowana – usterka")
 
     # Statusy, przy których rezerwacja zajmuje stanowisko (RB-01, wolne stanowisko).
     HOLDING_STATUSES = (Status.ACTIVE, Status.CONFIRMED)
 
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
-        verbose_name="pracownik",
+        verbose_name=_("pracownik"),
         on_delete=models.CASCADE,
         related_name="reservations",
     )
     desk = models.ForeignKey(
         Desk,
-        verbose_name="stanowisko",
+        verbose_name=_("stanowisko"),
         on_delete=models.PROTECT,
         related_name="reservations",
     )
-    date = models.DateField("dzień")
-    arrival_time = models.TimeField("godzina przyjścia", default=default_arrival_time)
+    date = models.DateField(_("dzień"))
+    arrival_time = models.TimeField(_("godzina przyjścia"), default=default_arrival_time)
     # Zapisany w bazie, bo może zostać przesunięty po awarii (RB-09), a zadanie
     # zwalniające wyszukuje po nim przeterminowane rezerwacje.
-    confirmation_deadline = models.DateTimeField("termin potwierdzenia")
+    confirmation_deadline = models.DateTimeField(_("termin potwierdzenia"))
     status = models.CharField(
-        "status",
+        _("status"),
         max_length=30,
         choices=Status.choices,
         default=Status.ACTIVE,
     )
-    checked_in_at = models.DateTimeField("potwierdzono obecność", null=True, blank=True)
+    checked_in_at = models.DateTimeField(_("potwierdzono obecność"), null=True, blank=True)
     evening_reminder_sent_at = models.DateTimeField(
-        "wysłano przypomnienie wieczorne", null=True, blank=True
+        _("wysłano przypomnienie wieczorne"), null=True, blank=True
     )
     morning_reminder_sent_at = models.DateTimeField(
-        "wysłano przypomnienie poranne", null=True, blank=True
+        _("wysłano przypomnienie poranne"), null=True, blank=True
     )
-    created_at = models.DateTimeField("utworzono", default=_now, editable=False)
+    created_at = models.DateTimeField(_("utworzono"), default=_now, editable=False)
 
     class Meta:
         ordering = ["date", "desk__code"]
@@ -85,8 +86,8 @@ class Reservation(models.Model):
                 name="reservation_deadline_idx",
             ),
         ]
-        verbose_name = "rezerwacja"
-        verbose_name_plural = "rezerwacje"
+        verbose_name = _("rezerwacja")
+        verbose_name_plural = _("rezerwacje")
 
     @property
     def arrival_at(self):
@@ -122,33 +123,33 @@ class ReservationEvent(models.Model):
     """
 
     class Reason(models.TextChoices):
-        CREATED = "created", "utworzenie rezerwacji"
-        CHECK_IN = "check_in", "check-in QR"
-        CANCELLED_BY_USER = "cancelled_by_user", "anulowanie przez pracownika"
-        NO_CHECK_IN = "no_check_in", "brak check-in"
-        DESK_FAULT = "desk_fault", "usterka stanowiska"
-        DESK_SWAPPED = "desk_swapped", "zmiana stanowiska"
-        DEADLINE_POSTPONED = "deadline_postponed", "przesunięcie terminu po awarii"
+        CREATED = "created", _("utworzenie rezerwacji")
+        CHECK_IN = "check_in", _("check-in QR")
+        CANCELLED_BY_USER = "cancelled_by_user", _("anulowanie przez pracownika")
+        NO_CHECK_IN = "no_check_in", _("brak check-in")
+        DESK_FAULT = "desk_fault", _("usterka stanowiska")
+        DESK_SWAPPED = "desk_swapped", _("zmiana stanowiska")
+        DEADLINE_POSTPONED = "deadline_postponed", _("przesunięcie terminu po awarii")
 
     reservation = models.ForeignKey(
         Reservation,
-        verbose_name="rezerwacja",
+        verbose_name=_("rezerwacja"),
         on_delete=models.PROTECT,
         related_name="events",
     )
     from_status = models.CharField(
-        "poprzedni status", max_length=30, choices=Reservation.Status.choices, blank=True
+        _("poprzedni status"), max_length=30, choices=Reservation.Status.choices, blank=True
     )
     to_status = models.CharField(
-        "nowy status", max_length=30, choices=Reservation.Status.choices
+        _("nowy status"), max_length=30, choices=Reservation.Status.choices
     )
-    reason = models.CharField("przyczyna", max_length=30, choices=Reason.choices)
-    occurred_at = models.DateTimeField("czas", db_index=True)
+    reason = models.CharField(_("przyczyna"), max_length=30, choices=Reason.choices)
+    occurred_at = models.DateTimeField(_("czas"), db_index=True)
 
     class Meta:
         ordering = ["occurred_at", "pk"]
-        verbose_name = "zdarzenie rezerwacji"
-        verbose_name_plural = "ewidencja zdarzeń"
+        verbose_name = _("zdarzenie rezerwacji")
+        verbose_name_plural = _("ewidencja zdarzeń")
 
     def __str__(self):
         return f"{self.occurred_at:%d.%m.%Y %H:%M:%S} {self.reservation_id}: {self.to_status}"

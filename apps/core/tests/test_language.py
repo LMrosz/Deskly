@@ -40,3 +40,24 @@ def test_home_page_in_english(client):
     assert "Find a free desk" not in content  # tylko dla zalogowanych
     assert "Log in</a> to book a desk." in content
     assert ">Desks<" in content
+
+
+
+import pytest
+
+
+@pytest.mark.django_db
+def test_switching_language_is_saved_for_user(employee, employee_client):
+    employee_client.post(reverse("set_language"), {"language": "en", "next": "/"})
+
+    employee.refresh_from_db()
+    assert employee.language == "en"
+
+
+@pytest.mark.django_db
+def test_saved_language_used_without_cookie(client, employee):
+    employee.language = "en"
+    employee.save()
+    client.force_login(employee)
+
+    assert client.get(reverse("core:home"))["Content-Language"] == "en"

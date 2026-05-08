@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 19:02+0100\n"
+"POT-Creation-Date: 2026-12-02 19:03+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -32,6 +32,12 @@ msgstr "management"
 
 msgid "rola"
 msgstr "role"
+
+msgid "język"
+msgstr "language"
+
+msgid "Język interfejsu i wiadomości e-mail."
+msgstr "Language of the interface and e-mails."
 
 msgid "użytkownik"
 msgstr "user"

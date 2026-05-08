@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.contrib.auth.models import AbstractUser
 from django.db import models
 from django.utils.translation import gettext_lazy as _
@@ -15,6 +16,14 @@ class User(AbstractUser):
         max_length=20,
         choices=Role.choices,
         default=Role.EMPLOYEE,
+    )
+
+    language = models.CharField(
+        _("język"),
+        max_length=10,
+        choices=settings.LANGUAGES,
+        default=settings.LANGUAGE_CODE,
+        help_text=_("Język interfejsu i wiadomości e-mail."),
     )
 
     class Meta:

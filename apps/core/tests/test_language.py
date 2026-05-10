@@ -1,3 +1,4 @@
+import pytest
 from django.urls import reverse
 
 
@@ -41,9 +42,6 @@ def test_home_page_in_english(client):
     assert "Log in</a> to book a desk." in content
     assert ">Desks<" in content
 
-
-
-import pytest
 
 
 @pytest.mark.django_db

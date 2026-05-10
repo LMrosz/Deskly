@@ -1,1 +1,1 @@
-[{{ site_name }}] Nowy termin potwierdzenia obecności przy {{ reservation.desk.code }}
+{% load i18n %}[{{ site_name }}] {% blocktranslate with code=reservation.desk.code %}Nowy termin potwierdzenia obecności przy {{ code }}{% endblocktranslate %}

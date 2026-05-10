@@ -296,6 +296,124 @@ msgstr "service outage"
 msgid "awarie usługi"
 msgstr "service outages"
 
+#, python-format
+msgid "Cześć %(name)s,"
+msgstr "Hi %(name)s,"
+
+#, python-format
+msgid ""
+"z powodu przerwy w działaniu systemu przesunęliśmy termin potwierdzenia "
+"obecności przy stanowisku %(code)s (%(date)s)."
+msgstr ""
+"because of a system outage we have moved the check-in deadline for desk "
+"%(code)s (%(date)s)."
+
+#, python-format
+msgid "Nowy termin: %(time)s. Zeskanuj kod QR na stanowisku przed tą godziną."
+msgstr "New deadline: %(time)s. Scan the QR code on the desk before then."
+
+#, python-format
+msgid "Nowy termin potwierdzenia obecności przy %(code)s"
+msgstr "New check-in deadline for %(code)s"
+
+#, python-format
+msgid ""
+"stanowisko %(code)s ma usterkę, dlatego Twoja rezerwacja na %(date)s została"
+" anulowana."
+msgstr ""
+"desk %(code)s has a fault, so your booking for %(date)s has been cancelled."
+
+msgid "Zarezerwuj inne wolne stanowisko:"
+msgstr "Book another free desk:"
+
+#, python-format
+msgid "Rezerwacja %(code)s anulowana z powodu usterki"
+msgstr "Booking of %(code)s cancelled because of a fault"
+
+msgid "przypominamy o jutrzejszej rezerwacji:"
+msgstr "a reminder about your booking tomorrow:"
+
+#, python-format
+msgid "stanowisko %(code)s, %(date)s, przyjście %(time)s."
+msgstr "desk %(code)s, %(date)s, arrival %(time)s."
+
+msgid ""
+"Plany się zmieniły? Anuluj jednym kliknięciem, żeby biurko mogło zająć ktoś "
+"inny:"
+msgstr ""
+"Plans changed? Cancel with one click so someone else can use the desk:"
+
+#, python-format
+msgid "Jeśli przyjdziesz, zeskanuj kod QR na stanowisku do %(time)s."
+msgstr "If you come, scan the QR code on the desk by %(time)s."
+
+#, python-format
+msgid "Jutro: stanowisko %(code)s od %(time)s"
+msgstr "Tomorrow: desk %(code)s from %(time)s"
+
+#, python-format
+msgid "%(who)s zgłosił(a) usterkę stanowiska %(code)s (%(at)s):"
+msgstr "%(who)s reported a fault at desk %(code)s (%(at)s):"
+
+msgid "Lista otwartych zgłoszeń:"
+msgstr "Open reports:"
+
+#, python-format
+msgid "Usterka stanowiska %(code)s"
+msgstr "Fault at desk %(code)s"
+
+#, python-format
+msgid "dziś czeka na Ciebie stanowisko %(code)s (przyjście %(time)s)."
+msgstr "desk %(code)s is waiting for you today (arrival %(time)s)."
+
+#, python-format
+msgid "Zeskanuj kod QR na stanowisku do %(time)s."
+msgstr "Scan the QR code on the desk by %(time)s."
+
+msgid "Bez potwierdzenia rezerwacja zostanie wtedy zwolniona automatycznie."
+msgstr "Without confirmation the booking will then be released automatically."
+
+msgid "Nie przyjdziesz? Anuluj jednym kliknięciem:"
+msgstr "Not coming? Cancel with one click:"
+
+#, python-format
+msgid "Dziś %(time)s: stanowisko %(code)s"
+msgstr "Today %(time)s: desk %(code)s"
+
+#, python-format
+msgid ""
+"Twoja rezerwacja stanowiska %(code)s na %(date)s została zwolniona "
+"automatycznie o %(time)s, ponieważ nie potwierdzono obecności."
+msgstr ""
+"Your booking of desk %(code)s for %(date)s was released automatically at "
+"%(time)s because presence was not confirmed."
+
+#, python-format
+msgid ""
+"Stanowisko jest teraz dostępne dla innych. Jeśli nadal potrzebujesz miejsca,"
+" możesz zarezerwować wolne stanowisko w aplikacji %(site_name)s."
+msgstr ""
+"The desk is now available to others. If you still need a place, you can book"
+" a free desk in %(site_name)s."
+
+#, python-format
+msgid "Rezerwacja stanowiska %(code)s została zwolniona"
+msgstr "Your booking of desk %(code)s was released"
+
+#, python-format
+msgid "%(lead)s zaplanował(a) dzień zespołowy zespołu %(team)s: %(date)s."
+msgstr "%(lead)s planned a team day for %(team)s: %(date)s."
+
+msgid "Cel:"
+msgstr "Purpose:"
+
+msgid "Zarezerwuj stanowisko na ten dzień:"
+msgstr "Book a desk for this day:"
+
+#, python-format
+msgid "Dzień zespołowy %(team)s – %(date)s"
+msgstr "Team day %(team)s – %(date)s"
+
 msgid "Od"
 msgstr "From"
 

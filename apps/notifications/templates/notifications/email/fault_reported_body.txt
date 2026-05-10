@@ -1,8 +1,9 @@
-Cześć {{ user.first_name|default:user.username }},
+{% load i18n %}{% blocktranslate with name=user.first_name|default:user.username %}Cześć {{ name }},{% endblocktranslate %}
 
-{{ report.reported_by.get_full_name|default:report.reported_by.username }} zgłosił(a) usterkę stanowiska {{ report.desk.code }}
-({{ reported_at|date:"d.m.Y H:i" }}):
+{% blocktranslate trimmed with who=report.reported_by.get_full_name|default:report.reported_by.username code=report.desk.code at=reported_at|date:"d.m.Y H:i" %}
+{{ who }} zgłosił(a) usterkę stanowiska {{ code }} ({{ at }}):
+{% endblocktranslate %}
 
 {{ report.description }}
 
-Lista otwartych zgłoszeń: {{ reports_url }}
+{% translate "Lista otwartych zgłoszeń:" %} {{ reports_url }}

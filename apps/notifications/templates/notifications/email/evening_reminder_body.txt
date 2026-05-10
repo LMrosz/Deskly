@@ -1,9 +1,9 @@
-Cześć {{ user.first_name|default:user.username }},
+{% load i18n %}{% blocktranslate with name=user.first_name|default:user.username %}Cześć {{ name }},{% endblocktranslate %}
 
-przypominamy o jutrzejszej rezerwacji:
-stanowisko {{ reservation.desk.code }}, {{ reservation.date|date:"d.m.Y" }}, przyjście {{ reservation.arrival_time|time:"H:i" }}.
+{% translate "przypominamy o jutrzejszej rezerwacji:" %}
+{% blocktranslate with code=reservation.desk.code date=reservation.date|date:"d.m.Y" time=reservation.arrival_time|time:"H:i" %}stanowisko {{ code }}, {{ date }}, przyjście {{ time }}.{% endblocktranslate %}
 
-Plany się zmieniły? Anuluj jednym kliknięciem, żeby biurko mogło zająć ktoś inny:
+{% translate "Plany się zmieniły? Anuluj jednym kliknięciem, żeby biurko mogło zająć ktoś inny:" %}
 {{ cancel_url }}
 
-Jeśli przyjdziesz, zeskanuj kod QR na stanowisku do {{ deadline|time:"H:i" }}.
+{% blocktranslate with time=deadline|time:"H:i" %}Jeśli przyjdziesz, zeskanuj kod QR na stanowisku do {{ time }}.{% endblocktranslate %}

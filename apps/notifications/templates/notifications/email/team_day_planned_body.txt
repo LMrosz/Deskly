@@ -1,8 +1,9 @@
-Cześć {{ user.first_name|default:user.username }},
+{% load i18n %}{% blocktranslate with name=user.first_name|default:user.username %}Cześć {{ name }},{% endblocktranslate %}
 
-{{ team_day.team.lead.get_full_name|default:team_day.team.lead.username }} zaplanował(a) dzień zespołowy
-zespołu {{ team_day.team.name }}: {{ team_day.date|date:"l, d.m.Y" }}.
+{% blocktranslate trimmed with lead=team_day.team.lead.get_full_name|default:team_day.team.lead.username team=team_day.team.name date=team_day.date|date:"l, d.m.Y" %}
+{{ lead }} zaplanował(a) dzień zespołowy zespołu {{ team }}: {{ date }}.
+{% endblocktranslate %}
 {% if team_day.note %}
-Cel: {{ team_day.note }}
+{% translate "Cel:" %} {{ team_day.note }}
 {% endif %}
-Zarezerwuj stanowisko na ten dzień: {{ booking_url }}
+{% translate "Zarezerwuj stanowisko na ten dzień:" %} {{ booking_url }}

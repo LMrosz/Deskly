@@ -3,6 +3,7 @@
 from django.conf import settings
 from django.core.mail import send_mail
 from django.template.loader import render_to_string
+from django.utils import translation
 
 
 def send_template_email(user, template, context):
@@ -13,9 +14,11 @@ def send_template_email(user, template, context):
     if not user.email:
         return False
     context = {"user": user, "site_name": settings.SITE_NAME, **context}
-    subject = render_to_string(
-        f"notifications/email/{template}_subject.txt", context
-    ).strip()
-    body = render_to_string(f"notifications/email/{template}_body.txt", context)
+    # Wysyłka idzie z Celery, poza żądaniem – język bierzemy z profilu odbiorcy.
+    with translation.override(getattr(user, "language", None) or settings.LANGUAGE_CODE):
+        subject = render_to_string(
+            f"notifications/email/{template}_subject.txt", context
+        ).strip()
+        body = render_to_string(f"notifications/email/{template}_body.txt", context)
     send_mail(subject, body, settings.DEFAULT_FROM_EMAIL, [user.email])
     return True

@@ -1,1 +1,1 @@
-[{{ site_name }}] Dziś {{ reservation.arrival_time|time:"H:i" }}: stanowisko {{ reservation.desk.code }}
+{% load i18n %}[{{ site_name }}] {% blocktranslate with code=reservation.desk.code time=reservation.arrival_time|time:"H:i" %}Dziś {{ time }}: stanowisko {{ code }}{% endblocktranslate %}

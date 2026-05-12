@@ -20,3 +20,7 @@ tylko dla tej jednej rezerwacji i tylko do jej terminu potwierdzenia.
 
 Wysyłka odbywa się w zadaniu w tle i dopiero po zatwierdzeniu transakcji
 (`transaction.on_commit`), więc e-mail nie wyjdzie dla zmiany, która się wycofała.
+
+Każda wiadomość jest renderowana w języku odbiorcy (`User.language`),
+niezależnie od języka osoby, której akcja ją wywołała. Kto wyłączy
+przypomnienia w ustawieniach konta, nie dostaje wiadomości wieczornych ani porannych.

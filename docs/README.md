@@ -19,6 +19,7 @@ Opis działania i budowy aplikacji. Instrukcja uruchomienia jest w [README](../R
 - [Zespoły i dni zespołowe](teams.md)
 - [Statystyki biura](statistics.md)
 - [Interfejs](frontend.md)
+- [Tłumaczenia](translations.md)
 
 ## Decyzje architektoniczne (ADR)
 

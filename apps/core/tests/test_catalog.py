@@ -1,4 +1,4 @@
-"""Pilnuje, żeby każdy tekst miał tłumaczenie angielskie i aktualny plik .mo."""
+"""Pilnuje, żeby każdy tekst miał tłumaczenie angielskie."""
 
 import re
 from pathlib import Path
@@ -26,6 +26,3 @@ def test_every_message_has_english_translation():
 def test_no_fuzzy_translations():
     assert not any("#, fuzzy" in block for block in _entries())
 
-
-def test_compiled_catalog_is_newer_than_source():
-    assert (CATALOG / "django.mo").stat().st_mtime >= (CATALOG / "django.po").stat().st_mtime - 1

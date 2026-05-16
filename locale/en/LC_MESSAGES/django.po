@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 19:03+0100\n"
+"POT-Creation-Date: 2026-12-02 19:04+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,6 +17,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Konta"
+msgstr "Accounts"
 
 msgid "pracownik"
 msgstr "employee"
@@ -64,6 +67,27 @@ msgstr "Find a free desk"
 #, python-format
 msgid "<a href=\"%(login_url)s\">Zaloguj się</a>, aby zarezerwować stanowisko."
 msgstr "<a href=\"%(login_url)s\">Log in</a> to book a desk."
+
+msgid "liczba stanowisk"
+msgstr "number of desks"
+
+msgid "Wygeneruj nowe kody QR"
+msgstr "Generate new QR codes"
+
+#, python-format
+msgid ""
+"Wygenerowano nowy kod QR dla %(count)d stanowiska. Wydrukuj i naklej nowy "
+"kod."
+msgid_plural ""
+"Wygenerowano nowe kody QR dla %(count)d stanowisk. Wydrukuj i naklej nowe "
+"kody."
+msgstr[0] ""
+"Generated a new QR code for %(count)d desk. Print and stick the new code."
+msgstr[1] ""
+"Generated new QR codes for %(count)d desks. Print and stick the new codes."
+
+msgid "Stanowiska"
+msgstr "Desks"
 
 msgid ""
 "Kod może zawierać wielkie litery i cyfry oddzielone myślnikami, np. B-12."
@@ -132,9 +156,6 @@ msgstr "Printable QR code"
 msgid "Wróć do listy stanowisk"
 msgstr "Back to desk list"
 
-msgid "Stanowiska"
-msgstr "Desks"
-
 msgid "Brak stanowisk."
 msgstr "No desks."
 
@@ -163,6 +184,9 @@ msgstr "all"
 
 msgid "Filtruj"
 msgstr "Filter"
+
+msgid "Usterki"
+msgstr "Faults"
 
 msgid "Nie można wykonać tej operacji na zgłoszeniu."
 msgstr "This action cannot be performed on the report."
@@ -223,9 +247,6 @@ msgstr "Desks used: %(count)s."
 msgid "Tego dnia nikt nie potwierdził obecności – nie ma czego sprzątać."
 msgstr "Nobody checked in on this day – nothing to clean."
 
-msgid "Usterki"
-msgstr "Faults"
-
 msgid "Otwarte zgłoszenia usterek"
 msgstr "Open fault reports"
 
@@ -284,6 +305,9 @@ msgstr[1] "Desk %(desk)s taken out of use. %(count)d bookings cancelled."
 msgid "Usterka stanowiska %(desk)s usunięta."
 msgstr "Fault at desk %(desk)s fixed."
 
+msgid "Monitoring"
+msgstr "Monitoring"
+
 msgid "początek"
 msgstr "start"
 
@@ -295,6 +319,9 @@ msgstr "service outage"
 
 msgid "awarie usługi"
 msgstr "service outages"
+
+msgid "Powiadomienia"
+msgstr "Notifications"
 
 #, python-format
 msgid "Cześć %(name)s,"
@@ -413,6 +440,9 @@ msgstr "Book a desk for this day:"
 #, python-format
 msgid "Dzień zespołowy %(team)s – %(date)s"
 msgstr "Team day %(team)s – %(date)s"
+
+msgid "Raporty"
+msgstr "Reports"
 
 msgid "Od"
 msgstr "From"
@@ -581,6 +611,9 @@ msgstr "used"
 
 msgid "zajętość %"
 msgstr "occupancy %"
+
+msgid "Rezerwacje"
+msgstr "Bookings"
 
 msgid "Nie można utworzyć rezerwacji."
 msgstr "The booking could not be created."
@@ -901,6 +934,9 @@ msgid ""
 msgstr ""
 "Booking of desk %(desk)s for %(date)s cancelled. Thank you – the desk is now"
 " free for others."
+
+msgid "Zespoły"
+msgstr "Teams"
 
 msgid "Nie można zaplanować dnia zespołowego."
 msgstr "The team day could not be planned."

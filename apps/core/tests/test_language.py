@@ -59,3 +59,12 @@ def test_saved_language_used_without_cookie(client, employee):
     client.force_login(employee)
 
     assert client.get(reverse("core:home"))["Content-Language"] == "en"
+
+
+
+def test_language_names_shown_in_their_own_language(client):
+    content = client.get(reverse("core:home")).content.decode()
+
+    assert 'title="English"' in content
+    assert 'title="polski"' in content
+    assert "angielski" not in content

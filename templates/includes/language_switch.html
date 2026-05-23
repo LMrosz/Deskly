@@ -1,9 +1,9 @@
-{% load i18n %}{% get_current_language as current_language %}{% get_available_languages as languages %}
+{% load i18n %}{% get_current_language as current_language %}{% get_available_languages as available %}{% get_language_info_list for available as languages %}
 <form method="post" action="{% url 'set_language' %}" class="language-switch">
   {% csrf_token %}
   <input type="hidden" name="next" value="{{ request.get_full_path }}">
-  {% for code, name in languages %}
-    <button type="submit" name="language" value="{{ code }}" lang="{{ code }}" title="{{ name }}"
-            {% if code == current_language %}aria-pressed="true" disabled{% endif %}>{{ code|upper }}</button>
+  {% for language in languages %}
+    <button type="submit" name="language" value="{{ language.code }}" lang="{{ language.code }}" title="{{ language.name_local }}"
+            {% if language.code == current_language %}aria-pressed="true" disabled{% endif %}>{{ language.code|upper }}</button>
   {% endfor %}
 </form>

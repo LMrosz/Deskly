@@ -1,5 +1,7 @@
 from django.contrib import admin, messages
 from django.db.models import Count
+from django.utils.translation import gettext_lazy as _
+from django.utils.translation import ngettext
 
 from .models import Desk, Zone
 
@@ -12,7 +14,7 @@ class ZoneAdmin(admin.ModelAdmin):
     def get_queryset(self, request):
         return super().get_queryset(request).annotate(_desk_count=Count("desks"))
 
-    @admin.display(description="liczba stanowisk", ordering="_desk_count")
+    @admin.display(description=_("liczba stanowisk"), ordering="_desk_count")
     def desk_count(self, obj):
         return obj._desk_count
 
@@ -26,13 +28,17 @@ class DeskAdmin(admin.ModelAdmin):
     readonly_fields = ["qr_token"]
     actions = ["regenerate_qr_tokens"]
 
-    @admin.action(description="Wygeneruj nowe kody QR")
+    @admin.action(description=_("Wygeneruj nowe kody QR"))
     def regenerate_qr_tokens(self, request, queryset):
         for desk in queryset:
             desk.regenerate_qr_token()
         self.message_user(
             request,
-            f"Wygenerowano nowe kody QR dla {queryset.count()} stanowisk. "
-            "Wydrukuj i naklej nowe kody.",
+            ngettext(
+                "Wygenerowano nowy kod QR dla %(count)d stanowiska. Wydrukuj i naklej nowy kod.",
+                "Wygenerowano nowe kody QR dla %(count)d stanowisk. Wydrukuj i naklej nowe kody.",
+                queryset.count(),
+            )
+            % {"count": queryset.count()},
             messages.SUCCESS,
         )

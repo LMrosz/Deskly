@@ -1,9 +1,9 @@
-Cześć {{ user.first_name|default:user.username }},
+{% load i18n %}{% blocktranslate with name=user.first_name|default:user.username %}Cześć {{ name }},{% endblocktranslate %}
 
-dziś czeka na Ciebie stanowisko {{ reservation.desk.code }} (przyjście {{ reservation.arrival_time|time:"H:i" }}).
+{% blocktranslate with code=reservation.desk.code time=reservation.arrival_time|time:"H:i" %}dziś czeka na Ciebie stanowisko {{ code }} (przyjście {{ time }}).{% endblocktranslate %}
 
-Zeskanuj kod QR na stanowisku do {{ deadline|time:"H:i" }}.
-Bez potwierdzenia rezerwacja zostanie wtedy zwolniona automatycznie.
+{% blocktranslate with time=deadline|time:"H:i" %}Zeskanuj kod QR na stanowisku do {{ time }}.{% endblocktranslate %}
+{% translate "Bez potwierdzenia rezerwacja zostanie wtedy zwolniona automatycznie." %}
 
-Nie przyjdziesz? Anuluj jednym kliknięciem:
+{% translate "Nie przyjdziesz? Anuluj jednym kliknięciem:" %}
 {{ cancel_url }}

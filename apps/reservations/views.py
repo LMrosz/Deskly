@@ -2,6 +2,7 @@ from urllib.parse import urlencode
 
 from django.conf import settings
 from django.contrib import messages
+from django.utils.translation import gettext as _
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.http import Http404
@@ -81,7 +82,7 @@ def new_reservation(request):
 def create(request):
     form = ReservationForm(request.POST)
     if not form.is_valid():
-        messages.error(request, "Niepoprawne dane rezerwacji.")
+        messages.error(request, _("Niepoprawne dane rezerwacji."))
         return redirect("reservations:new")
 
     data = form.cleaned_data
@@ -103,9 +104,15 @@ def create(request):
 
     messages.success(
         request,
-        f"Zarezerwowano stanowisko {reservation.desk} na "
-        f"{reservation.date:%d.%m.%Y}. Potwierdź obecność do "
-        f"{clock.localtime(reservation.confirmation_deadline):%H:%M}.",
+        _(
+            "Zarezerwowano stanowisko %(desk)s na %(date)s. "
+            "Potwierdź obecność do %(deadline)s."
+        )
+        % {
+            "desk": reservation.desk,
+            "date": f"{reservation.date:%d.%m.%Y}",
+            "deadline": f"{clock.localtime(reservation.confirmation_deadline):%H:%M}",
+        },
     )
     return redirect("reservations:mine")
 
@@ -122,7 +129,8 @@ def swap(request, pk):
     else:
         messages.success(
             request,
-            f"Zamieniono stanowisko na {desk} na {reservation.date:%d.%m.%Y}.",
+            _("Zamieniono stanowisko na %(desk)s na %(date)s.")
+            % {"desk": desk, "date": f"{reservation.date:%d.%m.%Y}"},
         )
     return redirect("reservations:mine")
 
@@ -166,8 +174,11 @@ def check_in_view(request, token):
     else:
         messages.success(
             request,
-            f"Potwierdzono obecność przy stanowisku {reservation.desk} o "
-            f"{clock.localtime(reservation.checked_in_at):%H:%M}. Miłej pracy!",
+            _("Potwierdzono obecność przy stanowisku %(desk)s o %(time)s. Miłej pracy!")
+            % {
+                "desk": reservation.desk,
+                "time": f"{clock.localtime(reservation.checked_in_at):%H:%M}",
+            },
         )
     return redirect("reservations:mine")
 
@@ -190,7 +201,8 @@ def move_and_check_in_view(request, token):
     else:
         messages.success(
             request,
-            f"Przeniesiono rezerwację na {desk} i potwierdzono obecność.",
+            _("Przeniesiono rezerwację na %(desk)s i potwierdzono obecność.")
+            % {"desk": desk},
         )
     return redirect("reservations:mine")
 
@@ -207,8 +219,11 @@ def cancel(request, pk):
     else:
         messages.success(
             request,
-            f"Anulowano rezerwację stanowiska {reservation.desk} na "
-            f"{reservation.date:%d.%m.%Y}. Dziękujemy – biurko jest już wolne dla innych.",
+            _(
+                "Anulowano rezerwację stanowiska %(desk)s na %(date)s. "
+                "Dziękujemy – biurko jest już wolne dla innych."
+            )
+            % {"desk": reservation.desk, "date": f"{reservation.date:%d.%m.%Y}"},
         )
     return redirect("reservations:mine")
 

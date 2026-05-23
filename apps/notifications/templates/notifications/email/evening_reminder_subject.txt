@@ -1,1 +1,1 @@
-[{{ site_name }}] Jutro: stanowisko {{ reservation.desk.code }} od {{ reservation.arrival_time|time:"H:i" }}
+{% load i18n %}[{{ site_name }}] {% blocktranslate with code=reservation.desk.code time=reservation.arrival_time|time:"H:i" %}Jutro: stanowisko {{ code }} od {{ time }}{% endblocktranslate %}

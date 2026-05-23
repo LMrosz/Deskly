@@ -1,1 +1,1 @@
-[{{ site_name }}] Usterka stanowiska {{ report.desk.code }}
+{% load i18n %}[{{ site_name }}] {% blocktranslate with code=report.desk.code %}Usterka stanowiska {{ code }}{% endblocktranslate %}

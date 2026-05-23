@@ -1,1 +1,1 @@
-[{{ site_name }}] Rezerwacja stanowiska {{ reservation.desk.code }} została zwolniona
+{% load i18n %}[{{ site_name }}] {% blocktranslate with code=reservation.desk.code %}Rezerwacja stanowiska {{ code }} została zwolniona{% endblocktranslate %}

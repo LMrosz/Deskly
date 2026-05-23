@@ -1,1 +1,1 @@
-{% if ratio.percent is None %}brak danych{% else %}{{ ratio.percent }}% ({{ ratio.numerator }} z {{ ratio.denominator }}){% endif %}
+{% load i18n %}{% if ratio.percent is None %}{% translate "brak danych" %}{% else %}{% blocktranslate with percent=ratio.percent numerator=ratio.numerator denominator=ratio.denominator %}{{ percent }}% ({{ numerator }} z {{ denominator }}){% endblocktranslate %}{% endif %}

@@ -1,4 +1,5 @@
 from django.contrib import messages
+from django.utils.translation import gettext as _
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
@@ -51,14 +52,17 @@ def plan_day(request, pk):
     team = get_object_or_404(request.user.led_teams, pk=pk)
     form = TeamDayForm(request.POST, prefix=f"team-{team.pk}")
     if not form.is_valid():
-        messages.error(request, "Podaj poprawną datę dnia zespołowego.")
+        messages.error(request, _("Podaj poprawną datę dnia zespołowego."))
         return redirect("teams:overview")
     try:
         day = plan_team_day(team, form.cleaned_data["date"], form.cleaned_data["note"])
     except TeamDayError as error:
         messages.error(request, str(error))
     else:
-        messages.success(request, f"Zaplanowano dzień zespołowy {day.date:%d.%m.%Y}.")
+        messages.success(
+            request,
+            _("Zaplanowano dzień zespołowy %(date)s.") % {"date": f"{day.date:%d.%m.%Y}"},
+        )
     return redirect("teams:overview")
 
 

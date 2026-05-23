@@ -1,11 +1,11 @@
-{% if page.has_other_pages %}
-  <nav aria-label="Strony">
+{% load i18n %}{% if page.has_other_pages %}
+  <nav aria-label="{% translate 'Strony' %}">
     {% if page.has_previous %}
-      <a href="?{% if query %}{{ query }}&{% endif %}page={{ page.previous_page_number }}">Poprzednia</a>
+      <a href="?{% if query %}{{ query }}&{% endif %}page={{ page.previous_page_number }}">{% translate "Poprzednia" %}</a>
     {% endif %}
-    <span>Strona {{ page.number }} z {{ page.paginator.num_pages }}</span>
+    <span>{% blocktranslate with number=page.number total=page.paginator.num_pages %}Strona {{ number }} z {{ total }}{% endblocktranslate %}</span>
     {% if page.has_next %}
-      <a href="?{% if query %}{{ query }}&{% endif %}page={{ page.next_page_number }}">Następna</a>
+      <a href="?{% if query %}{{ query }}&{% endif %}page={{ page.next_page_number }}">{% translate "Następna" %}</a>
     {% endif %}
   </nav>
 {% endif %}

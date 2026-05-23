@@ -3,22 +3,23 @@ import uuid
 from django.core.validators import RegexValidator
 from django.db import models
 from django.urls import reverse
+from django.utils.translation import gettext_lazy as _
 
 desk_code_validator = RegexValidator(
     regex=r"^[A-Z0-9]+(-[A-Z0-9]+)*$",
-    message="Kod może zawierać wielkie litery i cyfry oddzielone myślnikami, np. B-12.",
+    message=_("Kod może zawierać wielkie litery i cyfry oddzielone myślnikami, np. B-12."),
 )
 
 
 class Zone(models.Model):
     """Strefa biura (np. piętro lub skrzydło) grupująca stanowiska."""
 
-    name = models.CharField("nazwa", max_length=50, unique=True)
+    name = models.CharField(_("nazwa"), max_length=50, unique=True)
 
     class Meta:
         ordering = ["name"]
-        verbose_name = "strefa"
-        verbose_name_plural = "strefy"
+        verbose_name = _("strefa")
+        verbose_name_plural = _("strefy")
 
     def __str__(self):
         return self.name
@@ -26,34 +27,34 @@ class Zone(models.Model):
 
 class Desk(models.Model):
     class Status(models.TextChoices):
-        OPERATIONAL = "operational", "sprawne"
-        OUT_OF_ORDER = "out_of_order", "niedostępne (usterka)"
+        OPERATIONAL = "operational", _("sprawne")
+        OUT_OF_ORDER = "out_of_order", _("niedostępne (usterka)")
 
     code = models.CharField(
-        "kod", max_length=10, unique=True, validators=[desk_code_validator]
+        _("kod"), max_length=10, unique=True, validators=[desk_code_validator]
     )
     zone = models.ForeignKey(
         Zone,
-        verbose_name="strefa",
+        verbose_name=_("strefa"),
         on_delete=models.PROTECT,
         related_name="desks",
         null=True,
         blank=True,
     )
     description = models.TextField(
-        "opis",
+        _("opis"),
         blank=True,
-        help_text="Np. wyposażenie stanowiska lub wskazówki, jak do niego trafić.",
+        help_text=_("Np. wyposażenie stanowiska lub wskazówki, jak do niego trafić."),
     )
     qr_token = models.UUIDField(
-        "token kodu QR",
+        _("token kodu QR"),
         default=uuid.uuid4,
         unique=True,
         editable=False,
-        help_text="Zakodowany w naklejce QR na stanowisku; potwierdza obecność.",
+        help_text=_("Zakodowany w naklejce QR na stanowisku; potwierdza obecność."),
     )
     status = models.CharField(
-        "stan",
+        _("stan"),
         max_length=20,
         choices=Status.choices,
         default=Status.OPERATIONAL,
@@ -62,8 +63,8 @@ class Desk(models.Model):
 
     class Meta:
         ordering = ["code"]
-        verbose_name = "stanowisko"
-        verbose_name_plural = "stanowiska"
+        verbose_name = _("stanowisko")
+        verbose_name_plural = _("stanowiska")
 
     def __str__(self):
         return self.code

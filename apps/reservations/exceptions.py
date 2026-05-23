@@ -1,7 +1,11 @@
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy
+
+
 class BookingError(Exception):
     """Rezerwacja nie może zostać utworzona; komunikat jest dla użytkownika."""
 
-    message = "Nie można utworzyć rezerwacji."
+    message = gettext_lazy("Nie można utworzyć rezerwacji.")
 
     def __init__(self, message=None):
         super().__init__(message or self.message)
@@ -12,19 +16,21 @@ class DateOutsideHorizon(BookingError):
 
 
 class DateInPast(BookingError):
-    message = "Nie można rezerwować na dzień, który już minął."
+    message = gettext_lazy("Nie można rezerwować na dzień, który już minął.")
 
 
 class InvalidArrivalTime(BookingError):
-    message = "Wybierz godzinę przyjścia z listy dostępnych godzin."
+    message = gettext_lazy("Wybierz godzinę przyjścia z listy dostępnych godzin.")
 
 
 class DeskOutOfOrder(BookingError):
-    message = "To stanowisko jest niedostępne z powodu usterki."
+    message = gettext_lazy("To stanowisko jest niedostępne z powodu usterki.")
 
 
 class ConfirmationDeadlinePassed(BookingError):
-    message = "Termin potwierdzenia dla tej godziny przyjścia już minął. Wybierz późniejszą godzinę."
+    message = gettext_lazy(
+        "Termin potwierdzenia dla tej godziny przyjścia już minął. Wybierz późniejszą godzinę."
+    )
 
 
 class UserAlreadyHasReservation(BookingError):
@@ -33,44 +39,51 @@ class UserAlreadyHasReservation(BookingError):
     def __init__(self, existing):
         self.existing = existing
         super().__init__(
-            f"Masz już rezerwację stanowiska {existing.desk} na ten dzień. "
-            "Możesz zamienić stanowisko."
+            _(
+                "Masz już rezerwację stanowiska %(desk)s na ten dzień. "
+                "Możesz zamienić stanowisko."
+            )
+            % {"desk": existing.desk}
         )
 
 
 class DeskAlreadyTaken(BookingError):
-    message = "To stanowisko zostało właśnie zajęte. Wybierz inne z listy wolnych."
+    message = gettext_lazy(
+        "To stanowisko zostało właśnie zajęte. Wybierz inne z listy wolnych."
+    )
 
 
 class ReservationNotChangeable(BookingError):
-    message = "Tej rezerwacji nie można już zmienić."
+    message = gettext_lazy("Tej rezerwacji nie można już zmienić.")
 
 
 class CheckInError(Exception):
     """Nie można potwierdzić obecności; komunikat jest dla użytkownika."""
 
-    message = "Nie można potwierdzić obecności."
+    message = gettext_lazy("Nie można potwierdzić obecności.")
 
     def __init__(self, message=None):
         super().__init__(message or self.message)
 
 
 class NoReservationToday(CheckInError):
-    message = "Nie masz dziś rezerwacji stanowiska."
+    message = gettext_lazy("Nie masz dziś rezerwacji stanowiska.")
 
 
 class CheckInWrongDay(CheckInError):
     def __init__(self, reservation):
         self.reservation = reservation
         super().__init__(
-            "Check-in jest możliwy tylko w dniu rezerwacji "
-            f"({reservation.date:%d.%m.%Y})."
+            _("Check-in jest możliwy tylko w dniu rezerwacji (%(date)s).")
+            % {"date": f"{reservation.date:%d.%m.%Y}"}
         )
 
 
 class CheckInTooEarly(CheckInError):
     def __init__(self, opens_at):
-        super().__init__(f"Check-in będzie możliwy od {opens_at:%H:%M}.")
+        super().__init__(
+            _("Check-in będzie możliwy od %(time)s.") % {"time": f"{opens_at:%H:%M}"}
+        )
 
 
 class CheckInTooLate(CheckInError):
@@ -82,9 +95,11 @@ class CheckInTooLate(CheckInError):
         self.reservation = reservation
         deadline = timezone.localtime(reservation.confirmation_deadline)
         super().__init__(
-            f"Twoja rezerwacja stanowiska {reservation.desk} została zwolniona "
-            f"o {deadline:%H:%M}, bo nie potwierdzono obecności. "
-            "Wybierz wolne stanowisko."
+            _(
+                "Twoja rezerwacja stanowiska %(desk)s została zwolniona o %(time)s, "
+                "bo nie potwierdzono obecności. Wybierz wolne stanowisko."
+            )
+            % {"desk": reservation.desk, "time": f"{deadline:%H:%M}"}
         )
 
 
@@ -95,8 +110,8 @@ class WrongDeskScanned(CheckInError):
         self.reservation = reservation
         self.scanned_desk = scanned_desk
         super().__init__(
-            f"Twoja rezerwacja dotyczy stanowiska {reservation.desk}, "
-            f"a zeskanowano {scanned_desk}."
+            _("Twoja rezerwacja dotyczy stanowiska %(mine)s, a zeskanowano %(scanned)s.")
+            % {"mine": reservation.desk, "scanned": scanned_desk}
         )
 
 
@@ -105,25 +120,26 @@ class AlreadyCheckedIn(CheckInError):
         from django.utils import timezone
 
         self.reservation = reservation
+        checked_in_at = timezone.localtime(reservation.checked_in_at)
         super().__init__(
-            f"Obecność przy stanowisku {reservation.desk} potwierdzono już o "
-            f"{timezone.localtime(reservation.checked_in_at):%H:%M}."
+            _("Obecność przy stanowisku %(desk)s potwierdzono już o %(time)s.")
+            % {"desk": reservation.desk, "time": f"{checked_in_at:%H:%M}"}
         )
 
 
 class CancellationError(Exception):
-    message = "Nie można anulować rezerwacji."
+    message = gettext_lazy("Nie można anulować rezerwacji.")
 
     def __init__(self, message=None):
         super().__init__(message or self.message)
 
 
 class CancellationTooLate(CancellationError):
-    message = (
+    message = gettext_lazy(
         "Termin potwierdzenia minął – rezerwacja została lub zaraz zostanie "
         "zwolniona automatycznie."
     )
 
 
 class ReservationNotCancellable(CancellationError):
-    message = "Tej rezerwacji nie można już anulować."
+    message = gettext_lazy("Tej rezerwacji nie można już anulować.")

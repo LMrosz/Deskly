@@ -1,6 +1,10 @@
-Cześć {{ user.first_name|default:user.username }},
+{% load i18n %}{% blocktranslate with name=user.first_name|default:user.username %}Cześć {{ name }},{% endblocktranslate %}
 
+{% blocktranslate trimmed with code=reservation.desk.code date=reservation.date|date:"d.m.Y" %}
 z powodu przerwy w działaniu systemu przesunęliśmy termin potwierdzenia
-obecności przy stanowisku {{ reservation.desk.code }} ({{ reservation.date|date:"d.m.Y" }}).
+obecności przy stanowisku {{ code }} ({{ date }}).
+{% endblocktranslate %}
 
-Nowy termin: {{ deadline|time:"H:i" }}. Zeskanuj kod QR na stanowisku przed tą godziną.
+{% blocktranslate trimmed with time=deadline|time:"H:i" %}
+Nowy termin: {{ time }}. Zeskanuj kod QR na stanowisku przed tą godziną.
+{% endblocktranslate %}

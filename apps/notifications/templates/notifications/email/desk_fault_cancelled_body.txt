@@ -1,6 +1,8 @@
-Cześć {{ user.first_name|default:user.username }},
+{% load i18n %}{% blocktranslate with name=user.first_name|default:user.username %}Cześć {{ name }},{% endblocktranslate %}
 
-stanowisko {{ reservation.desk.code }} ma usterkę, dlatego Twoja rezerwacja
-na {{ reservation.date|date:"d.m.Y" }} została anulowana.
+{% blocktranslate trimmed with code=reservation.desk.code date=reservation.date|date:"d.m.Y" %}
+stanowisko {{ code }} ma usterkę, dlatego Twoja rezerwacja
+na {{ date }} została anulowana.
+{% endblocktranslate %}
 
-Zarezerwuj inne wolne stanowisko: {{ new_reservation_url }}
+{% translate "Zarezerwuj inne wolne stanowisko:" %} {{ new_reservation_url }}

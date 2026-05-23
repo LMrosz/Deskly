@@ -1,21 +1,20 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Inne stanowisko – {{ site_name }}{% endblock %}
+{% block title %}{% translate "Inne stanowisko" %} – {{ site_name }}{% endblock %}
 
 {% block content %}
-  <h2>To nie jest Twoje stanowisko</h2>
+  <h2>{% translate "To nie jest Twoje stanowisko" %}</h2>
   <p>
-    Twoja dzisiejsza rezerwacja dotyczy stanowiska
-    <strong>{{ reservation.desk.code }}</strong>,
-    a zeskanowano kod stanowiska <strong>{{ desk.code }}</strong>.
+    {% blocktranslate with mine=reservation.desk.code scanned=desk.code %}Twoja dzisiejsza rezerwacja dotyczy stanowiska <strong>{{ mine }}</strong>, a zeskanowano kod stanowiska <strong>{{ scanned }}</strong>.{% endblocktranslate %}
   </p>
   {% if desk_is_free %}
     <form method="post" action="{% url 'reservations:move_and_check_in' desk.qr_token %}">
       {% csrf_token %}
-      <button type="submit">Przenieś rezerwację na {{ desk.code }} i potwierdź obecność</button>
+      <button type="submit">{% blocktranslate with code=desk.code %}Przenieś rezerwację na {{ code }} i potwierdź obecność{% endblocktranslate %}</button>
     </form>
   {% else %}
-    <p>Stanowisko {{ desk.code }} jest zajęte. Usiądź przy {{ reservation.desk.code }}.</p>
+    <p>{% blocktranslate with scanned=desk.code mine=reservation.desk.code %}Stanowisko {{ scanned }} jest zajęte. Usiądź przy {{ mine }}.{% endblocktranslate %}</p>
   {% endif %}
-  <p><a href="{% url 'reservations:mine' %}">Nie zmieniaj rezerwacji</a></p>
+  <p><a href="{% url 'reservations:mine' %}">{% translate "Nie zmieniaj rezerwacji" %}</a></p>
 {% endblock %}

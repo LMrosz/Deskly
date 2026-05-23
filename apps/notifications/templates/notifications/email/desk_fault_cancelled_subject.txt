@@ -1,1 +1,1 @@
-[{{ site_name }}] Rezerwacja {{ reservation.desk.code }} anulowana z powodu usterki
+{% load i18n %}[{{ site_name }}] {% blocktranslate with code=reservation.desk.code %}Rezerwacja {{ code }} anulowana z powodu usterki{% endblocktranslate %}

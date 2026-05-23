@@ -59,6 +59,24 @@ Konta demo (hasło `deskly-demo`, zmiana: `--password`):
 Ewidencja zdarzeń jest niezmienna (RB-08), więc danych demo nie da się usunąć
 z poziomu aplikacji. Żeby zacząć od pustej bazy: `docker compose down -v`.
 
+### Języki (PL/EN)
+
+Interfejs i e-maile są dostępne po polsku (domyślnie) i angielsku. Język
+przełącza się w nawigacji; zalogowanemu zapamiętujemy wybór w profilu, więc
+e-maile przychodzą w jego języku. Teksty w kodzie są po polsku, tłumaczenie
+angielskie jest w `locale/en/LC_MESSAGES/django.po`.
+
+Po dodaniu nowych tekstów (narzędzia gettext są w obrazie `web`):
+
+```sh
+docker compose exec web python manage.py makemessages -l en --no-obsolete -i ".venv" -i "*/tests/*"
+# uzupełnij puste msgstr w locale/en/LC_MESSAGES/django.po
+docker compose exec web python manage.py compilemessages -l en -i ".venv"
+```
+
+Plik `django.mo` jest w repozytorium, a test `apps/core/tests/test_catalog.py`
+pilnuje, żeby żaden tekst nie został bez tłumaczenia.
+
 Testy:
 
 ```sh
@@ -94,6 +112,7 @@ config/               konfiguracja projektu
   settings/           base, development, test
 docker/web/           Dockerfile i skrypt startowy aplikacji
 requirements/         zależności: base (produkcyjne), dev (testy, narzędzia)
+locale/               tłumaczenia (angielski)
 static/               style i pliki statyczne wspólne dla projektu
 templates/            szablony wspólne dla całego projektu
 ```

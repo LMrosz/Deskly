@@ -1,7 +1,11 @@
-Cześć {{ user.first_name|default:user.username }},
+{% load i18n %}{% blocktranslate with name=user.first_name|default:user.username %}Cześć {{ name }},{% endblocktranslate %}
 
-Twoja rezerwacja stanowiska {{ reservation.desk.code }} na {{ reservation.date|date:"d.m.Y" }}
-została zwolniona automatycznie o {{ deadline|time:"H:i" }}, ponieważ nie potwierdzono obecności.
+{% blocktranslate trimmed with code=reservation.desk.code date=reservation.date|date:"d.m.Y" time=deadline|time:"H:i" %}
+Twoja rezerwacja stanowiska {{ code }} na {{ date }}
+została zwolniona automatycznie o {{ time }}, ponieważ nie potwierdzono obecności.
+{% endblocktranslate %}
 
+{% blocktranslate trimmed %}
 Stanowisko jest teraz dostępne dla innych. Jeśli nadal potrzebujesz miejsca,
 możesz zarezerwować wolne stanowisko w aplikacji {{ site_name }}.
+{% endblocktranslate %}

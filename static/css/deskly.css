@@ -1082,6 +1082,36 @@ main section form {
   display: inline-flex;
 }
 
+/* Przełącznik języka: bieżący język wyróżniony, nieaktywny. */
+.language-switch {
+  display: inline-flex;
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.language-switch button {
+  background: transparent;
+  color: var(--text-muted);
+  border: 0;
+  border-radius: 0;
+  padding: 0.25rem 0.55rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.language-switch button:hover:not(:disabled) {
+  color: var(--text);
+  background: var(--surface-sunken);
+}
+
+.language-switch button:disabled {
+  color: var(--accent-text);
+  background: var(--accent);
+  opacity: 1;
+}
+
 /* Logo obok nazwy aplikacji */
 body > header h1 a::before {
   content: "";

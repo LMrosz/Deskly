@@ -1,12 +1,13 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Moje zespoły – {{ site_name }}{% endblock %}
+{% block title %}{% translate "Moje zespoły" %} – {{ site_name }}{% endblock %}
 
 {% block content %}
-  <h2>Moje zespoły</h2>
+  <h2>{% translate "Moje zespoły" %}</h2>
   {% for row in rows %}
     <section>
-      <h3>{{ row.team.name }} ({{ row.team.members.all|length }} os.)</h3>
+      <h3>{% blocktranslate with name=row.team.name count=row.team.members.all|length %}{{ name }} ({{ count }} os.){% endblocktranslate %}</h3>
       {% if row.upcoming %}
         <ul>
           {% for day in row.upcoming %}
@@ -17,13 +18,13 @@
           {% endfor %}
         </ul>
       {% else %}
-        <p>Brak zaplanowanych dni zespołowych.</p>
+        <p>{% translate "Brak zaplanowanych dni zespołowych." %}</p>
       {% endif %}
       {% if row.recent %}
         <p>
-          Ostatnie {{ recent_days }} dni – dni z obecnością co najmniej {{ targets.presence }}% zespołu:
+          {% blocktranslate with days=recent_days presence=targets.presence %}Ostatnie {{ days }} dni – dni z obecnością co najmniej {{ presence }}% zespołu:{% endblocktranslate %}
           {% include "reports/includes/ratio.html" with ratio=row.quorum %}
-          (cel: co najmniej {{ targets.days }}%)
+          ({% blocktranslate with target=targets.days %}cel: co najmniej {{ target }}%{% endblocktranslate %})
         </p>
         <ul>
           {% for day in row.recent %}
@@ -34,7 +35,7 @@
       <form method="post" action="{% url 'teams:plan_day' row.team.pk %}">
         {% csrf_token %}
         {{ row.form.as_p }}
-        <button type="submit">Zaplanuj dzień zespołowy</button>
+        <button type="submit">{% translate "Zaplanuj dzień zespołowy" %}</button>
       </form>
     </section>
   {% endfor %}

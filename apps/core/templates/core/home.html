@@ -1,12 +1,13 @@
 {% extends "base.html" %}
 {% block body_class %}page-home{% endblock %}
+{% load i18n %}
 
 {% block content %}
-  <h2>Witaj w {{ site_name }}</h2>
-  <p>Zarezerwuj stanowisko w biurze na wybrany dzień.</p>
+  <h2>{% blocktranslate %}Witaj w {{ site_name }}{% endblocktranslate %}</h2>
+  <p>{% translate "Zarezerwuj stanowisko w biurze na wybrany dzień." %}</p>
   {% if user.is_authenticated %}
-    <p><a href="{% url 'reservations:new' %}">Znajdź wolne stanowisko</a></p>
+    <p><a href="{% url 'reservations:new' %}">{% translate "Znajdź wolne stanowisko" %}</a></p>
   {% else %}
-    <p><a href="{% url 'accounts:login' %}">Zaloguj się</a>, aby zarezerwować stanowisko.</p>
+    <p>{% url 'accounts:login' as login_url %}{% blocktranslate %}<a href="{{ login_url }}">Zaloguj się</a>, aby zarezerwować stanowisko.{% endblocktranslate %}</p>
   {% endif %}
 {% endblock %}

@@ -1,13 +1,14 @@
 {% extends "base.html" %}
 {% block body_class %}page-auth{% endblock %}
+{% load i18n %}
 
-{% block title %}Logowanie – {{ site_name }}{% endblock %}
+{% block title %}{% translate "Logowanie" %} – {{ site_name }}{% endblock %}
 
 {% block content %}
-  <h2>Logowanie</h2>
+  <h2>{% translate "Logowanie" %}</h2>
   <form method="post">
     {% csrf_token %}
     {{ form.as_p }}
-    <button type="submit">Zaloguj</button>
+    <button type="submit">{% translate "Zaloguj" %}</button>
   </form>
 {% endblock %}

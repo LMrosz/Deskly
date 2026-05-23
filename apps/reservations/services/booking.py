@@ -4,6 +4,7 @@ import datetime
 
 from django.conf import settings
 from django.db import IntegrityError, transaction
+from django.utils.translation import ngettext
 
 from apps.core import clock
 
@@ -61,9 +62,14 @@ def _check_horizon(date):
         raise DateInPast
     last_day = today + datetime.timedelta(days=settings.BOOKING_HORIZON_DAYS)
     if date > last_day:
+        days = settings.BOOKING_HORIZON_DAYS
         raise DateOutsideHorizon(
-            "Rezerwacje są możliwe najwyżej "
-            f"{settings.BOOKING_HORIZON_DAYS} dni naprzód."
+            ngettext(
+                "Rezerwacje są możliwe najwyżej %(days)d dzień naprzód.",
+                "Rezerwacje są możliwe najwyżej %(days)d dni naprzód.",
+                days,
+            )
+            % {"days": days}
         )
 
 

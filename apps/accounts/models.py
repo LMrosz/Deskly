@@ -1,24 +1,34 @@
+from django.conf import settings
 from django.contrib.auth.models import AbstractUser
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 
 class User(AbstractUser):
     class Role(models.TextChoices):
-        EMPLOYEE = "employee", "pracownik"
-        OFFICE_MANAGER = "office_manager", "zarządca biura"
-        TEAM_LEAD = "team_lead", "kierownik zespołu"
-        MANAGEMENT = "management", "zarząd"
+        EMPLOYEE = "employee", _("pracownik")
+        OFFICE_MANAGER = "office_manager", _("zarządca biura")
+        TEAM_LEAD = "team_lead", _("kierownik zespołu")
+        MANAGEMENT = "management", _("zarząd")
 
     role = models.CharField(
-        "rola",
+        _("rola"),
         max_length=20,
         choices=Role.choices,
         default=Role.EMPLOYEE,
     )
 
+    language = models.CharField(
+        _("język"),
+        max_length=10,
+        choices=settings.LANGUAGES,
+        default=settings.LANGUAGE_CODE,
+        help_text=_("Język interfejsu i wiadomości e-mail."),
+    )
+
     class Meta:
-        verbose_name = "użytkownik"
-        verbose_name_plural = "użytkownicy"
+        verbose_name = _("użytkownik")
+        verbose_name_plural = _("użytkownicy")
 
     @property
     def is_employee(self):

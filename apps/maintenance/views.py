@@ -1,4 +1,6 @@
 from django.contrib import messages
+from django.utils.translation import gettext as _
+from django.utils.translation import ngettext
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
@@ -26,7 +28,9 @@ def report(request, code):
     if request.method == "POST" and form.is_valid():
         report_fault(request.user, desk, form.cleaned_data["description"])
         messages.success(
-            request, f"Dziękujemy, usterka stanowiska {desk.code} została zgłoszona."
+            request,
+            _("Dziękujemy, usterka stanowiska %(desk)s została zgłoszona.")
+            % {"desk": desk.code},
         )
         return redirect(desk)
     return render(request, "maintenance/report.html", {"desk": desk, "form": form})
@@ -52,7 +56,9 @@ def order(request, pk):
     except MaintenanceError as error:
         messages.error(request, str(error))
     else:
-        messages.success(request, f"Zlecono naprawę stanowiska {report.desk.code}.")
+        messages.success(
+            request, _("Zlecono naprawę stanowiska %(desk)s.") % {"desk": report.desk.code}
+        )
     return redirect("maintenance:list")
 
 
@@ -63,8 +69,12 @@ def disable_desk(request, pk):
     cancelled = take_desk_out_of_order(report.desk)
     messages.success(
         request,
-        f"Stanowisko {report.desk.code} wyłączone z rezerwacji. "
-        f"Anulowane rezerwacje: {len(cancelled)}.",
+        ngettext(
+            "Stanowisko %(desk)s wyłączone z rezerwacji. Anulowano %(count)d rezerwację.",
+            "Stanowisko %(desk)s wyłączone z rezerwacji. Anulowano %(count)d rezerwacji.",
+            len(cancelled),
+        )
+        % {"desk": report.desk.code, "count": len(cancelled)},
     )
     return redirect("maintenance:list")
 
@@ -78,7 +88,9 @@ def resolve(request, pk):
     except MaintenanceError as error:
         messages.error(request, str(error))
     else:
-        messages.success(request, f"Usterka stanowiska {report.desk.code} usunięta.")
+        messages.success(
+            request, _("Usterka stanowiska %(desk)s usunięta.") % {"desk": report.desk.code}
+        )
     return redirect("maintenance:list")
 
 

@@ -1,9 +1,9 @@
-<form method="post" action="{% url 'core:set_theme' %}" class="theme-toggle">
+{% load i18n %}<form method="post" action="{% url 'core:set_theme' %}" class="theme-toggle">
   {% csrf_token %}
   <input type="hidden" name="next" value="{{ request.get_full_path }}">
-  <button type="submit" name="theme" value="dark" class="theme-to-dark" title="Przełącz na ciemny motyw">Ciemny motyw</button>
-  <button type="submit" name="theme" value="light" class="theme-to-light" title="Przełącz na jasny motyw">Jasny motyw</button>
+  <button type="submit" name="theme" value="dark" class="theme-to-dark" title="{% translate 'Przełącz na ciemny motyw' %}">{% translate "Ciemny motyw" %}</button>
+  <button type="submit" name="theme" value="light" class="theme-to-light" title="{% translate 'Przełącz na jasny motyw' %}">{% translate "Jasny motyw" %}</button>
   {% if theme != "system" %}
-    <button type="submit" name="theme" value="system" class="theme-system">Jak w systemie</button>
+    <button type="submit" name="theme" value="system" class="theme-system">{% translate "Jak w systemie" %}</button>
   {% endif %}
 </form>

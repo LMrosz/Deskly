@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Moje konto" %} – {{ site_name }}{% endblock %}
+
+{% block content %}
+  <h2>{% translate "Moje konto" %}</h2>
+  <dl>
+    <dt>{% translate "Imię i nazwisko" %}</dt>
+    <dd>{{ user.get_full_name|default:"—" }}</dd>
+    <dt>{% translate "Login" %}</dt>
+    <dd>{{ user.username }}</dd>
+    <dt>{% translate "E-mail" %}</dt>
+    <dd>{{ user.email|default:"—" }}</dd>
+    <dt>{% translate "Rola" %}</dt>
+    <dd>{{ user.get_role_display }}</dd>
+    <dt>{% translate "Zespoły" %}</dt>
+    <dd>
+      {% for team in teams %}{{ team.name }}{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}
+      {% if led_teams %}<br><small>{% translate "Prowadzisz:" %} {% for team in led_teams %}{{ team.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</small>{% endif %}
+    </dd>
+  </dl>
+{% endblock %}

@@ -35,3 +35,12 @@ def test_logout_logs_user_out(employee_client):
 
     assert response.status_code == 302
     assert "_auth_user_id" not in employee_client.session
+
+
+def test_login_page_shows_configured_site_name(client, settings):
+    settings.SITE_NAME = "Biuro Testowe"
+
+    content = client.get(reverse("accounts:login")).content.decode()
+
+    assert "Biuro Testowe" in content
+    assert "testserver" not in content

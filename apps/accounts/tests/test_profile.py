@@ -37,3 +37,35 @@ def test_navigation_links_to_profile(client, employee):
     client.force_login(employee)
 
     assert reverse("accounts:profile") in client.get(reverse("core:home")).content.decode()
+
+
+def test_user_updates_own_name_and_email(employee_client, employee):
+    response = employee_client.post(
+        reverse("accounts:profile_edit"),
+        {"first_name": "Katarzyna", "last_name": "Nowak", "email": "k.nowak@example.com"},
+    )
+
+    assert response.status_code == 302
+    employee.refresh_from_db()
+    assert employee.get_full_name() == "Katarzyna Nowak"
+    assert employee.email == "k.nowak@example.com"
+
+
+def test_email_is_required_on_profile(employee_client, employee):
+    response = employee_client.post(
+        reverse("accounts:profile_edit"), {"first_name": "Kasia", "last_name": "", "email": ""}
+    )
+
+    assert response.status_code == 200
+    employee.refresh_from_db()
+    assert employee.first_name == ""
+
+
+def test_profile_form_cannot_change_role(employee_client, employee):
+    employee_client.post(
+        reverse("accounts:profile_edit"),
+        {"first_name": "", "last_name": "", "email": "k@example.com", "role": "management"},
+    )
+
+    employee.refresh_from_db()
+    assert employee.role == "employee"

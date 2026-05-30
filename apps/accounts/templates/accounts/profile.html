@@ -20,4 +20,5 @@
       {% if led_teams %}<br><small>{% translate "Prowadzisz:" %} {% for team in led_teams %}{{ team.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</small>{% endif %}
     </dd>
   </dl>
+  <p><a href="{% url 'accounts:profile_edit' %}">{% translate "Edytuj dane" %}</a></p>
 {% endblock %}

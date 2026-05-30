@@ -30,7 +30,7 @@
         {% if leads_team %}
           <a href="{% url 'teams:overview' %}">{% translate "Moje zespoły" %}</a>
         {% endif %}
-        <span>{{ user.get_full_name|default:user.username }}</span>
+        <a href="{% url 'accounts:profile' %}" class="nav-user">{{ user.get_full_name|default:user.username }}</a>
         <form method="post" action="{% url 'accounts:logout' %}" style="display:inline">
           {% csrf_token %}
           <button type="submit">{% translate "Wyloguj" %}</button>

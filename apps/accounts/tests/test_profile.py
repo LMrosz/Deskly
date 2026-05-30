@@ -31,3 +31,9 @@ def test_profile_lists_teams(client, employee, office_manager):
     client.force_login(employee)
 
     assert "Platforma" in client.get(reverse("accounts:profile")).content.decode()
+
+
+def test_navigation_links_to_profile(client, employee):
+    client.force_login(employee)
+
+    assert reverse("accounts:profile") in client.get(reverse("core:home")).content.decode()

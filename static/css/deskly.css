@@ -217,14 +217,12 @@ body > header nav a[aria-current="page"] {
 }
 
 /* Zalogowany użytkownik i wylogowanie po prawej stronie paska */
-body > header nav > span {
+body > header nav > .nav-user {
   margin-left: auto;
-  padding-left: 0.75rem;
-  color: var(--text-muted);
   font-size: 0.9rem;
 }
 
-body > header nav > span::before {
+body > header nav > .nav-user::before {
   content: "";
   display: inline-block;
   width: 0.55rem;
@@ -881,10 +879,10 @@ body > header.nav-open .nav-toggle-bars::after {
     display: flex;
   }
 
-  .js body > header nav > span {
+  .js body > header nav > .nav-user {
     margin-left: 0;
-    padding: 0.5rem 0.65rem 0;
     border-top: 1px solid var(--border);
+    border-radius: 0;
   }
 
   .js body > header nav > form {

@@ -1,5 +1,7 @@
 """Wybór rezerwacji, którym należy się przypomnienie (WF-04, RB-07).
 
+Pomijamy osoby, które wyłączyły przypomnienia w ustawieniach konta.
+
 Funkcje od razu oznaczają rezerwacje jako „przypomniane”, więc kolejne
 uruchomienie zadania nie wyśle drugiej wiadomości.
 """
@@ -38,6 +40,7 @@ def claim_evening_reminders():
     cutoff = timezone.make_aware(datetime.datetime.combine(now.date(), evening))
     due = Reservation.objects.filter(
         status=Reservation.Status.ACTIVE,
+        user__email_reminders=True,
         date=now.date() + datetime.timedelta(days=1),
         evening_reminder_sent_at__isnull=True,
         created_at__lte=cutoff,
@@ -52,6 +55,7 @@ def claim_morning_reminders():
     latest_arrival = horizon.time() if horizon.date() == now.date() else datetime.time.max
     due = Reservation.objects.filter(
         status=Reservation.Status.ACTIVE,
+        user__email_reminders=True,
         date=now.date(),
         arrival_time__lte=latest_arrival,
         confirmation_deadline__gt=now,

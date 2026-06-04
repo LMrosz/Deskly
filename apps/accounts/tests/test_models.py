@@ -39,3 +39,8 @@ def test_management_role():
 
     assert user.is_management
     assert not user.is_office_manager
+
+
+@pytest.mark.django_db
+def test_reminders_are_on_by_default():
+    assert User.objects.create_user(username="nowy").email_reminders is True

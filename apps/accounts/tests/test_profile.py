@@ -69,3 +69,33 @@ def test_profile_form_cannot_change_role(employee_client, employee):
 
     employee.refresh_from_db()
     assert employee.role == "employee"
+
+
+def test_user_changes_password_and_stays_logged_in(employee_client, employee):
+    response = employee_client.post(
+        reverse("accounts:password_change"),
+        {
+            "old_password": "secret-pass-1",
+            "new_password1": "Nowe-haslo-2026",
+            "new_password2": "Nowe-haslo-2026",
+        },
+    )
+
+    assert response.status_code == 302
+    employee.refresh_from_db()
+    assert employee.check_password("Nowe-haslo-2026")
+    assert employee_client.get(reverse("accounts:profile")).status_code == 200
+
+
+def test_wrong_old_password_keeps_password(employee_client, employee):
+    employee_client.post(
+        reverse("accounts:password_change"),
+        {
+            "old_password": "zle",
+            "new_password1": "Nowe-haslo-2026",
+            "new_password2": "Nowe-haslo-2026",
+        },
+    )
+
+    employee.refresh_from_db()
+    assert employee.check_password("secret-pass-1")

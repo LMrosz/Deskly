@@ -1,9 +1,12 @@
 from django.conf import settings
 from django.contrib.auth import views as auth_views
 from django.contrib import messages
+from django.contrib.messages.views import SuccessMessageMixin
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
+from django.urls import reverse_lazy
 from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy
 
 from .forms import ProfileForm
 
@@ -40,3 +43,11 @@ def profile_edit(request):
         messages.success(request, _("Zapisano zmiany."))
         return redirect("accounts:profile")
     return render(request, "accounts/profile_edit.html", {"form": form})
+
+
+class PasswordChangeView(SuccessMessageMixin, auth_views.PasswordChangeView):
+    """Zmiana hasła; po zmianie użytkownik pozostaje zalogowany."""
+
+    template_name = "accounts/password_change.html"
+    success_url = reverse_lazy("accounts:profile")
+    success_message = gettext_lazy("Hasło zostało zmienione.")

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Ustawienia" %} – {{ site_name }}{% endblock %}
+
+{% block content %}
+  <h2>{% translate "Ustawienia" %}</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">{% translate "Zapisz" %}</button>
+    <a href="{% url 'accounts:profile' %}">{% translate "Wróć do konta" %}</a>
+  </form>
+{% endblock %}

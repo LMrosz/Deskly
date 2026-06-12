@@ -6,9 +6,12 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
 from django.urls import reverse_lazy
 from django.utils.translation import gettext as _
+from django.utils import translation
 from django.utils.translation import gettext_lazy
 
-from .forms import ProfileForm
+from apps.core.theme import COOKIE_MAX_AGE, THEME_COOKIE, theme_from_request
+
+from .forms import PreferencesForm, ProfileForm
 
 
 class LoginView(auth_views.LoginView):
@@ -51,3 +54,29 @@ class PasswordChangeView(SuccessMessageMixin, auth_views.PasswordChangeView):
     template_name = "accounts/password_change.html"
     success_url = reverse_lazy("accounts:profile")
     success_message = gettext_lazy("Hasło zostało zmienione.")
+
+
+@login_required
+def preferences(request):
+    form = PreferencesForm(
+        request.POST or None,
+        instance=request.user,
+        initial={"theme": theme_from_request(request)},
+    )
+    if request.method == "POST" and form.is_valid():
+        user = form.save()
+        translation.activate(user.language)
+        messages.success(request, _("Zapisano ustawienia."))
+        response = redirect("accounts:preferences")
+        response.set_cookie(
+            settings.LANGUAGE_COOKIE_NAME, user.language, max_age=COOKIE_MAX_AGE, samesite="Lax"
+        )
+        response.set_cookie(
+            THEME_COOKIE,
+            form.cleaned_data["theme"],
+            max_age=COOKIE_MAX_AGE,
+            samesite="Lax",
+            httponly=True,
+        )
+        return response
+    return render(request, "accounts/preferences.html", {"form": form})

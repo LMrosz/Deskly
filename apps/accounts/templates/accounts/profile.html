@@ -5,6 +5,25 @@
 
 {% block content %}
   <h2>{% translate "Moje konto" %}</h2>
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-label">{% translate "Najbliższa rezerwacja" %}</span>
+      {% if summary.next_reservation %}
+        <strong>{{ summary.next_reservation.date|date:"D, d.m" }} · {{ summary.next_reservation.desk.code }}</strong>
+      {% else %}
+        <strong>—</strong> <a href="{% url 'reservations:new' %}">{% translate "Zarezerwuj" %}</a>
+      {% endif %}
+    </div>
+    <div class="stat">
+      <span class="stat-label">{% translate "Zaplanowane rezerwacje" %}</span>
+      <strong>{{ summary.upcoming }}</strong>
+    </div>
+    <div class="stat">
+      <span class="stat-label">{% translate "Obecność potwierdzona (30 dni)" %}</span>
+      <strong>{% if summary.confirmed_percent is None %}—{% else %}{{ summary.confirmed_percent }}%{% endif %}</strong>
+      <small>{% blocktranslate with confirmed=summary.confirmed past=summary.past %}{{ confirmed }} z {{ past }}{% endblocktranslate %}</small>
+    </div>
+  </div>
   <dl>
     <dt>{% translate "Imię i nazwisko" %}</dt>
     <dd>{{ user.get_full_name|default:"—" }}</dd>

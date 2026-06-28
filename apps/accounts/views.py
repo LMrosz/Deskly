@@ -9,7 +9,10 @@ from django.utils.translation import gettext as _
 from django.utils import translation
 from django.utils.translation import gettext_lazy
 
+from apps.core import clock
 from apps.core.theme import COOKIE_MAX_AGE, THEME_COOKIE, theme_from_request
+
+from apps.reservations.selectors import booking_summary
 
 from .forms import PreferencesForm, ProfileForm
 
@@ -34,6 +37,7 @@ def profile(request):
         {
             "teams": user.teams.select_related("lead").order_by("name"),
             "led_teams": user.led_teams.order_by("name"),
+            "summary": booking_summary(user, clock.today()),
         },
     )
 

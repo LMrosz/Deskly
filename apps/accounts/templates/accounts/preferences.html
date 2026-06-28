@@ -5,6 +5,7 @@
 
 {% block content %}
   <h2>{% translate "Ustawienia" %}</h2>
+  {% include "accounts/includes/account_tabs.html" %}
   <form method="post">
     {% csrf_token %}
     {{ form.as_p }}

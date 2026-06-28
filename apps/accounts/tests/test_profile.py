@@ -99,3 +99,10 @@ def test_wrong_old_password_keeps_password(employee_client, employee):
 
     employee.refresh_from_db()
     assert employee.check_password("secret-pass-1")
+
+
+def test_account_tabs_mark_current_page(employee_client):
+    content = employee_client.get(reverse("accounts:preferences")).content.decode()
+
+    assert f'href="{reverse("accounts:preferences")}" aria-current="page"' in content
+    assert reverse("accounts:password_change") in content

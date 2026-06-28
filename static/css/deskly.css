@@ -1117,3 +1117,32 @@ body > header h1 a::before {
   height: 1.75rem;
   background: url("../img/logo.svg") center / contain no-repeat;
 }
+
+/* Zakładki sekcji (np. konto użytkownika) */
+main nav.tabs {
+  justify-content: flex-start;
+  gap: 0.25rem;
+  margin: 0 0 1.25rem;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+}
+
+main nav.tabs a {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  padding: 0.5rem 0.9rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+main nav.tabs a:hover {
+  color: var(--text);
+}
+
+main nav.tabs a[aria-current="page"] {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}

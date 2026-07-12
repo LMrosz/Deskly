@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 19:04+0100\n"
+"POT-Creation-Date: 2026-12-02 19:36+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -20,6 +20,24 @@ msgstr ""
 
 msgid "Konta"
 msgstr "Accounts"
+
+msgid "Na ten adres wysyłamy przypomnienia i powiadomienia."
+msgstr "Reminders and notifications are sent to this address."
+
+msgid "jasny"
+msgstr "light"
+
+msgid "ciemny"
+msgstr "dark"
+
+msgid "jak w systemie"
+msgstr "same as system"
+
+msgid "Motyw"
+msgstr "Theme"
+
+msgid "Wybierz jedną z dostępnych godzin."
+msgstr "Choose one of the available times."
 
 msgid "pracownik"
 msgstr "employee"
@@ -42,17 +60,102 @@ msgstr "language"
 msgid "Język interfejsu i wiadomości e-mail."
 msgstr "Language of the interface and e-mails."
 
+msgid "przypomnienia e-mail"
+msgstr "email reminders"
+
+msgid "Wieczorne i poranne przypomnienia o rezerwacji."
+msgstr "Evening and morning reminders about your reservation."
+
+msgid "zwykła godzina przyjścia"
+msgstr "usual arrival time"
+
+msgid "Podpowiadana przy rezerwacji stanowiska."
+msgstr "Suggested when you book a desk."
+
 msgid "użytkownik"
 msgstr "user"
 
 msgid "użytkownicy"
 msgstr "users"
 
+msgid "Moje konto"
+msgstr "My account"
+
+msgid "Przegląd"
+msgstr "Overview"
+
+msgid "Dane"
+msgstr "Details"
+
+msgid "Ustawienia"
+msgstr "Settings"
+
+msgid "Hasło"
+msgstr "Password"
+
 msgid "Logowanie"
 msgstr "Log in"
 
 msgid "Zaloguj"
 msgstr "Log in"
+
+msgid "Zmień hasło"
+msgstr "Change password"
+
+msgid "Anuluj"
+msgstr "Cancel"
+
+msgid "Zapisz"
+msgstr "Save"
+
+msgid "Wróć do konta"
+msgstr "Back to account"
+
+msgid "Najbliższa rezerwacja"
+msgstr "Next reservation"
+
+msgid "Zarezerwuj"
+msgstr "Book"
+
+msgid "Zaplanowane rezerwacje"
+msgstr "Upcoming reservations"
+
+msgid "Obecność potwierdzona (30 dni)"
+msgstr "Check-ins confirmed (30 days)"
+
+#, python-format
+msgid "%(confirmed)s z %(past)s"
+msgstr "%(confirmed)s of %(past)s"
+
+msgid "Imię i nazwisko"
+msgstr "Name"
+
+msgid "Login"
+msgstr "Username"
+
+msgid "E-mail"
+msgstr "Email"
+
+msgid "Rola"
+msgstr "Role"
+
+msgid "Zespoły"
+msgstr "Teams"
+
+msgid "Prowadzisz:"
+msgstr "You lead:"
+
+msgid "Edytuj dane"
+msgstr "Edit details"
+
+msgid "Zapisano zmiany."
+msgstr "Changes saved."
+
+msgid "Hasło zostało zmienione."
+msgstr "Your password has been changed."
+
+msgid "Zapisano ustawienia."
+msgstr "Settings saved."
 
 #, python-format
 msgid "Witaj w %(site_name)s"
@@ -281,9 +384,6 @@ msgstr "Report a fault at desk %(code)s"
 
 msgid "Zgłoś"
 msgstr "Report"
-
-msgid "Anuluj"
-msgstr "Cancel"
 
 #, python-format
 msgid "Dziękujemy, usterka stanowiska %(desk)s została zgłoszona."
@@ -845,9 +945,6 @@ msgstr "Show free desks"
 msgid "Wolne stanowiska – %(day)s"
 msgstr "Free desks – %(day)s"
 
-msgid "Zarezerwuj"
-msgstr "Book"
-
 msgid "Brak wolnych stanowisk w tym dniu."
 msgstr "No free desks on this day."
 
@@ -934,9 +1031,6 @@ msgid ""
 msgstr ""
 "Booking of desk %(desk)s for %(date)s cancelled. Thank you – the desk is now"
 " free for others."
-
-msgid "Zespoły"
-msgstr "Teams"
 
 msgid "Nie można zaplanować dnia zespołowego."
 msgstr "The team day could not be planned."

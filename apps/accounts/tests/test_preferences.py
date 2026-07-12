@@ -52,3 +52,12 @@ def test_arrival_time_outside_allowed_hours_is_rejected(employee_client, employe
 
 def test_unknown_theme_is_rejected(employee_client):
     assert _post(employee_client, theme="neon").status_code == 200
+
+
+def test_account_pages_are_translated(employee_client):
+    employee_client.cookies["django_language"] = "en"
+
+    content = employee_client.get(reverse("accounts:preferences")).content.decode()
+
+    assert "Settings" in content
+    assert "usual arrival time" in content.lower()

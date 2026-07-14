@@ -8,6 +8,11 @@ def can_manage_office(user):
     return user.is_authenticated and (user.is_staff or user.is_office_manager)
 
 
+def can_manage_users(user):
+    """Konta użytkowników zakłada i zmienia administrator (is_staff)."""
+    return user.is_authenticated and user.is_staff
+
+
 def can_view_statistics(user):
     """Statystyki biura: zarząd i zarządca biura."""
     return user.is_authenticated and (
@@ -46,6 +51,17 @@ def team_lead_required(view):
     @wraps(view)
     def wrapper(request, *args, **kwargs):
         if not request.user.led_teams.exists():
+            raise PermissionDenied
+        return view(request, *args, **kwargs)
+
+    return wrapper
+
+
+def admin_required(view):
+    @login_required
+    @wraps(view)
+    def wrapper(request, *args, **kwargs):
+        if not can_manage_users(request.user):
             raise PermissionDenied
         return view(request, *args, **kwargs)
 

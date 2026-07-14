@@ -94,6 +94,15 @@ Technologie: Python 3.9, Django 4.2 LTS, PostgreSQL 17.
 | kierownik zespołu | planuje dni zespołowe i sprawdza obecność zespołu (rolę daje prowadzenie zespołu w panelu admina) |
 | zarząd | KPI oraz statystyki zajętości biura z eksportem CSV |
 
+## Konto użytkownika
+
+Po kliknięciu własnego imienia w menu każdy użytkownik widzi panel konta:
+
+- **Przegląd** – najbliższa rezerwacja, liczba zaplanowanych i odsetek potwierdzonych obecności z ostatnich 30 dni,
+- **Dane** – imię, nazwisko i e-mail (na niego idą przypomnienia),
+- **Ustawienia** – język, motyw, włączanie/wyłączanie przypomnień e-mail oraz zwykła godzina przyjścia podpowiadana przy rezerwacji,
+- **Hasło** – zmiana hasła.
+
 ## Struktura projektu
 
 ```

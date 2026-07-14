@@ -72,7 +72,9 @@ def new_reservation(request):
             "zones": Zone.objects.all(),
             "selected_zone": selected_zone,
             "query": urlencode({"date": day.isoformat(), "zone": selected_zone}),
-            "reservation_form": ReservationForm(auto_id=False),
+            "reservation_form": ReservationForm(
+                auto_id=False, preferred_arrival=request.user.preferred_arrival_time
+            ),
         },
     )
 

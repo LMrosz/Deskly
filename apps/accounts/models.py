@@ -26,6 +26,19 @@ class User(AbstractUser):
         help_text=_("Język interfejsu i wiadomości e-mail."),
     )
 
+    email_reminders = models.BooleanField(
+        _("przypomnienia e-mail"),
+        default=True,
+        help_text=_("Wieczorne i poranne przypomnienia o rezerwacji."),
+    )
+
+    preferred_arrival_time = models.TimeField(
+        _("zwykła godzina przyjścia"),
+        null=True,
+        blank=True,
+        help_text=_("Podpowiadana przy rezerwacji stanowiska."),
+    )
+
     class Meta:
         verbose_name = _("użytkownik")
         verbose_name_plural = _("użytkownicy")

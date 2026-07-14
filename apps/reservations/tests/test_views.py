@@ -169,3 +169,25 @@ def test_cannot_cancel_someone_elses_reservation(employee_client, booking_day):
     response = employee_client.post(reverse("reservations:cancel", args=[reservation.pk]))
 
     assert response.status_code == 404
+
+
+@pytest.mark.django_db
+def test_booking_suggests_preferred_arrival_time(employee_client, employee, booking_day):
+    employee.preferred_arrival_time = datetime.time(8, 15)
+    employee.save()
+
+    response = employee_client.get(reverse("reservations:new"))
+
+    assert response.context["reservation_form"]["arrival_time"].value() == "08:15"
+
+
+@pytest.mark.django_db
+def test_booking_ignores_preferred_time_outside_allowed_hours(
+    employee_client, employee, booking_day, settings
+):
+    employee.preferred_arrival_time = datetime.time(5, 0)
+    employee.save()
+
+    response = employee_client.get(reverse("reservations:new"))
+
+    assert response.context["reservation_form"]["arrival_time"].value() == settings.ARRIVAL_TIME_DEFAULT

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Edytuj dane" %} – {{ site_name }}{% endblock %}
+
+{% block content %}
+  <h2>{% translate "Edytuj dane" %}</h2>
+  {% include "accounts/includes/account_tabs.html" %}
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">{% translate "Zapisz" %}</button>
+    <a href="{% url 'accounts:profile' %}">{% translate "Anuluj" %}</a>
+  </form>
+{% endblock %}

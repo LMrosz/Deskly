@@ -217,14 +217,12 @@ body > header nav a[aria-current="page"] {
 }
 
 /* Zalogowany użytkownik i wylogowanie po prawej stronie paska */
-body > header nav > span {
+body > header nav > .nav-user {
   margin-left: auto;
-  padding-left: 0.75rem;
-  color: var(--text-muted);
   font-size: 0.9rem;
 }
 
-body > header nav > span::before {
+body > header nav > .nav-user::before {
   content: "";
   display: inline-block;
   width: 0.55rem;
@@ -881,10 +879,10 @@ body > header.nav-open .nav-toggle-bars::after {
     display: flex;
   }
 
-  .js body > header nav > span {
+  .js body > header nav > .nav-user {
     margin-left: 0;
-    padding: 0.5rem 0.65rem 0;
     border-top: 1px solid var(--border);
+    border-radius: 0;
   }
 
   .js body > header nav > form {
@@ -1118,4 +1116,69 @@ body > header h1 a::before {
   width: 1.75rem;
   height: 1.75rem;
   background: url("../img/logo.svg") center / contain no-repeat;
+}
+
+/* Zakładki sekcji (np. konto użytkownika) */
+main nav.tabs {
+  justify-content: flex-start;
+  gap: 0.25rem;
+  margin: 0 0 1.25rem;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+}
+
+main nav.tabs a {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  padding: 0.5rem 0.9rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+main nav.tabs a:hover {
+  color: var(--text);
+}
+
+main nav.tabs a[aria-current="page"] {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* Kafelki z liczbami (podsumowania) */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.75rem;
+  margin: 0 0 1.25rem;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.9rem 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.stat-label {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.stat strong {
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+.stat small {
+  color: var(--text-muted);
 }

@@ -1,0 +1,7 @@
+{% load i18n %}{% url 'accounts:profile' as profile_url %}{% url 'accounts:profile_edit' as edit_url %}{% url 'accounts:preferences' as preferences_url %}{% url 'accounts:password_change' as password_url %}
+<nav class="tabs" aria-label="{% translate 'Moje konto' %}">
+  <a href="{{ profile_url }}"{% if request.path == profile_url %} aria-current="page"{% endif %}>{% translate "Przegląd" %}</a>
+  <a href="{{ edit_url }}"{% if request.path == edit_url %} aria-current="page"{% endif %}>{% translate "Dane" %}</a>
+  <a href="{{ preferences_url }}"{% if request.path == preferences_url %} aria-current="page"{% endif %}>{% translate "Ustawienia" %}</a>
+  <a href="{{ password_url }}"{% if request.path == password_url %} aria-current="page"{% endif %}>{% translate "Hasło" %}</a>
+</nav>

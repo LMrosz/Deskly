@@ -116,3 +116,16 @@ def test_reminder_task_emails_due_reservations(set_now):
     assert send_due_reminders_task.delay().get() == {"evening": 1, "morning": 0}
     assert mail.outbox[0].to == ["tomasz@example.com"]
     assert "Jutro" in mail.outbox[0].subject
+
+
+@pytest.mark.django_db
+def test_no_reminders_for_user_who_turned_them_off(set_now):
+    set_now(2026, 11, 10, 12, 0)
+    booked = reservation()
+    booked.user.email_reminders = False
+    booked.user.save()
+
+    set_now(2026, 11, 16, 18, 0)
+    assert claim_evening_reminders() == []
+    set_now(2026, 11, 17, 8, 30)
+    assert claim_morning_reminders() == []

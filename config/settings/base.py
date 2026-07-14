@@ -171,6 +171,7 @@ LOGOUT_REDIRECT_URL = 'accounts:login'
 
 DESKS_PAGE_SIZE = int(os.environ.get('DESKLY_DESKS_PAGE_SIZE', '20'))
 QR_PRINT_PAGE_SIZE = int(os.environ.get('DESKLY_QR_PRINT_PAGE_SIZE', '12'))
+USERS_PAGE_SIZE = int(os.environ.get('DESKLY_USERS_PAGE_SIZE', '25'))
 
 SITE_NAME = os.environ.get('DESKLY_SITE_NAME', 'Deskly')
 

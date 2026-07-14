@@ -1,7 +1,7 @@
 from django.contrib.auth import views as auth_views
 from django.urls import path
 
-from . import views
+from . import staff_views, views
 
 app_name = "accounts"
 
@@ -12,4 +12,5 @@ urlpatterns = [
     path("profile/edit/", views.profile_edit, name="profile_edit"),
     path("profile/settings/", views.preferences, name="preferences"),
     path("profile/password/", views.PasswordChangeView.as_view(), name="password_change"),
+    path("users/", staff_views.user_list, name="users"),
 ]

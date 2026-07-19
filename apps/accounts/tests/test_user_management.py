@@ -73,3 +73,10 @@ def test_pagination_keeps_search(admin_client, settings):
     content = admin_client.get(reverse("accounts:users"), {"q": "tester"}).content.decode()
 
     assert "?q=tester&page=2" in content
+
+
+def test_navigation_links_user_management_only_for_admin(admin_client, client, employee):
+    assert reverse("accounts:users") in admin_client.get(reverse("core:home")).content.decode()
+
+    client.force_login(employee)
+    assert reverse("accounts:users") not in client.get(reverse("core:home")).content.decode()

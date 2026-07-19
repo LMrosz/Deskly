@@ -22,6 +22,9 @@
         <a href="{% url 'reports:kpi' %}">{% translate "KPI" %}</a>
         <a href="{% url 'reports:statistics' %}">{% translate "Statystyki" %}</a>
       {% endif %}
+      {% if can_manage_users %}
+        <a href="{% url 'accounts:users' %}">{% translate "Użytkownicy" %}</a>
+      {% endif %}
       {% include "includes/theme_toggle.html" %}
       {% include "includes/language_switch.html" %}
       {% if user.is_authenticated %}

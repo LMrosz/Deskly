@@ -41,3 +41,35 @@ def test_user_list_is_paginated(admin_client, settings):
 
     assert len(response.context["page"]) == 2
     assert response.context["page"].paginator.num_pages == 2
+
+
+def test_admin_searches_users_by_name_and_email(admin_client):
+    User.objects.create_user(username="jkowal", first_name="Jan", last_name="Kowalski", email="jan@firma.pl")
+    User.objects.create_user(username="anowak", first_name="Anna", last_name="Nowak", email="anna@firma.pl")
+
+    by_name = admin_client.get(reverse("accounts:users"), {"q": "jan kowal"}).context["page"]
+    by_email = admin_client.get(reverse("accounts:users"), {"q": "anna@"}).context["page"]
+
+    assert [u.username for u in by_name] == ["jkowal"]
+    assert [u.username for u in by_email] == ["anowak"]
+
+
+def test_admin_filters_users_by_role_and_status(admin_client):
+    User.objects.create_user(username="szef", role=User.Role.MANAGEMENT)
+    User.objects.create_user(username="byly", is_active=False)
+
+    managers = admin_client.get(reverse("accounts:users"), {"role": "management"}).context["page"]
+    inactive = admin_client.get(reverse("accounts:users"), {"status": "inactive"}).context["page"]
+
+    assert [u.username for u in managers] == ["szef"]
+    assert [u.username for u in inactive] == ["byly"]
+
+
+def test_pagination_keeps_search(admin_client, settings):
+    settings.USERS_PAGE_SIZE = 1
+    for number in range(2):
+        User.objects.create_user(username=f"tester-{number}")
+
+    content = admin_client.get(reverse("accounts:users"), {"q": "tester"}).content.decode()
+
+    assert "?q=tester&page=2" in content

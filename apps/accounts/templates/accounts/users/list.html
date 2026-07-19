@@ -5,6 +5,11 @@
 
 {% block content %}
   <h2>{% translate "Użytkownicy" %}</h2>
+  <form method="get">
+    {{ form.as_p }}
+    <button type="submit">{% translate "Szukaj" %}</button>
+  </form>
+  <p>{% blocktranslate count counter=total %}Znaleziono {{ counter }} konto.{% plural %}Znaleziono {{ counter }} kont.{% endblocktranslate %}</p>
   <table>
     <thead>
       <tr>
@@ -29,5 +34,5 @@
       {% endfor %}
     </tbody>
   </table>
-  {% include "includes/pagination.html" %}
+  {% include "includes/pagination.html" with query=query %}
 {% endblock %}

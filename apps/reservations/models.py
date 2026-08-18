@@ -129,6 +129,7 @@ class ReservationEvent(models.Model):
         NO_CHECK_IN = "no_check_in", _("brak check-in")
         DESK_FAULT = "desk_fault", _("usterka stanowiska")
         DESK_SWAPPED = "desk_swapped", _("zmiana stanowiska")
+        ACCOUNT_DEACTIVATED = "account_deactivated", _("dezaktywacja konta")
         DEADLINE_POSTPONED = "deadline_postponed", _("przesunięcie terminu po awarii")
 
     reservation = models.ForeignKey(

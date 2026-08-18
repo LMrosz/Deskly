@@ -96,3 +96,15 @@ class UserCreateForm(UserCreationForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["email"].required = True
+
+
+class UserEditForm(forms.ModelForm):
+    """Zmiana danych i roli konta przez administratora."""
+
+    class Meta:
+        model = User
+        fields = ["first_name", "last_name", "email", "role", "language"]
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["email"].required = True

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ title }} – {{ site_name }}{% endblock %}
+
+{% block content %}
+  <h2>{{ title }}</h2>
+  <p>{% blocktranslate with username=person.username joined=person.date_joined|date:"d.m.Y" %}Login: <strong>{{ username }}</strong>, konto od {{ joined }}.{% endblocktranslate %}</p>
+
+  <section>
+    <h3>{% translate "Dane i rola" %}</h3>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">{% translate "Zapisz" %}</button>
+      <a href="{% url 'accounts:users' %}">{% translate "Wróć do listy" %}</a>
+    </form>
+  </section>
+{% endblock %}

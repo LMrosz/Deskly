@@ -3,11 +3,11 @@
 from django.conf import settings
 from django.contrib import messages
 from django.core.paginator import Paginator
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.translation import gettext as _
 
 from .decorators import admin_required
-from .forms import UserCreateForm, UserFilterForm
+from .forms import UserCreateForm, UserEditForm, UserFilterForm
 from .models import User
 
 
@@ -36,4 +36,19 @@ def user_create(request):
         return redirect("accounts:users")
     return render(
         request, "accounts/users/form.html", {"form": form, "title": _("Nowy użytkownik")}
+    )
+
+
+@admin_required
+def user_edit(request, pk):
+    person = get_object_or_404(User, pk=pk)
+    form = UserEditForm(request.POST or None, instance=person)
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        messages.success(request, _("Zapisano zmiany."))
+        return redirect("accounts:user_edit", pk=person.pk)
+    return render(
+        request,
+        "accounts/users/edit.html",
+        {"form": form, "person": person, "title": person.get_full_name() or person.username},
     )

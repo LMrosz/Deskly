@@ -25,7 +25,7 @@
       {% for person in page %}
         <tr>
           <td>{{ person.get_full_name|default:"—" }}</td>
-          <td>{{ person.username }}</td>
+          <td><a href="{% url 'accounts:user_edit' person.pk %}">{{ person.username }}</a></td>
           <td>{{ person.email|default:"—" }}</td>
           <td>{{ person.get_role_display }}</td>
           <td>{{ person.last_login|date:"d.m.Y H:i"|default:"—" }}</td>

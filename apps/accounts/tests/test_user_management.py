@@ -118,3 +118,26 @@ def test_creating_user_requires_email(admin_client):
 
 def test_employee_cannot_create_users(employee_client):
     assert employee_client.get(reverse("accounts:user_create")).status_code == 403
+
+
+def test_admin_changes_role_and_details(admin_client, employee):
+    response = admin_client.post(
+        reverse("accounts:user_edit", args=[employee.pk]),
+        {"first_name": "Kasia", "last_name": "Nowak", "email": "kasia@firma.pl",
+         "role": "team_lead", "language": "pl"},
+    )
+
+    assert response.status_code == 302
+    employee.refresh_from_db()
+    assert employee.is_team_lead
+    assert employee.email == "kasia@firma.pl"
+
+
+def test_user_list_links_to_edit_page(admin_client, employee):
+    content = admin_client.get(reverse("accounts:users")).content.decode()
+
+    assert reverse("accounts:user_edit", args=[employee.pk]) in content
+
+
+def test_editing_missing_user_returns_404(admin_client):
+    assert admin_client.get(reverse("accounts:user_edit", args=[999])).status_code == 404

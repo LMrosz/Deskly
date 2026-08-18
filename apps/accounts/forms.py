@@ -1,4 +1,5 @@
 from django import forms
+from django.contrib.auth.forms import UserCreationForm
 from django.db.models import Q
 
 from apps.core.theme import THEMES
@@ -83,3 +84,15 @@ class UserFilterForm(forms.Form):
         if data["status"]:
             users = users.filter(is_active=data["status"] == "active")
         return users
+
+
+class UserCreateForm(UserCreationForm):
+    """Nowe konto zakładane przez administratora (z hasłem początkowym)."""
+
+    class Meta(UserCreationForm.Meta):
+        model = User
+        fields = ["username", "first_name", "last_name", "email", "role", "language"]
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["email"].required = True

@@ -13,4 +13,5 @@ urlpatterns = [
     path("profile/settings/", views.preferences, name="preferences"),
     path("profile/password/", views.PasswordChangeView.as_view(), name="password_change"),
     path("users/", staff_views.user_list, name="users"),
+    path("users/new/", staff_views.user_create, name="user_create"),
 ]

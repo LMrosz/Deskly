@@ -5,6 +5,7 @@
 
 {% block content %}
   <h2>{% translate "Użytkownicy" %}</h2>
+  <p><a class="button" href="{% url 'accounts:user_create' %}">{% translate "Dodaj użytkownika" %}</a></p>
   <form method="get">
     {{ form.as_p }}
     <button type="submit">{% translate "Szukaj" %}</button>

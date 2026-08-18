@@ -80,3 +80,41 @@ def test_navigation_links_user_management_only_for_admin(admin_client, client, e
 
     client.force_login(employee)
     assert reverse("accounts:users") not in client.get(reverse("core:home")).content.decode()
+
+
+def test_admin_creates_user_with_role(admin_client):
+    response = admin_client.post(
+        reverse("accounts:user_create"),
+        {
+            "username": "nowa",
+            "first_name": "Nina",
+            "last_name": "Nowa",
+            "email": "nina@firma.pl",
+            "role": "office_manager",
+            "language": "en",
+            "password1": "Start-haslo-2026",
+            "password2": "Start-haslo-2026",
+        },
+    )
+
+    assert response.status_code == 302
+    person = User.objects.get(username="nowa")
+    assert person.is_office_manager
+    assert person.language == "en"
+    assert person.check_password("Start-haslo-2026")
+    assert not person.is_staff
+
+
+def test_creating_user_requires_email(admin_client):
+    response = admin_client.post(
+        reverse("accounts:user_create"),
+        {"username": "bez", "role": "employee", "language": "pl",
+         "password1": "Start-haslo-2026", "password2": "Start-haslo-2026"},
+    )
+
+    assert response.status_code == 200
+    assert not User.objects.filter(username="bez").exists()
+
+
+def test_employee_cannot_create_users(employee_client):
+    assert employee_client.get(reverse("accounts:user_create")).status_code == 403

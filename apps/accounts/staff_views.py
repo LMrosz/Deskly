@@ -5,6 +5,10 @@ from django.contrib import messages
 from django.core.paginator import Paginator
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.translation import gettext as _
+from django.utils.translation import ngettext
+from django.views.decorators.http import require_POST
+
+from apps.reservations.services import cancel_for_deactivated_user
 
 from .decorators import admin_required
 from .forms import UserCreateForm, UserEditForm, UserFilterForm
@@ -52,3 +56,30 @@ def user_edit(request, pk):
         "accounts/users/edit.html",
         {"form": form, "person": person, "title": person.get_full_name() or person.username},
     )
+
+
+@require_POST
+@admin_required
+def user_set_active(request, pk):
+    """Wyłącza lub przywraca konto. Własnego konta nie można wyłączyć."""
+    person = get_object_or_404(User, pk=pk)
+    active = request.POST.get("active") == "1"
+    if person == request.user and not active:
+        messages.error(request, _("Nie możesz wyłączyć własnego konta."))
+        return redirect("accounts:user_edit", pk=person.pk)
+    person.is_active = active
+    person.save(update_fields=["is_active"])
+    if active:
+        messages.success(request, _("Konto zostało przywrócone."))
+    else:
+        cancelled = cancel_for_deactivated_user(person)
+        messages.success(
+            request,
+            ngettext(
+                "Konto wyłączone. Zwolniono %(count)d rezerwację.",
+                "Konto wyłączone. Zwolniono %(count)d rezerwacji.",
+                cancelled,
+            )
+            % {"count": cancelled},
+        )
+    return redirect("accounts:user_edit", pk=person.pk)

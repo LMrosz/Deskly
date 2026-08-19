@@ -141,3 +141,43 @@ def test_user_list_links_to_edit_page(admin_client, employee):
 
 def test_editing_missing_user_returns_404(admin_client):
     assert admin_client.get(reverse("accounts:user_edit", args=[999])).status_code == 404
+
+
+@pytest.mark.django_db
+def test_admin_deactivates_user_and_releases_reservations(admin_client, employee, set_now):
+    import datetime
+
+    from apps.reservations.models import Reservation
+    from apps.reservations.tests.factories import make_desk, make_reservation
+
+    set_now(2026, 11, 17, 7, 0)
+    booked = make_reservation(user=employee, desk=make_desk("A-01"), date=datetime.date(2026, 11, 18))
+
+    response = admin_client.post(reverse("accounts:user_set_active", args=[employee.pk]), {"active": "0"})
+
+    assert response.status_code == 302
+    employee.refresh_from_db()
+    booked.refresh_from_db()
+    assert not employee.is_active
+    assert booked.status == Reservation.Status.CANCELLED_ON_TIME
+
+
+def test_admin_reactivates_user(admin_client, employee):
+    employee.is_active = False
+    employee.save()
+
+    admin_client.post(reverse("accounts:user_set_active", args=[employee.pk]), {"active": "1"})
+
+    employee.refresh_from_db()
+    assert employee.is_active
+
+
+def test_admin_cannot_deactivate_own_account(admin_client, admin_user):
+    admin_client.post(reverse("accounts:user_set_active", args=[admin_user.pk]), {"active": "0"})
+
+    admin_user.refresh_from_db()
+    assert admin_user.is_active
+
+
+def test_deactivation_requires_post(admin_client, employee):
+    assert admin_client.get(reverse("accounts:user_set_active", args=[employee.pk])).status_code == 405

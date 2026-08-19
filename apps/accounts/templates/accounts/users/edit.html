@@ -16,4 +16,25 @@
       <a href="{% url 'accounts:users' %}">{% translate "Wróć do listy" %}</a>
     </form>
   </section>
+
+  <section>
+    <h3>{% translate "Status konta" %}</h3>
+    {% if person.is_active %}
+      <p>{% translate "Konto jest aktywne. Po wyłączeniu osoba nie zaloguje się, a jej przyszłe rezerwacje zostaną zwolnione." %}</p>
+      {% if person != user %}
+        <form method="post" action="{% url 'accounts:user_set_active' person.pk %}" data-confirm="deactivate-user">
+          {% csrf_token %}
+          <input type="hidden" name="active" value="0">
+          <button type="submit">{% translate "Wyłącz konto" %}</button>
+        </form>
+      {% endif %}
+    {% else %}
+      <p>{% translate "Konto jest wyłączone – ta osoba nie może się zalogować." %}</p>
+      <form method="post" action="{% url 'accounts:user_set_active' person.pk %}">
+        {% csrf_token %}
+        <input type="hidden" name="active" value="1">
+        <button type="submit">{% translate "Przywróć konto" %}</button>
+      </form>
+    {% endif %}
+  </section>
 {% endblock %}

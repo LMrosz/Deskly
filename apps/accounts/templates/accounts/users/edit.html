@@ -18,6 +18,12 @@
   </section>
 
   <section>
+    <h3>{% translate "Hasło" %}</h3>
+    <p>{% translate "Gdy ktoś zapomni hasła, ustaw nowe i przekaż je tej osobie – po zalogowaniu może je zmienić w swoim koncie." %}</p>
+    <p><a class="button" href="{% url 'accounts:user_set_password' person.pk %}">{% translate "Ustaw nowe hasło" %}</a></p>
+  </section>
+
+  <section>
     <h3>{% translate "Status konta" %}</h3>
     {% if person.is_active %}
       <p>{% translate "Konto jest aktywne. Po wyłączeniu osoba nie zaloguje się, a jej przyszłe rezerwacje zostaną zwolnione." %}</p>

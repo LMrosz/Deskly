@@ -181,3 +181,20 @@ def test_admin_cannot_deactivate_own_account(admin_client, admin_user):
 
 def test_deactivation_requires_post(admin_client, employee):
     assert admin_client.get(reverse("accounts:user_set_active", args=[employee.pk])).status_code == 405
+
+
+def test_admin_sets_new_password(admin_client, employee):
+    response = admin_client.post(
+        reverse("accounts:user_set_password", args=[employee.pk]),
+        {"new_password1": "Reset-haslo-2026", "new_password2": "Reset-haslo-2026"},
+    )
+
+    assert response.status_code == 302
+    employee.refresh_from_db()
+    assert employee.check_password("Reset-haslo-2026")
+
+
+def test_employee_cannot_set_passwords(employee_client, office_manager):
+    url = reverse("accounts:user_set_password", args=[office_manager.pk])
+
+    assert employee_client.post(url, {"new_password1": "x", "new_password2": "x"}).status_code == 403

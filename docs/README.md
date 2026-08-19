@@ -26,3 +26,4 @@ Opis działania i budowy aplikacji. Instrukcja uruchomienia jest w [README](../R
 - [ADR 0001: Ograniczenia w bazie przeciw podwójnej rezerwacji](adr/0001-database-constraints-against-double-booking.md)
 - [ADR 0002: Przesuwanie terminów po awarii check-in](adr/0002-postpone-deadlines-after-outage.md)
 - [ADR 0003: Ewidencja zdarzeń tylko do dopisywania](adr/0003-append-only-event-log.md)
+- [ADR 0004: Zwalnianie rezerwacji wyłączonych kont](adr/0004-release-reservations-of-deactivated-accounts.md)

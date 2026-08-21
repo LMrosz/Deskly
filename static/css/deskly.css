@@ -1182,3 +1182,38 @@ main nav.tabs a[aria-current="page"] {
 .stat small {
   color: var(--text-muted);
 }
+
+/* Użytkownicy: role i status konta */
+.badge-role-office_manager {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+.badge-role-team_lead,
+.badge-admin {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.badge-role-management {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.badge-active-account {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.badge-inactive-account {
+  background: var(--error-bg);
+  color: var(--error-text);
+}
+
+tr.is-inactive td {
+  color: var(--text-muted);
+}
+
+tr.is-inactive td a {
+  color: inherit;
+}

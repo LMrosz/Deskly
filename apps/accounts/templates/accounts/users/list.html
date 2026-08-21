@@ -18,20 +18,22 @@
         <th>{% translate "Login" %}</th>
         <th>{% translate "E-mail" %}</th>
         <th>{% translate "Rola" %}</th>
+        <th>{% translate "Status" %}</th>
         <th>{% translate "Ostatnie logowanie" %}</th>
       </tr>
     </thead>
     <tbody>
       {% for person in page %}
-        <tr>
-          <td>{{ person.get_full_name|default:"—" }}</td>
+        <tr{% if not person.is_active %} class="is-inactive"{% endif %}>
+          <td>{{ person.get_full_name|default:"—" }}{% if person.is_staff %} <span class="badge badge-admin">{% translate "admin" %}</span>{% endif %}</td>
           <td><a href="{% url 'accounts:user_edit' person.pk %}">{{ person.username }}</a></td>
           <td>{{ person.email|default:"—" }}</td>
-          <td>{{ person.get_role_display }}</td>
+          <td><span class="badge badge-role-{{ person.role }}">{{ person.get_role_display }}</span></td>
+          <td>{% if person.is_active %}<span class="badge badge-active-account">{% translate "aktywne" %}</span>{% else %}<span class="badge badge-inactive-account">{% translate "wyłączone" %}</span>{% endif %}</td>
           <td>{{ person.last_login|date:"d.m.Y H:i"|default:"—" }}</td>
         </tr>
       {% empty %}
-        <tr><td colspan="5">{% translate "Brak użytkowników." %}</td></tr>
+        <tr><td colspan="6">{% translate "Brak użytkowników." %}</td></tr>
       {% endfor %}
     </tbody>
   </table>

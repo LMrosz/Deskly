@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 19:36+0100\n"
+"POT-Creation-Date: 2026-12-02 19:41+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -38,6 +38,30 @@ msgstr "Theme"
 
 msgid "Wybierz jedną z dostępnych godzin."
 msgstr "Choose one of the available times."
+
+msgid "wszyscy"
+msgstr "all"
+
+msgid "aktywni"
+msgstr "active"
+
+msgid "nieaktywni"
+msgstr "inactive"
+
+msgid "Szukaj"
+msgstr "Search"
+
+msgid "Rola"
+msgstr "Role"
+
+msgid "wszystkie"
+msgstr "all"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "imię, nazwisko, login lub e-mail"
+msgstr "name, username or email"
 
 msgid "pracownik"
 msgstr "employee"
@@ -77,6 +101,36 @@ msgstr "user"
 
 msgid "użytkownicy"
 msgstr "users"
+
+#, python-format
+msgid "Utworzono konto %(username)s."
+msgstr "Account %(username)s created."
+
+msgid "Nowy użytkownik"
+msgstr "New user"
+
+msgid "Zapisano zmiany."
+msgstr "Changes saved."
+
+msgid "Nie możesz wyłączyć własnego konta."
+msgstr "You cannot deactivate your own account."
+
+msgid "Konto zostało przywrócone."
+msgstr "The account has been restored."
+
+#, python-format
+msgid "Konto wyłączone. Zwolniono %(count)d rezerwację."
+msgid_plural "Konto wyłączone. Zwolniono %(count)d rezerwacji."
+msgstr[0] "Account deactivated. %(count)d reservation released."
+msgstr[1] "Account deactivated. %(count)d reservations released."
+
+#, python-format
+msgid "Ustawiono nowe hasło dla %(username)s."
+msgstr "New password set for %(username)s."
+
+#, python-format
+msgid "Nowe hasło – %(username)s"
+msgstr "New password – %(username)s"
 
 msgid "Moje konto"
 msgstr "My account"
@@ -136,9 +190,6 @@ msgstr "Username"
 msgid "E-mail"
 msgstr "Email"
 
-msgid "Rola"
-msgstr "Role"
-
 msgid "Zespoły"
 msgstr "Teams"
 
@@ -148,8 +199,71 @@ msgstr "You lead:"
 msgid "Edytuj dane"
 msgstr "Edit details"
 
-msgid "Zapisano zmiany."
-msgstr "Changes saved."
+#, python-format
+msgid "Login: <strong>%(username)s</strong>, konto od %(joined)s."
+msgstr "Username: <strong>%(username)s</strong>, account since %(joined)s."
+
+msgid "Dane i rola"
+msgstr "Details and role"
+
+msgid "Wróć do listy"
+msgstr "Back to list"
+
+msgid ""
+"Gdy ktoś zapomni hasła, ustaw nowe i przekaż je tej osobie – po zalogowaniu "
+"może je zmienić w swoim koncie."
+msgstr ""
+"If someone forgets their password, set a new one and pass it on – they can "
+"change it in their account after logging in."
+
+msgid "Ustaw nowe hasło"
+msgstr "Set new password"
+
+msgid "Status konta"
+msgstr "Account status"
+
+msgid ""
+"Konto jest aktywne. Po wyłączeniu osoba nie zaloguje się, a jej przyszłe "
+"rezerwacje zostaną zwolnione."
+msgstr ""
+"The account is active. Once deactivated, the person cannot log in and their "
+"upcoming reservations are released."
+
+msgid "Wyłącz konto"
+msgstr "Deactivate account"
+
+msgid "Konto jest wyłączone – ta osoba nie może się zalogować."
+msgstr "The account is deactivated – this person cannot log in."
+
+msgid "Przywróć konto"
+msgstr "Restore account"
+
+msgid "Użytkownicy"
+msgstr "Users"
+
+msgid "Dodaj użytkownika"
+msgstr "Add user"
+
+#, python-format
+msgid "Znaleziono %(counter)s konto."
+msgid_plural "Znaleziono %(counter)s kont."
+msgstr[0] "%(counter)s account found."
+msgstr[1] "%(counter)s accounts found."
+
+msgid "Ostatnie logowanie"
+msgstr "Last login"
+
+msgid "admin"
+msgstr "admin"
+
+msgid "aktywne"
+msgstr "active"
+
+msgid "wyłączone"
+msgstr "deactivated"
+
+msgid "Brak użytkowników."
+msgstr "No users."
 
 msgid "Hasło zostało zmienione."
 msgstr "Your password has been changed."
@@ -281,9 +395,6 @@ msgstr "QR codes"
 
 msgid "Kody QR stanowisk"
 msgstr "Desk QR codes"
-
-msgid "wszystkie"
-msgstr "all"
 
 msgid "Filtruj"
 msgstr "Filter"
@@ -857,6 +968,9 @@ msgstr "desk fault"
 msgid "zmiana stanowiska"
 msgstr "desk changed"
 
+msgid "dezaktywacja konta"
+msgstr "account deactivated"
+
 msgid "przesunięcie terminu po awarii"
 msgstr "deadline postponed after outage"
 
@@ -922,9 +1036,6 @@ msgstr "Arrival"
 
 msgid "Potwierdź do"
 msgstr "Confirm by"
-
-msgid "Status"
-msgstr "Status"
 
 msgid "Nie masz zaplanowanych rezerwacji."
 msgstr "You have no upcoming bookings."

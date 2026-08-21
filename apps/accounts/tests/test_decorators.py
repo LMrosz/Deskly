@@ -1,6 +1,7 @@
 import pytest
+from django.contrib.auth.models import AnonymousUser
 
-from apps.accounts.decorators import can_manage_office
+from apps.accounts.decorators import can_manage_office, can_manage_users
 from apps.accounts.models import User
 
 
@@ -43,3 +44,10 @@ def test_statistics_access_by_role(role, allowed):
     user = User.objects.create_user(f"u-{role}", role=role)
 
     assert can_view_statistics(user) is allowed
+
+
+@pytest.mark.django_db
+def test_only_staff_can_manage_users():
+    assert can_manage_users(User(username="a", is_staff=True))
+    assert not can_manage_users(User(username="b", role=User.Role.OFFICE_MANAGER))
+    assert not can_manage_users(AnonymousUser())

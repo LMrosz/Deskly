@@ -94,6 +94,17 @@ Technologie: Python 3.9, Django 4.2 LTS, PostgreSQL 17.
 | kierownik zespołu | planuje dni zespołowe i sprawdza obecność zespołu (rolę daje prowadzenie zespołu w panelu admina) |
 | zarząd | KPI oraz statystyki zajętości biura z eksportem CSV |
 
+## Zarządzanie użytkownikami
+
+Administrator (konto z uprawnieniem `is_staff`, np. `demo-admin`) ma w menu pozycję **Użytkownicy**:
+
+- lista kont ze stronicowaniem, wyszukiwaniem po imieniu, nazwisku, loginie i e-mailu oraz filtrem roli i statusu,
+- zakładanie konta z hasłem początkowym, rolą i językiem,
+- zmiana danych i roli,
+- ustawienie nowego hasła (np. gdy ktoś zapomniał swojego),
+- wyłączenie i przywrócenie konta – wyłączenie zwalnia przyszłe aktywne rezerwacje tej osoby
+  (wpis „dezaktywacja konta” w ewidencji zdarzeń, nie liczy się do KPI-1). Własnego konta wyłączyć nie można.
+
 ## Konto użytkownika
 
 Po kliknięciu własnego imienia w menu każdy użytkownik widzi panel konta:
@@ -154,3 +165,4 @@ Parametry z analizy są wartościami domyślnymi. Każdą można zmienić zmienn
 | `DESKLY_SITE_URL` | `http://localhost:8000` | publiczny adres aplikacji do linków w e-mailach |
 | `DESKLY_DESKS_PAGE_SIZE` | `20` | stanowisk na stronę listy |
 | `DESKLY_QR_PRINT_PAGE_SIZE` | `12` | kodów QR na arkusz do druku |
+| `DESKLY_USERS_PAGE_SIZE` | `25` | kont na stronę listy użytkowników |

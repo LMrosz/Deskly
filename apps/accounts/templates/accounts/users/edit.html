@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ title }} – {{ site_name }}{% endblock %}
+
+{% block content %}
+  <h2>{{ title }}</h2>
+  <p>{% blocktranslate with username=person.username joined=person.date_joined|date:"d.m.Y" %}Login: <strong>{{ username }}</strong>, konto od {{ joined }}.{% endblocktranslate %}</p>
+
+  <section>
+    <h3>{% translate "Dane i rola" %}</h3>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">{% translate "Zapisz" %}</button>
+      <a href="{% url 'accounts:users' %}">{% translate "Wróć do listy" %}</a>
+    </form>
+  </section>
+
+  <section>
+    <h3>{% translate "Hasło" %}</h3>
+    <p>{% translate "Gdy ktoś zapomni hasła, ustaw nowe i przekaż je tej osobie – po zalogowaniu może je zmienić w swoim koncie." %}</p>
+    <p><a class="button" href="{% url 'accounts:user_set_password' person.pk %}">{% translate "Ustaw nowe hasło" %}</a></p>
+  </section>
+
+  <section>
+    <h3>{% translate "Status konta" %}</h3>
+    {% if person.is_active %}
+      <p>{% translate "Konto jest aktywne. Po wyłączeniu osoba nie zaloguje się, a jej przyszłe rezerwacje zostaną zwolnione." %}</p>
+      {% if person != user %}
+        <form method="post" action="{% url 'accounts:user_set_active' person.pk %}" data-confirm="deactivate-user">
+          {% csrf_token %}
+          <input type="hidden" name="active" value="0">
+          <button type="submit">{% translate "Wyłącz konto" %}</button>
+        </form>
+      {% endif %}
+    {% else %}
+      <p>{% translate "Konto jest wyłączone – ta osoba nie może się zalogować." %}</p>
+      <form method="post" action="{% url 'accounts:user_set_active' person.pk %}">
+        {% csrf_token %}
+        <input type="hidden" name="active" value="1">
+        <button type="submit">{% translate "Przywróć konto" %}</button>
+      </form>
+    {% endif %}
+  </section>
+{% endblock %}

@@ -198,3 +198,12 @@ def test_employee_cannot_set_passwords(employee_client, office_manager):
     url = reverse("accounts:user_set_password", args=[office_manager.pk])
 
     assert employee_client.post(url, {"new_password1": "x", "new_password2": "x"}).status_code == 403
+
+
+def test_user_management_is_translated(admin_client, employee):
+    admin_client.cookies["django_language"] = "en"
+
+    content = admin_client.get(reverse("accounts:user_edit", args=[employee.pk])).content.decode()
+
+    assert "Account status" in content
+    assert "Set new password" in content

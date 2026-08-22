@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Bezpieczeństwo" %} – {{ site_name }}{% endblock %}
+
+{% block content %}
+  <h2>{% translate "Bezpieczeństwo" %}</h2>
+  {% include "accounts/includes/account_tabs.html" %}
+
+  {% if enabled %}
+    <section>
+      <h3>{% translate "Logowanie dwuetapowe jest włączone" %}</h3>
+      <p>{% translate "Po podaniu hasła system poprosi o 6-cyfrowy kod z aplikacji uwierzytelniającej." %}</p>
+      {% if new_backup_codes %}
+        <div class="backup-codes">
+          <p><strong>{% translate "Zapisz kody zapasowe – zobaczysz je tylko teraz." %}</strong>
+          {% translate "Każdy zadziała jeden raz, gdy nie będziesz mieć telefonu." %}</p>
+          <ol>
+            {% for code in new_backup_codes %}<li><code>{{ code }}</code></li>{% endfor %}
+          </ol>
+        </div>
+      {% endif %}
+      <p>{% blocktranslate count counter=remaining_codes %}Pozostał {{ counter }} niewykorzystany kod zapasowy.{% plural %}Pozostało {{ counter }} niewykorzystanych kodów zapasowych.{% endblocktranslate %}</p>
+    </section>
+  {% else %}
+    <section class="two-factor-setup">
+      <h3>{% translate "Włącz logowanie dwuetapowe" %}</h3>
+      <ol>
+        <li>{% translate "Zainstaluj aplikację uwierzytelniającą, np. Google Authenticator." %}</li>
+        <li>{% translate "Zeskanuj kod QR albo wpisz klucz ręcznie." %}</li>
+        <li>{% translate "Wpisz 6-cyfrowy kod, który pokaże aplikacja." %}</li>
+      </ol>
+      <figure class="two-factor-qr">
+        {{ qr_svg|safe }}
+        <figcaption>{% translate "Klucz:" %} <code>{{ secret }}</code></figcaption>
+      </figure>
+      <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">{% translate "Włącz" %}</button>
+      </form>
+    </section>
+  {% endif %}
+{% endblock %}

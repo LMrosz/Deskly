@@ -14,7 +14,11 @@ from apps.core.theme import COOKIE_MAX_AGE, THEME_COOKIE, theme_from_request
 
 from apps.reservations.selectors import booking_summary
 
-from .forms import PreferencesForm, ProfileForm
+from apps.desks.qr import make_qr_svg
+
+from . import two_factor
+from .forms import AuthenticatorCodeForm, PreferencesForm, ProfileForm
+from .models import TwoFactorDevice
 
 
 class LoginView(auth_views.LoginView):
@@ -84,3 +88,45 @@ def preferences(request):
         )
         return response
     return render(request, "accounts/preferences.html", {"form": form})
+
+
+PENDING_SECRET = "two_factor_pending_secret"
+NEW_BACKUP_CODES = "two_factor_new_backup_codes"
+
+
+@login_required
+def security(request):
+    """Włączanie logowania dwuetapowego: QR -> pierwszy kod -> kody zapasowe."""
+    user = request.user
+    if TwoFactorDevice.objects.filter(user=user).exists():
+        return render(
+            request,
+            "accounts/security.html",
+            {
+                "enabled": True,
+                "new_backup_codes": request.session.pop(NEW_BACKUP_CODES, None),
+                "remaining_codes": two_factor.remaining_backup_codes(user),
+            },
+        )
+
+    secret = request.session.get(PENDING_SECRET) or two_factor.new_secret()
+    request.session[PENDING_SECRET] = secret
+    form = AuthenticatorCodeForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        if two_factor.code_matches_secret(secret, form.cleaned_data["code"]):
+            TwoFactorDevice.objects.create(user=user, secret=secret)
+            del request.session[PENDING_SECRET]
+            request.session[NEW_BACKUP_CODES] = two_factor.generate_backup_codes(user)
+            messages.success(request, _("Logowanie dwuetapowe jest włączone."))
+            return redirect("accounts:security")
+        form.add_error("code", _("Nieprawidłowy kod. Sprawdź czas w telefonie i spróbuj ponownie."))
+    return render(
+        request,
+        "accounts/security.html",
+        {
+            "enabled": False,
+            "form": form,
+            "secret": secret,
+            "qr_svg": make_qr_svg(two_factor.provisioning_uri(user, secret)),
+        },
+    )

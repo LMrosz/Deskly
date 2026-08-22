@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block body_class %}page-auth{% endblock %}
+{% load i18n %}
+
+{% block title %}{% translate "Logowanie dwuetapowe" %} – {{ site_name }}{% endblock %}
+
+{% block content %}
+  <h2>{% translate "Logowanie dwuetapowe" %}</h2>
+  <p>{% translate "Otwórz aplikację uwierzytelniającą i wpisz 6-cyfrowy kod." %}</p>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">{% translate "Zaloguj" %}</button>
+  </form>
+  <p><a href="{% url 'accounts:login' %}">{% translate "Wróć do logowania" %}</a></p>
+{% endblock %}

@@ -1,6 +1,6 @@
 from django.conf import settings
 from django.contrib.auth import views as auth_views
-from django.contrib import messages
+from django.contrib import auth, messages
 from django.contrib.messages.views import SuccessMessageMixin
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
@@ -18,7 +18,7 @@ from apps.desks.qr import make_qr_svg
 
 from . import two_factor
 from .forms import AuthenticatorCodeForm, PreferencesForm, ProfileForm
-from .models import TwoFactorDevice
+from .models import TwoFactorDevice, User
 
 
 class LoginView(auth_views.LoginView):
@@ -29,6 +29,40 @@ class LoginView(auth_views.LoginView):
         # Django podstawia tu nazwę hosta; w nagłówku ma być nazwa aplikacji.
         context["site_name"] = settings.SITE_NAME
         return context
+
+    def form_valid(self, form):
+        """Przy włączonym 2FA hasło to dopiero pierwszy krok – logujemy po kodzie."""
+        user = form.get_user()
+        if not two_factor.has_two_factor(user):
+            return super().form_valid(form)
+        self.request.session[PENDING_LOGIN] = {
+            "user": user.pk,
+            "backend": user.backend,
+            "next": self.get_success_url(),
+        }
+        return redirect("accounts:login_verify")
+
+
+PENDING_LOGIN = "two_factor_pending_login"
+
+
+def login_verify(request):
+    """Drugi krok logowania: kod z aplikacji uwierzytelniającej."""
+    pending = request.session.get(PENDING_LOGIN)
+    if not pending:
+        return redirect("accounts:login")
+    user = User.objects.filter(pk=pending["user"], is_active=True).first()
+    if user is None:
+        del request.session[PENDING_LOGIN]
+        return redirect("accounts:login")
+    form = AuthenticatorCodeForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        if two_factor.verify_code(user, form.cleaned_data["code"]):
+            del request.session[PENDING_LOGIN]
+            auth.login(request, user, backend=pending["backend"])
+            return redirect(pending["next"])
+        form.add_error("code", _("Nieprawidłowy kod."))
+    return render(request, "accounts/login_verify.html", {"form": form, "site_name": settings.SITE_NAME})
 
 
 @login_required

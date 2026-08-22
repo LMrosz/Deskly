@@ -3,16 +3,22 @@
 Działa z Google Authenticator, Microsoft Authenticator, Aegis i podobnymi.
 """
 
+import hashlib
+import secrets
+
 import pyotp
 from django.conf import settings
 from django.db import transaction
 
 from apps.core import clock
 
-from .models import TwoFactorDevice
+from .models import BackupCode, TwoFactorDevice
 
 # Akceptujemy kod z bieżącego okna 30 s oraz z jednego okna przed i po (różnice zegarów).
 VALID_WINDOW = 1
+
+BACKUP_CODE_COUNT = 10
+_BACKUP_ALPHABET = "abcdefghjkmnpqrstuvwxyz23456789"  # bez 0/o, 1/l/i
 
 
 def new_secret():
@@ -60,3 +66,41 @@ def verify_code(user, code):
 
 def has_two_factor(user):
     return user.is_authenticated and TwoFactorDevice.objects.filter(user=user).exists()
+
+
+def _hash(code):
+    normalized = "".join(str(code).lower().split()).replace("-", "")
+    return hashlib.sha256(normalized.encode()).hexdigest()
+
+
+def generate_backup_codes(user):
+    """Nowy komplet kodów zapasowych; poprzednie przestają działać. Zwraca kody jawnie (pokazać raz)."""
+    codes = [
+        "".join(secrets.choice(_BACKUP_ALPHABET) for _ in range(4))
+        + "-"
+        + "".join(secrets.choice(_BACKUP_ALPHABET) for _ in range(4))
+        for _ in range(BACKUP_CODE_COUNT)
+    ]
+    with transaction.atomic():
+        BackupCode.objects.filter(user=user).delete()
+        BackupCode.objects.bulk_create(BackupCode(user=user, code_hash=_hash(c)) for c in codes)
+    return codes
+
+
+def use_backup_code(user, code):
+    """Zużywa kod zapasowy. Każdy kod działa dokładnie raz."""
+    with transaction.atomic():
+        backup = (
+            BackupCode.objects.select_for_update()
+            .filter(user=user, code_hash=_hash(code), used_at__isnull=True)
+            .first()
+        )
+        if backup is None:
+            return False
+        backup.used_at = clock.now()
+        backup.save(update_fields=["used_at"])
+    return True
+
+
+def remaining_backup_codes(user):
+    return BackupCode.objects.filter(user=user, used_at__isnull=True).count()

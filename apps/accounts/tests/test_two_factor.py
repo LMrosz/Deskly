@@ -65,3 +65,28 @@ def test_provisioning_uri_names_site_and_user(settings):
     assert uri.startswith("otpauth://totp/")
     assert "issuer=Biuro" in uri
     assert "k%40firma.pl" in uri
+
+
+@pytest.mark.django_db
+def test_backup_code_works_once(employee):
+    codes = two_factor.generate_backup_codes(employee)
+
+    assert len(codes) == 10
+    assert two_factor.use_backup_code(employee, codes[0].upper())
+    assert not two_factor.use_backup_code(employee, codes[0])
+    assert two_factor.remaining_backup_codes(employee) == 9
+
+
+@pytest.mark.django_db
+def test_new_backup_codes_replace_old_ones(employee):
+    old = two_factor.generate_backup_codes(employee)
+    two_factor.generate_backup_codes(employee)
+
+    assert not two_factor.use_backup_code(employee, old[1])
+
+
+@pytest.mark.django_db
+def test_backup_codes_are_stored_hashed(employee):
+    code = two_factor.generate_backup_codes(employee)[0]
+
+    assert not employee.backup_codes.filter(code_hash__icontains=code.replace("-", "")).exists()

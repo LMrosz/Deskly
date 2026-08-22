@@ -3,3 +3,4 @@ psycopg[binary]>=3.2
 qrcode>=7.4
 celery>=5.4,<5.6
 redis>=5,<6
+pyotp>=2.9,<3

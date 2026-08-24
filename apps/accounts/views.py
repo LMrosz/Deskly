@@ -44,6 +44,7 @@ class LoginView(auth_views.LoginView):
 
 
 PENDING_LOGIN = "two_factor_pending_login"
+MAX_CODE_ATTEMPTS = 5
 
 
 def login_verify(request):
@@ -61,6 +62,12 @@ def login_verify(request):
             del request.session[PENDING_LOGIN]
             auth.login(request, user, backend=pending["backend"])
             return redirect(pending["next"])
+        pending["attempts"] = pending.get("attempts", 0) + 1
+        if pending["attempts"] >= MAX_CODE_ATTEMPTS:
+            del request.session[PENDING_LOGIN]
+            messages.error(request, _("Zbyt wiele błędnych kodów. Zaloguj się ponownie."))
+            return redirect("accounts:login")
+        request.session[PENDING_LOGIN] = pending
         form.add_error("code", _("Nieprawidłowy kod."))
     return render(request, "accounts/login_verify.html", {"form": form, "site_name": settings.SITE_NAME})
 

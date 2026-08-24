@@ -60,3 +60,15 @@ def test_wrong_code_keeps_user_logged_out(client, protected):
 @pytest.mark.django_db
 def test_verify_page_without_password_step_redirects_to_login(client):
     assert client.get(reverse("accounts:login_verify"))["Location"] == reverse("accounts:login")
+
+
+@pytest.mark.django_db
+def test_too_many_wrong_codes_require_password_again(client, protected):
+    login(client)
+    for _ in range(5):
+        response = client.post(reverse("accounts:login_verify"), {"code": "000000"})
+
+    assert response["Location"] == reverse("accounts:login")
+    good = client.post(reverse("accounts:login_verify"), {"code": pyotp.TOTP(SECRET).now()})
+    assert good["Location"] == reverse("accounts:login")
+    assert not is_logged_in(client)

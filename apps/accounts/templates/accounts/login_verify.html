@@ -12,5 +12,6 @@
     {{ form.as_p }}
     <button type="submit">{% translate "Zaloguj" %}</button>
   </form>
+  <p><small>{% translate "Nie masz telefonu? Wpisz jeden z kodów zapasowych." %}</small></p>
   <p><a href="{% url 'accounts:login' %}">{% translate "Wróć do logowania" %}</a></p>
 {% endblock %}

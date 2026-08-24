@@ -72,3 +72,18 @@ def test_too_many_wrong_codes_require_password_again(client, protected):
     good = client.post(reverse("accounts:login_verify"), {"code": pyotp.TOTP(SECRET).now()})
     assert good["Location"] == reverse("accounts:login")
     assert not is_logged_in(client)
+
+
+@pytest.mark.django_db
+def test_backup_code_completes_login_once(client, protected):
+    from apps.accounts import two_factor
+
+    code = two_factor.generate_backup_codes(protected)[0]
+    login(client)
+    client.post(reverse("accounts:login_verify"), {"code": code})
+    assert is_logged_in(client)
+
+    client.post(reverse("accounts:logout"))
+    login(client)
+    client.post(reverse("accounts:login_verify"), {"code": code})
+    assert not is_logged_in(client)

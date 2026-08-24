@@ -58,7 +58,8 @@ def login_verify(request):
         return redirect("accounts:login")
     form = AuthenticatorCodeForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
-        if two_factor.verify_code(user, form.cleaned_data["code"]):
+        code = form.cleaned_data["code"]
+        if two_factor.verify_code(user, code) or two_factor.use_backup_code(user, code):
             del request.session[PENDING_LOGIN]
             auth.login(request, user, backend=pending["backend"])
             return redirect(pending["next"])

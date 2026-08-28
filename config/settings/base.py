@@ -61,6 +61,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'apps.core.middleware.LanguageMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
+    'apps.accounts.middleware.RequireTwoFactorMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
@@ -174,6 +175,10 @@ QR_PRINT_PAGE_SIZE = int(os.environ.get('DESKLY_QR_PRINT_PAGE_SIZE', '12'))
 USERS_PAGE_SIZE = int(os.environ.get('DESKLY_USERS_PAGE_SIZE', '25'))
 
 SITE_NAME = os.environ.get('DESKLY_SITE_NAME', 'Deskly')
+
+# Logowanie dwuetapowe obowiązkowe dla kont z rolą inną niż pracownik i dla
+# administratorów. Domyślnie wyłączone - każdy może je włączyć sam.
+REQUIRE_2FA_FOR_STAFF = os.environ.get('DESKLY_REQUIRE_2FA_FOR_STAFF', '0') == '1'
 
 # Reguły rezerwacji (wartości domyślne z analizy, każdą można zmienić)
 # Godzina przyjścia: od-do, co ile minut i wartość domyślna (słownik pojęć).

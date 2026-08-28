@@ -110,3 +110,8 @@ def disable_two_factor(user):
     """Usuwa urządzenie i kody zapasowe – kolejne logowanie wymaga już tylko hasła."""
     TwoFactorDevice.objects.filter(user=user).delete()
     BackupCode.objects.filter(user=user).delete()
+
+
+def is_required_for(user):
+    """Czy konfiguracja wymaga od tej osoby logowania dwuetapowego."""
+    return settings.REQUIRE_2FA_FOR_STAFF and (user.is_staff or not user.is_employee)

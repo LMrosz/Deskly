@@ -40,6 +40,9 @@
   {% else %}
     <section class="two-factor-setup">
       <h3>{% translate "Włącz logowanie dwuetapowe" %}</h3>
+      {% if required %}
+        <p class="notice">{% translate "Twoja rola wymaga logowania dwuetapowego. Pozostałe strony będą dostępne po jego włączeniu." %}</p>
+      {% endif %}
       <ol>
         <li>{% translate "Zainstaluj aplikację uwierzytelniającą, np. Google Authenticator." %}</li>
         <li>{% translate "Zeskanuj kod QR albo wpisz klucz ręcznie." %}</li>

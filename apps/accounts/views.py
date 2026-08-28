@@ -170,6 +170,7 @@ def security(request):
         "accounts/security.html",
         {
             "enabled": False,
+            "required": two_factor.is_required_for(user),
             "form": form,
             "secret": secret,
             "qr_svg": make_qr_svg(two_factor.provisioning_uri(user, secret)),

@@ -13,6 +13,7 @@ urlpatterns = [
     path("profile/edit/", views.profile_edit, name="profile_edit"),
     path("profile/settings/", views.preferences, name="preferences"),
     path("profile/security/", views.security, name="security"),
+    path("profile/security/backup-codes/", views.security_backup_codes, name="security_backup_codes"),
     path("profile/security/disable/", views.security_disable, name="security_disable"),
     path("profile/password/", views.PasswordChangeView.as_view(), name="password_change"),
     path("users/", staff_views.user_list, name="users"),

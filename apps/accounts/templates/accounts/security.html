@@ -21,6 +21,11 @@
         </div>
       {% endif %}
       <p>{% blocktranslate count counter=remaining_codes %}Pozostał {{ counter }} niewykorzystany kod zapasowy.{% plural %}Pozostało {{ counter }} niewykorzystanych kodów zapasowych.{% endblocktranslate %}</p>
+      <form method="post" action="{% url 'accounts:security_backup_codes' %}" class="inline-form">
+        {% csrf_token %}
+        {{ codes_form.as_p }}
+        <button type="submit">{% translate "Wygeneruj nowe kody" %}</button>
+      </form>
     </section>
 
     <section>

@@ -73,3 +73,29 @@ def test_disable_needs_both_password_and_code(employee_client, enabled, password
 
     assert response.status_code == 400
     assert TwoFactorDevice.objects.filter(user=enabled).exists()
+
+
+
+@pytest.mark.django_db
+def test_new_backup_codes_replace_old_ones(employee_client, enabled):
+    from apps.accounts import two_factor
+
+    old = two_factor.generate_backup_codes(enabled)
+    code = pyotp.TOTP(enabled.two_factor.secret).now()
+
+    response = employee_client.post(reverse("accounts:security_backup_codes"), {"codes-code": code}, follow=True)
+
+    new = response.context["new_backup_codes"]
+    assert len(new) == 10 and not set(new) & set(old)
+    assert not two_factor.use_backup_code(enabled, old[0])
+
+
+@pytest.mark.django_db
+def test_backup_codes_stay_without_valid_code(employee_client, enabled):
+    from apps.accounts import two_factor
+
+    old = two_factor.generate_backup_codes(enabled)
+
+    employee_client.post(reverse("accounts:security_backup_codes"), {"codes-code": "000000"})
+
+    assert two_factor.use_backup_code(enabled, old[0])

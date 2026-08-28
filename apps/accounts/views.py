@@ -150,6 +150,7 @@ def security(request):
                 "new_backup_codes": request.session.pop(NEW_BACKUP_CODES, None),
                 "remaining_codes": two_factor.remaining_backup_codes(user),
                 "disable_form": DisableTwoFactorForm(user, prefix="disable"),
+                "codes_form": AuthenticatorCodeForm(prefix="codes", auto_id="id_codes_%s"),
             },
         )
 
@@ -198,3 +199,17 @@ def security_disable(request):
         },
         status=400,
     )
+
+
+@require_POST
+@login_required
+def security_backup_codes(request):
+    """Nowa lista kodów zapasowych; stare przestają działać. Wymaga kodu z aplikacji."""
+    user = request.user
+    form = AuthenticatorCodeForm(request.POST, prefix="codes")
+    if form.is_valid() and two_factor.verify_code(user, form.cleaned_data["code"]):
+        request.session[NEW_BACKUP_CODES] = two_factor.generate_backup_codes(user)
+        messages.success(request, _("Wygenerowano nowe kody zapasowe. Poprzednie już nie działają."))
+    else:
+        messages.error(request, _("Nieprawidłowy kod – kody zapasowe się nie zmieniły."))
+    return redirect("accounts:security")

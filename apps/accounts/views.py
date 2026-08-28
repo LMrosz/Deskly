@@ -5,6 +5,7 @@ from django.contrib.messages.views import SuccessMessageMixin
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
 from django.urls import reverse_lazy
+from django.views.decorators.http import require_POST
 from django.utils.translation import gettext as _
 from django.utils import translation
 from django.utils.translation import gettext_lazy
@@ -17,7 +18,7 @@ from apps.reservations.selectors import booking_summary
 from apps.desks.qr import make_qr_svg
 
 from . import two_factor
-from .forms import AuthenticatorCodeForm, PreferencesForm, ProfileForm
+from .forms import AuthenticatorCodeForm, DisableTwoFactorForm, PreferencesForm, ProfileForm
 from .models import TwoFactorDevice, User
 
 
@@ -148,6 +149,7 @@ def security(request):
                 "enabled": True,
                 "new_backup_codes": request.session.pop(NEW_BACKUP_CODES, None),
                 "remaining_codes": two_factor.remaining_backup_codes(user),
+                "disable_form": DisableTwoFactorForm(user, prefix="disable"),
             },
         )
 
@@ -171,4 +173,28 @@ def security(request):
             "secret": secret,
             "qr_svg": make_qr_svg(two_factor.provisioning_uri(user, secret)),
         },
+    )
+
+
+@require_POST
+@login_required
+def security_disable(request):
+    user = request.user
+    form = DisableTwoFactorForm(user, request.POST, prefix="disable")
+    if form.is_valid():
+        code = form.cleaned_data["code"]
+        if two_factor.verify_code(user, code) or two_factor.use_backup_code(user, code):
+            two_factor.disable_two_factor(user)
+            messages.success(request, _("Logowanie dwuetapowe jest wyłączone."))
+            return redirect("accounts:security")
+        form.add_error("code", _("Nieprawidłowy kod."))
+    return render(
+        request,
+        "accounts/security.html",
+        {
+            "enabled": True,
+            "remaining_codes": two_factor.remaining_backup_codes(user),
+            "disable_form": form,
+        },
+        status=400,
     )

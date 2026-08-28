@@ -104,3 +104,9 @@ def use_backup_code(user, code):
 
 def remaining_backup_codes(user):
     return BackupCode.objects.filter(user=user, used_at__isnull=True).count()
+
+
+def disable_two_factor(user):
+    """Usuwa urządzenie i kody zapasowe – kolejne logowanie wymaga już tylko hasła."""
+    TwoFactorDevice.objects.filter(user=user).delete()
+    BackupCode.objects.filter(user=user).delete()

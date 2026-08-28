@@ -118,3 +118,21 @@ class AuthenticatorCodeForm(forms.Form):
             attrs={"autocomplete": "one-time-code", "inputmode": "numeric", "autofocus": True}
         ),
     )
+
+
+class DisableTwoFactorForm(AuthenticatorCodeForm):
+    """Wyłączenie wymaga hasła i kodu – sama otwarta sesja nie wystarczy."""
+
+    password = forms.CharField(label=_("Hasło"), widget=forms.PasswordInput(attrs={"autocomplete": "current-password"}))
+    field_order = ["password", "code"]
+
+    def __init__(self, user, *args, **kwargs):
+        self.user = user
+        super().__init__(*args, **kwargs)
+        self.fields["code"].widget.attrs.pop("autofocus", None)
+
+    def clean_password(self):
+        password = self.cleaned_data["password"]
+        if not self.user.check_password(password):
+            raise forms.ValidationError(_("Nieprawidłowe hasło."))
+        return password

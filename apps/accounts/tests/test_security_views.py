@@ -39,3 +39,37 @@ def test_wrong_code_does_not_enable_two_factor(employee_client, employee):
 
     assert response.status_code == 200
     assert not TwoFactorDevice.objects.filter(user=employee).exists()
+
+
+
+@pytest.fixture
+def enabled(employee):
+    TwoFactorDevice.objects.create(user=employee, secret=pyotp.random_base32())
+    return employee
+
+
+def disable(client, password, code):
+    return client.post(
+        reverse("accounts:security_disable"), {"disable-password": password, "disable-code": code}
+    )
+
+
+@pytest.mark.django_db
+def test_password_and_code_disable_two_factor(employee_client, enabled):
+    code = pyotp.TOTP(enabled.two_factor.secret).now()
+
+    response = disable(employee_client, "secret-pass-1", code)
+
+    assert response.status_code == 302
+    assert not TwoFactorDevice.objects.filter(user=enabled).exists()
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("password,good_code", [("wrong-pass", True), ("secret-pass-1", False)])
+def test_disable_needs_both_password_and_code(employee_client, enabled, password, good_code):
+    code = pyotp.TOTP(enabled.two_factor.secret).now() if good_code else "000000"
+
+    response = disable(employee_client, password, code)
+
+    assert response.status_code == 400
+    assert TwoFactorDevice.objects.filter(user=enabled).exists()

@@ -22,6 +22,16 @@
       {% endif %}
       <p>{% blocktranslate count counter=remaining_codes %}Pozostał {{ counter }} niewykorzystany kod zapasowy.{% plural %}Pozostało {{ counter }} niewykorzystanych kodów zapasowych.{% endblocktranslate %}</p>
     </section>
+
+    <section>
+      <h3>{% translate "Wyłącz logowanie dwuetapowe" %}</h3>
+      <p>{% translate "Podaj hasło i kod z aplikacji (albo kod zapasowy)." %}</p>
+      <form method="post" action="{% url 'accounts:security_disable' %}" data-confirm="disable-two-factor">
+        {% csrf_token %}
+        {{ disable_form.as_p }}
+        <button type="submit">{% translate "Wyłącz" %}</button>
+      </form>
+    </section>
   {% else %}
     <section class="two-factor-setup">
       <h3>{% translate "Włącz logowanie dwuetapowe" %}</h3>

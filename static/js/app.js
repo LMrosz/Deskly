@@ -311,3 +311,8 @@ Deskly.confirmations["disable-two-factor"] = {
   pl: "Wyłączyć logowanie dwuetapowe? Do konta wystarczy wtedy samo hasło.",
   en: "Turn off two-step login? Your password alone will then be enough to sign in."
 };
+
+Deskly.confirmations["reset-two-factor"] = {
+  pl: "Wyłączyć logowanie dwuetapowe tej osobie? Zrób to tylko, gdy potwierdzisz jej tożsamość.",
+  en: "Turn off two-step login for this person? Only do this after confirming who they are."
+};

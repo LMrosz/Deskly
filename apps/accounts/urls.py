@@ -20,5 +20,6 @@ urlpatterns = [
     path("users/new/", staff_views.user_create, name="user_create"),
     path("users/<int:pk>/", staff_views.user_edit, name="user_edit"),
     path("users/<int:pk>/password/", staff_views.user_set_password, name="user_set_password"),
+    path("users/<int:pk>/two-factor/reset/", staff_views.user_reset_two_factor, name="user_reset_two_factor"),
     path("users/<int:pk>/active/", staff_views.user_set_active, name="user_set_active"),
 ]

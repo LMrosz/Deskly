@@ -207,3 +207,26 @@ def test_user_management_is_translated(admin_client, employee):
 
     assert "Account status" in content
     assert "Set new password" in content
+
+
+
+@pytest.mark.django_db
+def test_admin_resets_two_factor(admin_client, employee):
+    from apps.accounts import two_factor
+    from apps.accounts.models import TwoFactorDevice
+
+    TwoFactorDevice.objects.create(user=employee, secret="JBSWY3DPEHPK3PXP")
+    two_factor.generate_backup_codes(employee)
+    page = admin_client.get(reverse("accounts:user_edit", args=[employee.pk]))
+    assert reverse("accounts:user_reset_two_factor", args=[employee.pk]) in page.content.decode()
+
+    admin_client.post(reverse("accounts:user_reset_two_factor", args=[employee.pk]))
+
+    assert not two_factor.has_two_factor(employee)
+    assert two_factor.remaining_backup_codes(employee) == 0
+
+
+def test_employee_cannot_reset_two_factor(employee_client, employee):
+    response = employee_client.post(reverse("accounts:user_reset_two_factor", args=[employee.pk]))
+
+    assert response.status_code in (302, 403)

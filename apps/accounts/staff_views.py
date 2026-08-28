@@ -11,6 +11,7 @@ from django.views.decorators.http import require_POST
 
 from apps.reservations.services import cancel_for_deactivated_user
 
+from . import two_factor
 from .decorators import admin_required
 from .forms import UserCreateForm, UserEditForm, UserFilterForm
 from .models import User
@@ -102,3 +103,15 @@ def user_set_password(request, pk):
         "accounts/users/form.html",
         {"form": form, "title": _("Nowe hasło – %(username)s") % {"username": person.username}},
     )
+
+
+@require_POST
+@admin_required
+def user_reset_two_factor(request, pk):
+    """Gdy ktoś zgubi telefon i kody zapasowe – po resecie zaloguje się samym hasłem."""
+    person = get_object_or_404(User, pk=pk)
+    two_factor.disable_two_factor(person)
+    messages.success(
+        request, _("Wyłączono logowanie dwuetapowe dla %(username)s.") % {"username": person.username}
+    )
+    return redirect("accounts:user_edit", pk=person.pk)

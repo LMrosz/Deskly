@@ -34,6 +34,8 @@ unikalności, wyzwalacze) działa w pełni tylko na nim.
 | `DESKLY_SITE_NAME` | `Deskly` | nazwa w nagłówku stron i w e-mailach |
 | `DESKLY_DESKS_PAGE_SIZE` | `20` | stanowisk na stronę listy |
 | `DESKLY_QR_PRINT_PAGE_SIZE` | `12` | kodów QR na jeden arkusz do druku |
+| `DESKLY_USERS_PAGE_SIZE` | `25` | kont na stronę listy użytkowników |
+| `DESKLY_REQUIRE_2FA_FOR_STAFF` | `0` | `1` wymusza logowanie dwuetapowe na administratorach i wszystkich rolach poza pracownikiem |
 
 Żadne dane konkretnej firmy (liczba biurek, nazwy stref, godziny pracy) nie są
 wpisane w kod – wszystko, co różni się między biurami, jest ustawieniem albo

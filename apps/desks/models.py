@@ -60,6 +60,12 @@ class Desk(models.Model):
         default=Status.OPERATIONAL,
         db_index=True,
     )
+    # Położenie na planie strefy w kratkach siatki; puste = ułożone automatycznie.
+    map_x = models.PositiveSmallIntegerField(_("kolumna na planie"), null=True, blank=True)
+    map_y = models.PositiveSmallIntegerField(_("wiersz na planie"), null=True, blank=True)
+    map_rotation = models.PositiveSmallIntegerField(
+        _("obrót na planie"), choices=[(0, "0°"), (90, "90°")], default=0
+    )
 
     class Meta:
         ordering = ["code"]
@@ -79,6 +85,10 @@ class Desk(models.Model):
         """Unieważnia stary kod QR, np. gdy naklejka została skopiowana."""
         self.qr_token = uuid.uuid4()
         self.save(update_fields=["qr_token"])
+
+    @property
+    def has_map_position(self):
+        return self.map_x is not None and self.map_y is not None
 
     @property
     def is_operational(self):

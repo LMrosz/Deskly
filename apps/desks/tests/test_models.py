@@ -73,3 +73,13 @@ def test_regenerate_qr_token_replaces_old_token():
     desk.refresh_from_db()
 
     assert desk.qr_token != old_token
+
+
+
+@pytest.mark.django_db
+def test_desk_without_coordinates_has_no_map_position():
+    desk = Desk.objects.create(code="M-1")
+    assert not desk.has_map_position
+
+    desk.map_x, desk.map_y = 0, 3
+    assert desk.has_map_position

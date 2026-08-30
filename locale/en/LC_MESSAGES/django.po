@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 19:41+0100\n"
+"POT-Creation-Date: 2026-12-02 22:39+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -63,6 +63,15 @@ msgstr "Status"
 msgid "imię, nazwisko, login lub e-mail"
 msgstr "name, username or email"
 
+msgid "Kod z aplikacji"
+msgstr "Code from the app"
+
+msgid "Hasło"
+msgstr "Password"
+
+msgid "Nieprawidłowe hasło."
+msgstr "Incorrect password."
+
 msgid "pracownik"
 msgstr "employee"
 
@@ -102,6 +111,21 @@ msgstr "user"
 msgid "użytkownicy"
 msgstr "users"
 
+msgid "klucz"
+msgstr "key"
+
+msgid "włączono"
+msgstr "enabled on"
+
+msgid "logowanie dwuetapowe"
+msgstr "two-step login"
+
+msgid "kod zapasowy"
+msgstr "backup code"
+
+msgid "kody zapasowe"
+msgstr "backup codes"
+
 #, python-format
 msgid "Utworzono konto %(username)s."
 msgstr "Account %(username)s created."
@@ -132,6 +156,10 @@ msgstr "New password set for %(username)s."
 msgid "Nowe hasło – %(username)s"
 msgstr "New password – %(username)s"
 
+#, python-format
+msgid "Wyłączono logowanie dwuetapowe dla %(username)s."
+msgstr "Two-step login turned off for %(username)s."
+
 msgid "Moje konto"
 msgstr "My account"
 
@@ -144,14 +172,26 @@ msgstr "Details"
 msgid "Ustawienia"
 msgstr "Settings"
 
-msgid "Hasło"
-msgstr "Password"
+msgid "Bezpieczeństwo"
+msgstr "Security"
 
 msgid "Logowanie"
 msgstr "Log in"
 
 msgid "Zaloguj"
-msgstr "Log in"
+msgstr "Sign in"
+
+msgid "Logowanie dwuetapowe"
+msgstr "Two-step login"
+
+msgid "Otwórz aplikację uwierzytelniającą i wpisz 6-cyfrowy kod."
+msgstr "Open your authenticator app and enter the 6-digit code."
+
+msgid "Nie masz telefonu? Wpisz jeden z kodów zapasowych."
+msgstr "No phone at hand? Enter one of your backup codes."
+
+msgid "Wróć do logowania"
+msgstr "Back to sign in"
 
 msgid "Zmień hasło"
 msgstr "Change password"
@@ -199,6 +239,65 @@ msgstr "You lead:"
 msgid "Edytuj dane"
 msgstr "Edit details"
 
+msgid "Logowanie dwuetapowe jest włączone"
+msgstr "Two-step login is on"
+
+msgid ""
+"Po podaniu hasła system poprosi o 6-cyfrowy kod z aplikacji "
+"uwierzytelniającej."
+msgstr ""
+"After your password you will be asked for a 6-digit code from your "
+"authenticator app."
+
+msgid "Zapisz kody zapasowe – zobaczysz je tylko teraz."
+msgstr "Save your backup codes – you will only see them now."
+
+msgid "Każdy zadziała jeden raz, gdy nie będziesz mieć telefonu."
+msgstr "Each one works once, when you don't have your phone."
+
+#, python-format
+msgid "Pozostał %(counter)s niewykorzystany kod zapasowy."
+msgid_plural "Pozostało %(counter)s niewykorzystanych kodów zapasowych."
+msgstr[0] "%(counter)s unused backup code left."
+msgstr[1] "%(counter)s unused backup codes left."
+
+msgid "Wygeneruj nowe kody"
+msgstr "Generate new codes"
+
+msgid "Wyłącz logowanie dwuetapowe"
+msgstr "Turn off two-step login"
+
+msgid "Podaj hasło i kod z aplikacji (albo kod zapasowy)."
+msgstr "Enter your password and a code from the app (or a backup code)."
+
+msgid "Wyłącz"
+msgstr "Turn off"
+
+msgid "Włącz logowanie dwuetapowe"
+msgstr "Turn on two-step login"
+
+msgid ""
+"Twoja rola wymaga logowania dwuetapowego. Pozostałe strony będą dostępne po "
+"jego włączeniu."
+msgstr ""
+"Your role requires two-step login. Other pages become available once you "
+"turn it on."
+
+msgid "Zainstaluj aplikację uwierzytelniającą, np. Google Authenticator."
+msgstr "Install an authenticator app, e.g. Google Authenticator."
+
+msgid "Zeskanuj kod QR albo wpisz klucz ręcznie."
+msgstr "Scan the QR code or enter the key manually."
+
+msgid "Wpisz 6-cyfrowy kod, który pokaże aplikacja."
+msgstr "Enter the 6-digit code shown by the app."
+
+msgid "Klucz:"
+msgstr "Key:"
+
+msgid "Włącz"
+msgstr "Turn on"
+
 #, python-format
 msgid "Login: <strong>%(username)s</strong>, konto od %(joined)s."
 msgstr "Username: <strong>%(username)s</strong>, account since %(joined)s."
@@ -218,6 +317,13 @@ msgstr ""
 
 msgid "Ustaw nowe hasło"
 msgstr "Set new password"
+
+msgid ""
+"Włączone. Jeśli ta osoba zgubiła telefon i kody zapasowe, wyłącz je – "
+"zaloguje się samym hasłem i może skonfigurować aplikację od nowa."
+msgstr ""
+"Turned on. If this person lost their phone and backup codes, turn it off – "
+"they will sign in with the password alone and can set up the app again."
 
 msgid "Status konta"
 msgstr "Account status"
@@ -265,11 +371,32 @@ msgstr "deactivated"
 msgid "Brak użytkowników."
 msgstr "No users."
 
+msgid "Zbyt wiele błędnych kodów. Zaloguj się ponownie."
+msgstr "Too many invalid codes. Please sign in again."
+
+msgid "Nieprawidłowy kod."
+msgstr "Invalid code."
+
 msgid "Hasło zostało zmienione."
 msgstr "Your password has been changed."
 
 msgid "Zapisano ustawienia."
 msgstr "Settings saved."
+
+msgid "Logowanie dwuetapowe jest włączone."
+msgstr "Two-step login is turned on."
+
+msgid "Nieprawidłowy kod. Sprawdź czas w telefonie i spróbuj ponownie."
+msgstr "Invalid code. Check the time on your phone and try again."
+
+msgid "Logowanie dwuetapowe jest wyłączone."
+msgstr "Two-step login is turned off."
+
+msgid "Wygenerowano nowe kody zapasowe. Poprzednie już nie działają."
+msgstr "New backup codes generated. The previous ones no longer work."
+
+msgid "Nieprawidłowy kod – kody zapasowe się nie zmieniły."
+msgstr "Invalid code – your backup codes were not changed."
 
 #, python-format
 msgid "Witaj w %(site_name)s"

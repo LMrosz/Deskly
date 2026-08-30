@@ -306,3 +306,13 @@ Deskly.confirmations["deactivate-user"] = {
   pl: "Wyłączyć konto? Ta osoba nie zaloguje się, a jej przyszłe rezerwacje zostaną zwolnione.",
   en: "Deactivate this account? The person will not be able to log in and their upcoming reservations will be released."
 };
+
+Deskly.confirmations["disable-two-factor"] = {
+  pl: "Wyłączyć logowanie dwuetapowe? Do konta wystarczy wtedy samo hasło.",
+  en: "Turn off two-step login? Your password alone will then be enough to sign in."
+};
+
+Deskly.confirmations["reset-two-factor"] = {
+  pl: "Wyłączyć logowanie dwuetapowe tej osobie? Zrób to tylko, gdy potwierdzisz jej tożsamość.",
+  en: "Turn off two-step login for this person? Only do this after confirming who they are."
+};

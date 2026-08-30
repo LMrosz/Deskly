@@ -23,6 +23,17 @@
     <p><a class="button" href="{% url 'accounts:user_set_password' person.pk %}">{% translate "Ustaw nowe hasło" %}</a></p>
   </section>
 
+  {% if person.two_factor %}
+    <section>
+      <h3>{% translate "Logowanie dwuetapowe" %}</h3>
+      <p>{% translate "Włączone. Jeśli ta osoba zgubiła telefon i kody zapasowe, wyłącz je – zaloguje się samym hasłem i może skonfigurować aplikację od nowa." %}</p>
+      <form method="post" action="{% url 'accounts:user_reset_two_factor' person.pk %}" data-confirm="reset-two-factor">
+        {% csrf_token %}
+        <button type="submit">{% translate "Wyłącz logowanie dwuetapowe" %}</button>
+      </form>
+    </section>
+  {% endif %}
+
   <section>
     <h3>{% translate "Status konta" %}</h3>
     {% if person.is_active %}

@@ -58,3 +58,42 @@ class User(AbstractUser):
     @property
     def is_management(self):
         return self.role == self.Role.MANAGEMENT
+
+
+class TwoFactorDevice(models.Model):
+    """Aplikacja uwierzytelniająca (np. Google Authenticator) – klucz TOTP."""
+
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        verbose_name=_("użytkownik"),
+        on_delete=models.CASCADE,
+        related_name="two_factor",
+    )
+    secret = models.CharField(_("klucz"), max_length=64)
+    created_at = models.DateTimeField(_("włączono"), auto_now_add=True)
+    # Numer ostatnio użytego 30-sekundowego okna – ten sam kod nie zadziała drugi raz.
+    last_used_step = models.BigIntegerField(null=True, blank=True)
+
+    class Meta:
+        verbose_name = _("logowanie dwuetapowe")
+        verbose_name_plural = _("logowanie dwuetapowe")
+
+    def __str__(self):
+        return str(self.user)
+
+
+class BackupCode(models.Model):
+    """Jednorazowy kod zapasowy na wypadek utraty telefonu. Przechowujemy tylko skrót."""
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        verbose_name=_("użytkownik"),
+        on_delete=models.CASCADE,
+        related_name="backup_codes",
+    )
+    code_hash = models.CharField(max_length=64)
+    used_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        verbose_name = _("kod zapasowy")
+        verbose_name_plural = _("kody zapasowe")

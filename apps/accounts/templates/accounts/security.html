@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Bezpieczeństwo" %} – {{ site_name }}{% endblock %}
+
+{% block content %}
+  <h2>{% translate "Bezpieczeństwo" %}</h2>
+  {% include "accounts/includes/account_tabs.html" %}
+
+  {% if enabled %}
+    <section>
+      <h3>{% translate "Logowanie dwuetapowe jest włączone" %}</h3>
+      <p>{% translate "Po podaniu hasła system poprosi o 6-cyfrowy kod z aplikacji uwierzytelniającej." %}</p>
+      {% if new_backup_codes %}
+        <div class="backup-codes">
+          <p><strong>{% translate "Zapisz kody zapasowe – zobaczysz je tylko teraz." %}</strong>
+          {% translate "Każdy zadziała jeden raz, gdy nie będziesz mieć telefonu." %}</p>
+          <ol>
+            {% for code in new_backup_codes %}<li><code>{{ code }}</code></li>{% endfor %}
+          </ol>
+        </div>
+      {% endif %}
+      <p>{% blocktranslate count counter=remaining_codes %}Pozostał {{ counter }} niewykorzystany kod zapasowy.{% plural %}Pozostało {{ counter }} niewykorzystanych kodów zapasowych.{% endblocktranslate %}</p>
+      <form method="post" action="{% url 'accounts:security_backup_codes' %}" class="inline-form">
+        {% csrf_token %}
+        {{ codes_form.as_p }}
+        <button type="submit">{% translate "Wygeneruj nowe kody" %}</button>
+      </form>
+    </section>
+
+    <section>
+      <h3>{% translate "Wyłącz logowanie dwuetapowe" %}</h3>
+      <p>{% translate "Podaj hasło i kod z aplikacji (albo kod zapasowy)." %}</p>
+      <form method="post" action="{% url 'accounts:security_disable' %}" data-confirm="disable-two-factor">
+        {% csrf_token %}
+        {{ disable_form.as_p }}
+        <button type="submit">{% translate "Wyłącz" %}</button>
+      </form>
+    </section>
+  {% else %}
+    <section class="two-factor-setup">
+      <h3>{% translate "Włącz logowanie dwuetapowe" %}</h3>
+      {% if required %}
+        <p class="notice">{% translate "Twoja rola wymaga logowania dwuetapowego. Pozostałe strony będą dostępne po jego włączeniu." %}</p>
+      {% endif %}
+      <ol>
+        <li>{% translate "Zainstaluj aplikację uwierzytelniającą, np. Google Authenticator." %}</li>
+        <li>{% translate "Zeskanuj kod QR albo wpisz klucz ręcznie." %}</li>
+        <li>{% translate "Wpisz 6-cyfrowy kod, który pokaże aplikacja." %}</li>
+      </ol>
+      <figure class="two-factor-qr">
+        {{ qr_svg|safe }}
+        <figcaption>{% translate "Klucz:" %} <code>{{ secret }}</code></figcaption>
+      </figure>
+      <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">{% translate "Włącz" %}</button>
+      </form>
+    </section>
+  {% endif %}
+{% endblock %}

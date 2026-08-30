@@ -44,3 +44,12 @@ def test_management_role():
 @pytest.mark.django_db
 def test_reminders_are_on_by_default():
     assert User.objects.create_user(username="nowy").email_reminders is True
+
+
+@pytest.mark.django_db
+def test_user_has_no_two_factor_device_by_default():
+    from apps.accounts.models import TwoFactorDevice
+
+    user = User.objects.create_user(username="bez2fa")
+
+    assert not TwoFactorDevice.objects.filter(user=user).exists()

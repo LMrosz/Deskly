@@ -1217,3 +1217,66 @@ tr.is-inactive td {
 tr.is-inactive td a {
   color: inherit;
 }
+
+/* Logowanie dwuetapowe */
+.two-factor-qr {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.two-factor-qr figcaption {
+  font-weight: 400;
+  font-size: 0.85rem;
+}
+
+.two-factor-qr figcaption code {
+  word-break: break-all;
+  user-select: all;
+}
+
+input[autocomplete="one-time-code"] {
+  max-width: 12rem;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 1.25rem;
+  letter-spacing: 0.25em;
+  text-align: center;
+}
+
+.page-auth main input[autocomplete="one-time-code"] {
+  max-width: none;
+}
+
+.backup-codes,
+.notice {
+  margin: 1rem 0;
+  padding: 0.85rem 1rem;
+  background: var(--warning-bg);
+  color: var(--warning-text);
+  border-radius: var(--radius);
+}
+
+.backup-codes ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: 0.35rem 1.5rem;
+  margin: 0.75rem 0 0;
+  padding-left: 1.5rem;
+}
+
+.backup-codes code {
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  color: inherit;
+  background: transparent;
+}
+
+.inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.5rem 0.75rem;
+}
+
+.inline-form p {
+  margin: 0;
+}

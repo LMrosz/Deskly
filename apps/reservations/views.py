@@ -102,6 +102,9 @@ def office_map(request):
     day = day_form.cleaned_data["date"] if day_form.is_valid() else clock.today()
     selected_zone, zone_choices, desks = _map_zone(request.GET.get("zone", ""))
     plan = build_plan(desks)
+    items = map_desks(plan, day, request.user)
+    code = request.GET.get("desk")
+    selected = next((item for item in items if item.desk.code == code), None)
     return render(
         request,
         "reservations/office_map.html",
@@ -109,10 +112,15 @@ def office_map(request):
             "day_form": day_form,
             "day": day,
             "plan": plan,
-            "desks": map_desks(plan, day, request.user),
+            "desks": items,
+            "selected": selected,
             "zone_choices": zone_choices,
             "selected_zone": selected_zone,
             "states": MapState,
+            "query": urlencode({"date": day.isoformat(), "zone": selected_zone}),
+            "reservation_form": ReservationForm(
+                auto_id=False, preferred_arrival=request.user.preferred_arrival_time
+            ),
         },
     )
 

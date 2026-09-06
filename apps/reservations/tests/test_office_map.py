@@ -61,3 +61,44 @@ def test_map_requires_login(client):
     response = client.get(reverse("reservations:map"))
 
     assert response.status_code == 302
+
+
+
+@pytest.mark.django_db
+def test_free_desks_link_to_booking_form(employee_client):
+    make_desk("A-1")
+    taken = make_desk("A-2")
+    make_reservation(desk=taken, date=DAY)
+
+    content = get_map(employee_client).content.decode()
+
+    assert "desk=A-1#booking" in content
+    assert "desk=A-2#booking" not in content
+
+
+@pytest.mark.django_db
+def test_selected_free_desk_shows_booking_form(employee_client, employee, set_now):
+    set_now(2026, 11, 16, 12, 0)
+    make_desk("A-1")
+
+    response = get_map(employee_client, desk="A-1")
+
+    assert response.context["selected"].desk.code == "A-1"
+    content = response.content.decode()
+    assert reverse("reservations:create") in content
+    assert 'name="arrival_time"' in content
+
+    employee_client.post(
+        reverse("reservations:create"), {"desk": "A-1", "date": DAY.isoformat(), "arrival_time": "09:00"}
+    )
+    assert states(get_map(employee_client)) == {"A-1": MapState.MINE}
+
+
+@pytest.mark.django_db
+def test_selected_taken_desk_cannot_be_booked(employee_client):
+    taken = make_desk("A-1")
+    make_reservation(desk=taken, date=DAY)
+
+    content = get_map(employee_client, desk="A-1").content.decode()
+
+    assert reverse("reservations:create") not in content

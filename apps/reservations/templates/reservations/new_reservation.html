@@ -5,6 +5,7 @@
 
 {% block content %}
   <h2>{% translate "Zarezerwuj stanowisko" %}</h2>
+  {% include "reservations/includes/booking_tabs.html" %}
 
   <form method="get">
     {{ day_form.date.label_tag }} {{ day_form.date }}

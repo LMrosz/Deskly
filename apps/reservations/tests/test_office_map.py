@@ -123,3 +123,13 @@ def test_only_teammates_are_shown_by_name(employee_client, employee):
     content = response.content.decode()
     assert "Jan K." in content and "Ola N." in content
     assert "Ewa" not in content and "Zieli" not in content
+
+
+
+@pytest.mark.django_db
+def test_booking_page_and_map_link_to_each_other(employee_client):
+    listing = employee_client.get(reverse("reservations:new"), {"date": DAY.isoformat()}).content.decode()
+    plan = get_map(employee_client).content.decode()
+
+    assert f'{reverse("reservations:map")}?date={DAY.isoformat()}' in listing
+    assert f'{reverse("reservations:new")}?date={DAY.isoformat()}' in plan

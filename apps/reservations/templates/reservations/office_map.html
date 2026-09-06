@@ -4,7 +4,8 @@
 {% block title %}{% translate "Plan biura" %} – {{ site_name }}{% endblock %}
 
 {% block content %}
-  <h2>{% translate "Plan biura" %}</h2>
+  <h2>{% translate "Zarezerwuj stanowisko" %}</h2>
+  {% include "reservations/includes/booking_tabs.html" %}
 
   <form method="get" class="map-filters">
     {{ day_form.date.label_tag }} {{ day_form.date }}

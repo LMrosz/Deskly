@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Plan biura" %} – {{ site_name }}{% endblock %}
+
+{% block content %}
+  <h2>{% translate "Plan biura" %}</h2>
+
+  <form method="get" class="map-filters">
+    {{ day_form.date.label_tag }} {{ day_form.date }}
+    {% if zone_choices|length > 1 %}
+      <label for="zone">{% translate "Strefa" %}</label>
+      <select name="zone" id="zone">
+        {% for value, label in zone_choices %}
+          <option value="{{ value }}"{% if value == selected_zone %} selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    {% endif %}
+    <button type="submit">{% translate "Pokaż" %}</button>
+  </form>
+
+  {% if desks %}
+    <figure class="office-map">
+      <svg viewBox="0 0 {{ plan.width }} {{ plan.height }}" role="img"
+           aria-label="{% blocktranslate with day=day|date:'d.m.Y' %}Plan stanowisk na {{ day }}{% endblocktranslate %}">
+        {% for item in desks %}
+          {% with p=item.placement %}
+            <g class="map-desk map-desk-{{ item.state }}" data-desk="{{ item.desk.code }}">
+              <title>{{ item.desk.code }} – {% if item.state == states.FREE %}{% translate "wolne" %}{% elif item.state == states.MINE %}{% translate "Twoja rezerwacja" %}{% elif item.state == states.OUT_OF_ORDER %}{% translate "niedostępne (usterka)" %}{% else %}{% translate "zajęte" %}{% endif %}</title>
+              <rect x="{{ p.left }}" y="{{ p.top }}" width="{{ p.width }}" height="{{ p.height }}" rx="6"></rect>
+              <text x="{{ p.cx }}" y="{{ p.cy }}">{{ item.desk.code }}</text>
+            </g>
+          {% endwith %}
+        {% endfor %}
+      </svg>
+    </figure>
+
+    <ul class="map-legend">
+      <li><span class="map-swatch map-desk-free"></span> {% translate "wolne" %}</li>
+      <li><span class="map-swatch map-desk-mine"></span> {% translate "Twoja rezerwacja" %}</li>
+      <li><span class="map-swatch map-desk-taken"></span> {% translate "zajęte" %}</li>
+      <li><span class="map-swatch map-desk-out_of_order"></span> {% translate "niedostępne (usterka)" %}</li>
+    </ul>
+  {% else %}
+    <p>{% translate "Brak stanowisk w tej strefie." %}</p>
+  {% endif %}
+{% endblock %}

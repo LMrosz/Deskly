@@ -1,0 +1,63 @@
+import datetime
+
+import pytest
+from django.urls import reverse
+
+from apps.desks.models import Desk, Zone
+from apps.reservations.selectors import MapState
+
+from .factories import make_desk, make_reservation, make_user
+
+DAY = datetime.date(2026, 11, 17)
+
+
+def states(response):
+    return {item.desk.code: item.state for item in response.context["desks"]}
+
+
+def get_map(client, **params):
+    return client.get(reverse("reservations:map"), {"date": DAY.isoformat(), **params})
+
+
+@pytest.mark.django_db
+def test_map_shows_state_of_every_desk(employee_client, employee):
+    make_desk("A-1")
+    taken, mine = make_desk("A-2"), make_desk("A-3")
+    make_desk("A-4", status=Desk.Status.OUT_OF_ORDER)
+    make_reservation(user=make_user("other"), desk=taken, date=DAY)
+    make_reservation(user=employee, desk=mine, date=DAY)
+
+    response = get_map(employee_client)
+
+    assert states(response) == {
+        "A-1": MapState.FREE, "A-2": MapState.TAKEN,
+        "A-3": MapState.MINE, "A-4": MapState.OUT_OF_ORDER,
+    }
+    assert response.content.decode().count("<rect") == 4
+
+
+@pytest.mark.django_db
+def test_cancelled_reservation_leaves_desk_free(employee_client):
+    desk = make_desk("A-1")
+    make_reservation(desk=desk, date=DAY, status="cancelled_on_time")
+
+    assert states(get_map(employee_client)) == {"A-1": MapState.FREE}
+
+
+@pytest.mark.django_db
+def test_map_shows_one_zone_at_a_time(employee_client):
+    first, second = Zone.objects.create(name="A"), Zone.objects.create(name="B")
+    make_desk("A-1", zone=first)
+    make_desk("B-1", zone=second)
+    make_desk("X-1")
+
+    assert set(states(get_map(employee_client))) == {"A-1"}
+    assert set(states(get_map(employee_client, zone=second.pk))) == {"B-1"}
+    assert set(states(get_map(employee_client, zone="none"))) == {"X-1"}
+    assert set(states(get_map(employee_client, zone="999"))) == {"A-1"}
+
+
+def test_map_requires_login(client):
+    response = client.get(reverse("reservations:map"))
+
+    assert response.status_code == 302

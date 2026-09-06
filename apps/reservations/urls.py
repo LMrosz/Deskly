@@ -7,6 +7,7 @@ app_name = "reservations"
 urlpatterns = [
     path("", views.my_reservations, name="mine"),
     path("new/", views.new_reservation, name="new"),
+    path("map/", views.office_map, name="map"),
     path("create/", views.create, name="create"),
     path("<int:pk>/swap/", views.swap, name="swap"),
     path("<int:pk>/cancel/", views.cancel, name="cancel"),

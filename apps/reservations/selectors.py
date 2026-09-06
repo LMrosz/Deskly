@@ -66,3 +66,47 @@ def booking_summary(user, today, days=30):
         confirmed=past["confirmed"],
         released=past["released"],
     )
+
+
+class MapState:
+    FREE = "free"
+    TAKEN = "taken"
+    MINE = "mine"
+    OUT_OF_ORDER = "out_of_order"
+
+
+@dataclass
+class MapDesk:
+    """Stanowisko na planie razem z tym, co widzi oglądający w danym dniu."""
+
+    placement: object
+    state: str
+    person: str = ""
+
+    @property
+    def desk(self):
+        return self.placement.desk
+
+
+def map_desks(plan, day, viewer):
+    holders = dict(
+        Reservation.objects.filter(
+            date=day,
+            desk__in=[p.desk for p in plan.placements],
+            status__in=Reservation.HOLDING_STATUSES,
+        ).values_list("desk_id", "user_id")
+    )
+    result = []
+    for placement in plan.placements:
+        desk = placement.desk
+        holder = holders.get(desk.pk)
+        if holder == viewer.pk:
+            state = MapState.MINE
+        elif holder is not None:
+            state = MapState.TAKEN
+        elif not desk.is_operational:
+            state = MapState.OUT_OF_ORDER
+        else:
+            state = MapState.FREE
+        result.append(MapDesk(placement, state))
+    return result

@@ -102,3 +102,24 @@ def test_selected_taken_desk_cannot_be_booked(employee_client):
     content = get_map(employee_client, desk="A-1").content.decode()
 
     assert reverse("reservations:create") not in content
+
+
+
+@pytest.mark.django_db
+def test_only_teammates_are_shown_by_name(employee_client, employee):
+    from apps.teams.models import Team
+
+    lead = make_user("lead", first_name="Ola", last_name="Nowak")
+    mate = make_user("mate", first_name="Jan", last_name="Kowalski")
+    stranger = make_user("stranger", first_name="Ewa", last_name="Zielińska")
+    team = Team.objects.create(name="Front", lead=lead)
+    team.members.add(employee, mate)
+    for user, code in ((lead, "A-1"), (mate, "A-2"), (stranger, "A-3")):
+        make_reservation(user=user, desk=make_desk(code), date=DAY)
+
+    response = get_map(employee_client)
+
+    assert states(response) == {"A-1": MapState.TEAMMATE, "A-2": MapState.TEAMMATE, "A-3": MapState.TAKEN}
+    content = response.content.decode()
+    assert "Jan K." in content and "Ola N." in content
+    assert "Ewa" not in content and "Zieli" not in content

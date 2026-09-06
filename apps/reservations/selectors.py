@@ -72,6 +72,7 @@ class MapState:
     FREE = "free"
     TAKEN = "taken"
     MINE = "mine"
+    TEAMMATE = "teammate"
     OUT_OF_ORDER = "out_of_order"
 
 
@@ -88,25 +89,47 @@ class MapDesk:
         return self.placement.desk
 
 
+def teammates(user):
+    """Osoby z tych samych zespołów (członkowie i kierownicy) – tylko je plan podpisuje."""
+    from django.contrib.auth import get_user_model
+
+    from apps.teams.models import Team
+
+    User = get_user_model()
+    teams = Team.objects.filter(Q(members=user) | Q(lead=user))
+    return User.objects.filter(Q(teams__in=teams) | Q(led_teams__in=teams)).exclude(pk=user.pk).distinct()
+
+
+def short_name(user):
+    """„Anna K.” – wystarczy, żeby rozpoznać kolegę, bez pełnych danych na planie."""
+    if user.first_name:
+        initial = f" {user.last_name[0]}." if user.last_name else ""
+        return user.first_name + initial
+    return user.username
+
+
 def map_desks(plan, day, viewer):
-    holders = dict(
-        Reservation.objects.filter(
-            date=day,
-            desk__in=[p.desk for p in plan.placements],
-            status__in=Reservation.HOLDING_STATUSES,
-        ).values_list("desk_id", "user_id")
-    )
+    reservations = Reservation.objects.filter(
+        date=day,
+        desk__in=[p.desk for p in plan.placements],
+        status__in=Reservation.HOLDING_STATUSES,
+    ).select_related("user")
+    holders = {reservation.desk_id: reservation.user for reservation in reservations}
+    team = set(teammates(viewer).values_list("pk", flat=True))
     result = []
     for placement in plan.placements:
         desk = placement.desk
         holder = holders.get(desk.pk)
-        if holder == viewer.pk:
+        person = ""
+        if holder is not None and holder.pk == viewer.pk:
             state = MapState.MINE
+        elif holder is not None and holder.pk in team:
+            state, person = MapState.TEAMMATE, short_name(holder)
         elif holder is not None:
             state = MapState.TAKEN
         elif not desk.is_operational:
             state = MapState.OUT_OF_ORDER
         else:
             state = MapState.FREE
-        result.append(MapDesk(placement, state))
+        result.append(MapDesk(placement, state, person))
     return result

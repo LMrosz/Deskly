@@ -11,7 +11,7 @@ from django.urls import reverse
 from django.views.decorators.http import require_POST
 
 from apps.core import clock
-from apps.desks.layout import build_plan
+from apps.desks.layout import build_plan, plan_zone
 from apps.desks.models import Desk, Zone
 from apps.desks.views import filter_by_zone
 
@@ -80,27 +80,12 @@ def new_reservation(request):
     )
 
 
-NO_ZONE = "none"
-
-
-def _map_zone(selected):
-    """Plan pokazuje jedną strefę; stanowiska bez strefy mają własny plan."""
-    choices = [(str(zone.pk), zone.name) for zone in Zone.objects.all()]
-    if Desk.objects.filter(zone=None).exists():
-        choices.append((NO_ZONE, _("bez strefy")))
-    if selected not in {value for value, label in choices}:
-        selected = choices[0][0] if choices else NO_ZONE
-    desks = Desk.objects.select_related("zone")
-    desks = desks.filter(zone=None) if selected == NO_ZONE else desks.filter(zone_id=int(selected))
-    return selected, choices, desks
-
-
 @login_required
 def office_map(request):
     """Plan strefy na wybrany dzień: wolne, zajęte, własne i niedostępne stanowiska."""
     day_form = DayForm(request.GET or {"date": clock.today()})
     day = day_form.cleaned_data["date"] if day_form.is_valid() else clock.today()
-    selected_zone, zone_choices, desks = _map_zone(request.GET.get("zone", ""))
+    selected_zone, zone_choices, desks = plan_zone(request.GET.get("zone", ""))
     plan = build_plan(desks)
     items = map_desks(plan, day, request.user)
     code = request.GET.get("desk")

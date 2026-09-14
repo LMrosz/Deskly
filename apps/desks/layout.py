@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 from itertools import count
 
 from django.conf import settings
+from django.utils.translation import gettext as _
 
 CELL = 80  # jednostek SVG na kratkę siatki
 DESK_LONG, DESK_SHORT = 64, 40  # blat w kratce
@@ -84,3 +85,21 @@ def build_plan(desks, columns=None):
     rows = max((p.y for p in placements), default=0) + 1
     placements.sort(key=lambda p: (p.y, p.x))
     return Plan(placements, width, rows)
+
+
+NO_ZONE = "none"
+
+
+def plan_zone(selected):
+    """Plan pokazuje jedną strefę; stanowiska bez strefy mają własny plan.
+    Zwraca (wybrana wartość, opcje do listy, stanowiska strefy)."""
+    from .models import Desk, Zone
+
+    choices = [(str(zone.pk), zone.name) for zone in Zone.objects.all()]
+    if Desk.objects.filter(zone=None).exists():
+        choices.append((NO_ZONE, _("bez strefy")))
+    if selected not in {value for value, label in choices}:
+        selected = choices[0][0] if choices else NO_ZONE
+    desks = Desk.objects.select_related("zone")
+    desks = desks.filter(zone=None) if selected == NO_ZONE else desks.filter(zone_id=int(selected))
+    return selected, choices, desks

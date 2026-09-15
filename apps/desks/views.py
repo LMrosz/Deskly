@@ -1,10 +1,15 @@
 from django.conf import settings
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
+from django.utils.translation import gettext as _
 
 from apps.accounts.decorators import office_manager_required
 
+from .forms import LayoutForm
+from .layout import CELL, build_plan, plan_zone
 from .models import Desk, Zone
 from .qr import make_qr_svg
 
@@ -77,5 +82,40 @@ def desk_qr_sheet(request):
             "page": page,
             "zones": Zone.objects.all(),
             "selected_zone": selected_zone,
+        },
+    )
+
+
+# Wolne kratki wokół planu w edytorze – jest gdzie przesunąć stanowisko.
+EDITOR_MARGIN = 2
+
+
+@office_manager_required
+def layout_editor(request):
+    """Zarządca biura ustawia stanowiska strefy na planie."""
+    selected_zone, zone_choices, desks = plan_zone(request.GET.get("zone", ""))
+    here = f"{reverse('desks:layout')}?zone={selected_zone}"
+    if request.method == "POST" and "reset" in request.POST:
+        desks.update(map_x=None, map_y=None, map_rotation=0)
+        messages.success(request, _("Stanowiska strefy ułożono od nowa automatycznie."))
+        return redirect(here)
+
+    plan = build_plan(desks)
+    form = LayoutForm(plan.placements, request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        messages.success(request, _("Zapisano układ stanowisk."))
+        return redirect(here)
+    return render(
+        request,
+        "desks/layout_editor.html",
+        {
+            "plan": plan,
+            "form": form,
+            "zone_choices": zone_choices,
+            "selected_zone": selected_zone,
+            "cell": CELL,
+            "canvas_width": (plan.columns + EDITOR_MARGIN) * CELL,
+            "canvas_height": (plan.rows + EDITOR_MARGIN) * CELL,
         },
     )

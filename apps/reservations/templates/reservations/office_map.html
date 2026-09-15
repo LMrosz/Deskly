@@ -18,6 +18,7 @@
       </select>
     {% endif %}
     <button type="submit">{% translate "Pokaż" %}</button>
+    {% if can_manage_office %}<a href="{% url 'desks:layout' %}?zone={{ selected_zone }}">{% translate "Edytuj układ" %}</a>{% endif %}
   </form>
 
   {% if desks %}

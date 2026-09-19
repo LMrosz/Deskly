@@ -21,7 +21,7 @@
   {% if plan.placements %}
     <p class="map-hint">{% translate "Przeciągnij stanowisko na nowe miejsce, dwuklik obraca je o 90°. Bez myszy wpisz kolumnę i wiersz w tabeli. Kratki liczymy od 0." %}</p>
     {% if plan.has_auto %}
-      <p class="notice">{% translate "Część stanowisk nie ma jeszcze miejsca na planie – stoją w automatycznej siatce na dole. Zapisz, żeby je utrwalić, albo przestaw." %}</p>
+      <p class="notice">{% translate "Część stanowisk nie ma jeszcze miejsca na planie – stoją w automatycznej siatce (przerywana ramka). Zapisz, żeby je utrwalić, albo przestaw." %}</p>
     {% endif %}
 
     <form method="post" class="layout-editor">

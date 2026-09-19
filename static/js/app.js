@@ -399,6 +399,7 @@ Deskly.ready(function () {
 
   groups.forEach(function (group) {
     group.addEventListener("pointerdown", function (event) {
+      event.preventDefault();
       drag = { group: group, start: svgPoint(event) };
       group.setPointerCapture(event.pointerId);
       group.classList.add("is-dragging");

@@ -1417,6 +1417,10 @@ main figure.office-map svg {
   stroke-width: 1;
 }
 
+.layout-editor svg {
+  user-select: none;
+}
+
 .layout-editor .map-desk {
   cursor: grab;
   touch-action: none;

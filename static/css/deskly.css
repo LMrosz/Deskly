@@ -1405,3 +1405,37 @@ main figure.office-map svg {
 .map-hint {
   color: var(--text-muted);
 }
+
+/* Edytor układu stanowisk */
+.layout-editor figure.office-map {
+  background-image: none;
+}
+
+.layout-grid-line {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.layout-editor .map-desk {
+  cursor: grab;
+  touch-action: none;
+}
+
+.layout-editor .map-desk.is-dragging {
+  cursor: grabbing;
+  opacity: 0.85;
+}
+
+.layout-editor .map-desk.is-auto rect {
+  stroke-dasharray: 5 4;
+}
+
+.layout-table input,
+.layout-table select {
+  width: 5.5rem;
+}
+
+.layout-table th .badge {
+  font-weight: 400;
+}

@@ -64,10 +64,13 @@
         </tbody>
       </table>
 
-      <p>
-        <button type="submit">{% translate "Zapisz układ" %}</button>
-        <button type="submit" name="reset" value="1" class="button-secondary" data-confirm="reset-layout" formnovalidate>{% translate "Ułóż automatycznie od nowa" %}</button>
-      </p>
+      <p><button type="submit">{% translate "Zapisz układ" %}</button></p>
+    </form>
+
+    <form method="post" data-confirm="reset-layout">
+      {% csrf_token %}
+      <input type="hidden" name="reset" value="1">
+      <button type="submit">{% translate "Ułóż automatycznie od nowa" %}</button>
     </form>
   {% else %}
     <p>{% translate "Brak stanowisk w tej strefie." %}</p>

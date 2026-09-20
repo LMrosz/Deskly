@@ -1280,3 +1280,166 @@ input[autocomplete="one-time-code"] {
 .inline-form p {
   margin: 0;
 }
+
+/* Plan biura: kolor stanowiska zależy od stanu, legenda używa tych samych zmiennych. */
+.map-desk-free {
+  --desk-fill: var(--success-bg);
+  --desk-stroke: var(--success-text);
+  --desk-text: var(--success-text);
+}
+
+.map-desk-mine {
+  --desk-fill: var(--accent);
+  --desk-stroke: var(--accent-hover);
+  --desk-text: var(--accent-text);
+}
+
+.map-desk-teammate {
+  --desk-fill: var(--accent-soft);
+  --desk-stroke: var(--accent);
+  --desk-text: var(--accent);
+}
+
+.map-desk-taken {
+  --desk-fill: var(--surface);
+  --desk-stroke: var(--border);
+  --desk-text: var(--text-muted);
+}
+
+.map-desk-out_of_order {
+  --desk-fill: var(--error-bg);
+  --desk-stroke: var(--error-text);
+  --desk-text: var(--error-text);
+}
+
+main figure.office-map {
+  display: block;
+  margin: 1rem 0;
+  padding: 1rem;
+  overflow-x: auto;
+  background-color: var(--surface-sunken);
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: var(--text);
+}
+
+main figure.office-map svg {
+  display: block;
+  width: 100%;
+  min-width: 32rem;
+  max-width: 64rem;
+  height: auto;
+  margin: 0 auto;
+}
+
+.map-desk rect {
+  fill: var(--desk-fill);
+  stroke: var(--desk-stroke);
+  stroke-width: 2;
+  transition: stroke-width 0.15s;
+}
+
+.map-desk-out_of_order rect {
+  stroke-dasharray: 5 4;
+}
+
+.map-desk text {
+  fill: var(--desk-text);
+  font-size: 14px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.map-desk text.map-person {
+  fill: var(--text);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.map-desk a {
+  cursor: pointer;
+}
+
+.map-desk a:hover rect,
+.map-desk a:focus-visible rect {
+  stroke-width: 4;
+}
+
+.map-desk a:focus {
+  outline: none;
+}
+
+.map-desk.is-selected rect {
+  stroke: var(--accent);
+  stroke-width: 5;
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.map-swatch {
+  display: inline-block;
+  width: 1rem;
+  height: 0.7rem;
+  margin-right: 0.3rem;
+  vertical-align: middle;
+  background: var(--desk-fill);
+  border: 2px solid var(--desk-stroke);
+  border-radius: 3px;
+}
+
+.map-booking {
+  scroll-margin-top: 5rem;
+}
+
+.map-hint {
+  color: var(--text-muted);
+}
+
+/* Edytor układu stanowisk */
+.layout-editor figure.office-map {
+  background-image: none;
+}
+
+.layout-grid-line {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.layout-editor svg {
+  user-select: none;
+}
+
+.layout-editor .map-desk {
+  cursor: grab;
+  touch-action: none;
+}
+
+.layout-editor .map-desk.is-dragging {
+  cursor: grabbing;
+  opacity: 0.85;
+}
+
+.layout-editor .map-desk.is-auto rect {
+  stroke-dasharray: 5 4;
+}
+
+.layout-table input,
+.layout-table select {
+  width: 5.5rem;
+}
+
+.layout-table th .badge {
+  font-weight: 400;
+}

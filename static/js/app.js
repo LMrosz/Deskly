@@ -316,3 +316,139 @@ Deskly.confirmations["reset-two-factor"] = {
   pl: "Wyłączyć logowanie dwuetapowe tej osobie? Zrób to tylko, gdy potwierdzisz jej tożsamość.",
   en: "Turn off two-step login for this person? Only do this after confirming who they are."
 };
+
+Deskly.confirmations["reset-layout"] = {
+  pl: "Ułożyć wszystkie stanowiska tej strefy od nowa w siatce? Obecny układ zostanie utracony.",
+  en: "Put all desks of this zone back into the automatic grid? The current layout will be lost."
+};
+
+/* Edytor układu: przeciąganie stanowisk po siatce, dwuklik obraca o 90°.
+   Źródłem prawdy są pola tabeli – skrypt tylko je wypełnia i rysuje plan. */
+Deskly.ready(function () {
+  "use strict";
+
+  var svg = document.querySelector(".layout-editor svg");
+  if (!svg) {
+    return;
+  }
+  var form = svg.closest("form");
+  var cell = Number(svg.dataset.cell);
+  var groups = Array.prototype.slice.call(svg.querySelectorAll("[data-desk-id]"));
+  var MARGIN = 2;
+
+  function field(group, name) {
+    return form.elements[name + "-" + group.dataset.deskId];
+  }
+
+  function cellOf(group) {
+    var x = field(group, "x").value;
+    var y = field(group, "y").value;
+    return x === "" || y === "" ? null : { x: Number(x), y: Number(y) };
+  }
+
+  function draw(group) {
+    var at = cellOf(group);
+    if (!at) {
+      return;
+    }
+    var rect = group.querySelector("rect");
+    var text = group.querySelector("text");
+    var long = Math.max(rect.width.baseVal.value, rect.height.baseVal.value);
+    var short = Math.min(rect.width.baseVal.value, rect.height.baseVal.value);
+    var rotated = field(group, "r").value === "90";
+    var w = rotated ? short : long;
+    var h = rotated ? long : short;
+    var cx = at.x * cell + cell / 2;
+    var cy = at.y * cell + cell / 2;
+    rect.setAttribute("x", cx - w / 2);
+    rect.setAttribute("y", cy - h / 2);
+    rect.setAttribute("width", w);
+    rect.setAttribute("height", h);
+    text.setAttribute("x", cx);
+    text.setAttribute("y", cy);
+  }
+
+  function fitCanvas() {
+    var cols = 1;
+    var rows = 1;
+    groups.forEach(function (group) {
+      var at = cellOf(group);
+      if (at) {
+        cols = Math.max(cols, at.x + 1);
+        rows = Math.max(rows, at.y + 1);
+      }
+    });
+    svg.setAttribute("viewBox", "0 0 " + (cols + MARGIN) * cell + " " + (rows + MARGIN) * cell);
+  }
+
+  function setCell(group, at) {
+    field(group, "x").value = at.x;
+    field(group, "y").value = at.y;
+    group.classList.remove("is-auto");
+    draw(group);
+  }
+
+  function svgPoint(event) {
+    var point = svg.createSVGPoint();
+    point.x = event.clientX;
+    point.y = event.clientY;
+    return point.matrixTransform(svg.getScreenCTM().inverse());
+  }
+
+  var drag = null;
+
+  groups.forEach(function (group) {
+    group.addEventListener("pointerdown", function (event) {
+      event.preventDefault();
+      drag = { group: group, start: svgPoint(event) };
+      group.setPointerCapture(event.pointerId);
+      group.classList.add("is-dragging");
+    });
+
+    group.addEventListener("pointermove", function (event) {
+      if (!drag || drag.group !== group) {
+        return;
+      }
+      var now = svgPoint(event);
+      group.setAttribute("transform", "translate(" + (now.x - drag.start.x) + " " + (now.y - drag.start.y) + ")");
+    });
+
+    group.addEventListener("pointerup", function (event) {
+      if (!drag || drag.group !== group) {
+        return;
+      }
+      var now = svgPoint(event);
+      var from = cellOf(group) || { x: 0, y: 0 };
+      var rect = group.querySelector("rect");
+      var centerX = Number(rect.getAttribute("x")) + rect.width.baseVal.value / 2 + now.x - drag.start.x;
+      var centerY = Number(rect.getAttribute("y")) + rect.height.baseVal.value / 2 + now.y - drag.start.y;
+      var to = { x: Math.max(0, Math.floor(centerX / cell)), y: Math.max(0, Math.floor(centerY / cell)) };
+      group.removeAttribute("transform");
+      group.classList.remove("is-dragging");
+      drag = null;
+      // Upuszczenie na zajętą kratkę zamienia stanowiska miejscami.
+      groups.forEach(function (other) {
+        var at = cellOf(other);
+        if (other !== group && at && at.x === to.x && at.y === to.y) {
+          setCell(other, from);
+        }
+      });
+      setCell(group, to);
+      fitCanvas();
+    });
+
+    group.addEventListener("dblclick", function () {
+      var rotation = field(group, "r");
+      rotation.value = rotation.value === "90" ? "0" : "90";
+      draw(group);
+    });
+  });
+
+  form.addEventListener("change", function (event) {
+    var row = event.target.closest("tr[data-desk-id]");
+    if (row) {
+      draw(svg.querySelector('[data-desk-id="' + row.dataset.deskId + '"]'));
+      fitCanvas();
+    }
+  });
+});

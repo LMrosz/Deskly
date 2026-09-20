@@ -9,6 +9,7 @@ app_name = "desks"
 urlpatterns = [
     path("", views.desk_list, name="list"),
     path("qr/", views.desk_qr_sheet, name="qr_sheet"),
+    path("layout/", views.layout_editor, name="layout"),
     # Adres zakodowany w naklejkach QR – nie zmieniać, naklejki są już wydrukowane.
     path("scan/<uuid:token>/", reservation_views.scan, name="scan"),
     path("<str:code>/", views.desk_detail, name="detail"),

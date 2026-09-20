@@ -1,0 +1,5 @@
+{% load i18n %}<nav class="tabs" aria-label="{% translate "Widok" %}">
+  {% url 'reservations:new' as list_url %}{% url 'reservations:map' as map_url %}
+  <a href="{{ list_url }}?date={{ day|date:'Y-m-d' }}"{% if request.resolver_match.url_name == "new" %} aria-current="page"{% endif %}>{% translate "Lista" %}</a>
+  <a href="{{ map_url }}?date={{ day|date:'Y-m-d' }}"{% if request.resolver_match.url_name == "map" %} aria-current="page"{% endif %}>{% translate "Plan biura" %}</a>
+</nav>

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Układ stanowisk" %} – {{ site_name }}{% endblock %}
+
+{% block content %}
+  <h2>{% translate "Układ stanowisk" %}</h2>
+
+  {% if zone_choices|length > 1 %}
+    <form method="get" class="map-filters">
+      <label for="zone">{% translate "Strefa" %}</label>
+      <select name="zone" id="zone">
+        {% for value, label in zone_choices %}
+          <option value="{{ value }}"{% if value == selected_zone %} selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit">{% translate "Pokaż" %}</button>
+    </form>
+  {% endif %}
+
+  {% if plan.placements %}
+    <p class="map-hint">{% translate "Przeciągnij stanowisko na nowe miejsce, dwuklik obraca je o 90°. Bez myszy wpisz kolumnę i wiersz w tabeli. Kratki liczymy od 0." %}</p>
+    {% if plan.has_auto %}
+      <p class="notice">{% translate "Część stanowisk nie ma jeszcze miejsca na planie – stoją w automatycznej siatce (przerywana ramka). Zapisz, żeby je utrwalić, albo przestaw." %}</p>
+    {% endif %}
+
+    <form method="post" class="layout-editor">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      <figure class="office-map">
+        <svg viewBox="0 0 {{ canvas_width }} {{ canvas_height }}" data-cell="{{ cell }}" role="img"
+             aria-label="{% translate "Plan stanowisk strefy" %}">
+          <defs>
+            <pattern id="layout-grid" width="{{ cell }}" height="{{ cell }}" patternUnits="userSpaceOnUse">
+              <path d="M {{ cell }} 0 L 0 0 0 {{ cell }}" class="layout-grid-line"></path>
+            </pattern>
+          </defs>
+          <rect class="layout-grid" width="100%" height="100%" fill="url(#layout-grid)"></rect>
+          {% for row in form.rows %}
+            {% with p=row.placement %}
+              <g class="map-desk map-desk-free{% if p.auto %} is-auto{% endif %}" data-desk-id="{{ p.desk.pk }}">
+                <title>{{ p.desk.code }}</title>
+                <rect x="{{ p.left }}" y="{{ p.top }}" width="{{ p.width }}" height="{{ p.height }}" rx="6"></rect>
+                <text x="{{ p.cx }}" y="{{ p.cy }}">{{ p.desk.code }}</text>
+              </g>
+            {% endwith %}
+          {% endfor %}
+        </svg>
+      </figure>
+
+      <table class="layout-table">
+        <thead>
+          <tr><th>{% translate "Stanowisko" %}</th><th>{% translate "kolumna" %}</th><th>{% translate "wiersz" %}</th><th>{% translate "obrót" %}</th></tr>
+        </thead>
+        <tbody>
+          {% for row in form.rows %}
+            <tr data-desk-id="{{ row.placement.desk.pk }}">
+              <th scope="row">{{ row.placement.desk.code }}{% if row.placement.auto %} <span class="badge">{% translate "auto" %}</span>{% endif %}</th>
+              <td>{{ row.x }}{{ row.x.errors }}</td>
+              <td>{{ row.y }}{{ row.y.errors }}</td>
+              <td>{{ row.rotation }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <p><button type="submit">{% translate "Zapisz układ" %}</button></p>
+    </form>
+
+    <form method="post" data-confirm="reset-layout">
+      {% csrf_token %}
+      <input type="hidden" name="reset" value="1">
+      <button type="submit">{% translate "Ułóż automatycznie od nowa" %}</button>
+    </form>
+  {% else %}
+    <p>{% translate "Brak stanowisk w tej strefie." %}</p>
+  {% endif %}
+{% endblock %}

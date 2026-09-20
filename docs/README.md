@@ -9,6 +9,7 @@ Opis działania i budowy aplikacji. Instrukcja uruchomienia jest w [README](../R
 - [Praca z kodem](development.md)
 - [Konta i role](accounts.md)
 - [Rezerwacje](reservations.md)
+- [Plan biura](office-map.md)
 - [Potwierdzenie obecności (check-in)](check-in.md)
 - [Kody QR stanowisk](qr-codes.md)
 - [Zadania w tle](background-jobs.md)

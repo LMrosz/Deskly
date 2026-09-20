@@ -121,3 +121,15 @@ def test_names_match_grammatical_gender(seeded):
     for user in User.objects.filter(username__startswith="demo-p"):
         group = next(g for g in NAMES if user.first_name in g[0])
         assert user.last_name in group[1]
+
+
+
+def test_demo_desks_are_grouped_in_islands():
+    from apps.core.demo import _island_position
+
+    first_island = {_island_position(n)[:2] for n in range(4)}
+    assert first_island == {(0, 0), (1, 0), (0, 1), (1, 1)}
+    assert _island_position(4)[:2] == (3, 0)
+    assert _island_position(12) == (0, 3, 90)
+    positions = [_island_position(n)[:2] for n in range(40)]
+    assert len(set(positions)) == 40

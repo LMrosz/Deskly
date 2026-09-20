@@ -11,6 +11,7 @@ from django.urls import reverse
 from django.views.decorators.http import require_POST
 
 from apps.core import clock
+from apps.desks.layout import build_plan, plan_zone
 from apps.desks.models import Desk, Zone
 from apps.desks.views import filter_by_zone
 
@@ -24,7 +25,7 @@ from .exceptions import (
 )
 from .forms import DayForm, ReservationForm
 from .tokens import read_cancel_token
-from .selectors import free_desks, upcoming_reservations
+from .selectors import MapState, free_desks, map_desks, upcoming_reservations
 from .models import Reservation
 from .services import (
     cancel_reservation,
@@ -71,6 +72,36 @@ def new_reservation(request):
             "page": page,
             "zones": Zone.objects.all(),
             "selected_zone": selected_zone,
+            "query": urlencode({"date": day.isoformat(), "zone": selected_zone}),
+            "reservation_form": ReservationForm(
+                auto_id=False, preferred_arrival=request.user.preferred_arrival_time
+            ),
+        },
+    )
+
+
+@login_required
+def office_map(request):
+    """Plan strefy na wybrany dzień: wolne, zajęte, własne i niedostępne stanowiska."""
+    day_form = DayForm(request.GET or {"date": clock.today()})
+    day = day_form.cleaned_data["date"] if day_form.is_valid() else clock.today()
+    selected_zone, zone_choices, desks = plan_zone(request.GET.get("zone", ""))
+    plan = build_plan(desks)
+    items = map_desks(plan, day, request.user)
+    code = request.GET.get("desk")
+    selected = next((item for item in items if item.desk.code == code), None)
+    return render(
+        request,
+        "reservations/office_map.html",
+        {
+            "day_form": day_form,
+            "day": day,
+            "plan": plan,
+            "desks": items,
+            "selected": selected,
+            "zone_choices": zone_choices,
+            "selected_zone": selected_zone,
+            "states": MapState,
             "query": urlencode({"date": day.isoformat(), "zone": selected_zone}),
             "reservation_form": ReservationForm(
                 auto_id=False, preferred_arrival=request.user.preferred_arrival_time

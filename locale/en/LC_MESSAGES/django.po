@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 22:39+0100\n"
+"POT-Creation-Date: 2026-12-02 22:51+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -433,6 +433,25 @@ msgstr[1] ""
 msgid "Stanowiska"
 msgstr "Desks"
 
+msgid "kolumna"
+msgstr "column"
+
+msgid "wiersz"
+msgstr "row"
+
+msgid "obrót"
+msgstr "rotation"
+
+msgid "Podaj kolumnę i wiersz albo zostaw oba puste."
+msgstr "Enter both column and row, or leave both empty."
+
+#, python-format
+msgid "Kilka stanowisk w tej samej kratce: %(desks)s."
+msgstr "Several desks in the same cell: %(desks)s."
+
+msgid "bez strefy"
+msgstr "no zone"
+
 msgid ""
 "Kod może zawierać wielkie litery i cyfry oddzielone myślnikami, np. B-12."
 msgstr ""
@@ -471,6 +490,15 @@ msgstr "Encoded in the QR sticker on the desk; confirms presence."
 
 msgid "stan"
 msgstr "status"
+
+msgid "kolumna na planie"
+msgstr "column on plan"
+
+msgid "wiersz na planie"
+msgstr "row on plan"
+
+msgid "obrót na planie"
+msgstr "rotation on plan"
 
 msgid "stanowisko"
 msgstr "desk"
@@ -526,6 +554,50 @@ msgstr "Desk QR codes"
 msgid "Filtruj"
 msgstr "Filter"
 
+msgid "Układ stanowisk"
+msgstr "Desk layout"
+
+msgid "Pokaż"
+msgstr "Show"
+
+msgid ""
+"Przeciągnij stanowisko na nowe miejsce, dwuklik obraca je o 90°. Bez myszy "
+"wpisz kolumnę i wiersz w tabeli. Kratki liczymy od 0."
+msgstr ""
+"Drag a desk to a new place; double-click rotates it by 90°. Without a mouse,"
+" enter the column and row in the table. Cells are counted from 0."
+
+msgid ""
+"Część stanowisk nie ma jeszcze miejsca na planie – stoją w automatycznej "
+"siatce (przerywana ramka). Zapisz, żeby je utrwalić, albo przestaw."
+msgstr ""
+"Some desks have no place on the plan yet – they sit in the automatic grid "
+"(dashed outline). Save to keep them there, or move them."
+
+msgid "Plan stanowisk strefy"
+msgstr "Desk plan of the zone"
+
+msgid "Stanowisko"
+msgstr "Desk"
+
+msgid "auto"
+msgstr "auto"
+
+msgid "Zapisz układ"
+msgstr "Save layout"
+
+msgid "Ułóż automatycznie od nowa"
+msgstr "Reset to automatic grid"
+
+msgid "Brak stanowisk w tej strefie."
+msgstr "No desks in this zone."
+
+msgid "Stanowiska strefy ułożono od nowa automatycznie."
+msgstr "Desks in this zone were put back into the automatic grid."
+
+msgid "Zapisano układ stanowisk."
+msgstr "Desk layout saved."
+
 msgid "Usterki"
 msgstr "Faults"
 
@@ -578,9 +650,6 @@ msgstr "Cleaning"
 msgid "Stanowiska do sprzątania – %(day)s"
 msgstr "Desks to clean – %(day)s"
 
-msgid "Pokaż"
-msgstr "Show"
-
 #, python-format
 msgid "Używane stanowiska: %(count)s."
 msgstr "Desks used: %(count)s."
@@ -590,9 +659,6 @@ msgstr "Nobody checked in on this day – nothing to clean."
 
 msgid "Otwarte zgłoszenia usterek"
 msgstr "Open fault reports"
-
-msgid "Stanowisko"
-msgstr "Desk"
 
 msgid "Zgłosił(a)"
 msgstr "Reported by"
@@ -1155,6 +1221,15 @@ msgstr "Booking not active"
 msgid "Ta rezerwacja ma status „%(status)s”."
 msgstr "This booking has the status “%(status)s”."
 
+msgid "Widok"
+msgstr "View"
+
+msgid "Lista"
+msgstr "List"
+
+msgid "Plan biura"
+msgstr "Office plan"
+
 msgid "Moje rezerwacje"
 msgstr "My bookings"
 
@@ -1185,6 +1260,36 @@ msgstr "Free desks – %(day)s"
 
 msgid "Brak wolnych stanowisk w tym dniu."
 msgstr "No free desks on this day."
+
+msgid "Edytuj układ"
+msgstr "Edit layout"
+
+#, python-format
+msgid "Plan stanowisk na %(day)s"
+msgstr "Desk plan for %(day)s"
+
+msgid "wolne"
+msgstr "free"
+
+msgid "Twoja rezerwacja"
+msgstr "Your reservation"
+
+msgid "zajęte"
+msgstr "taken"
+
+msgid "ktoś z Twojego zespołu"
+msgstr "someone from your team"
+
+#, python-format
+msgid "Stanowisko %(desk)s – %(day)s"
+msgstr "Desk %(desk)s – %(day)s"
+
+#, python-format
+msgid "Stanowiska %(desk)s nie można zarezerwować w tym dniu."
+msgstr "Desk %(desk)s cannot be booked on this day."
+
+msgid "Kliknij wolne stanowisko na planie, żeby je zarezerwować."
+msgstr "Click a free desk on the plan to book it."
 
 msgid "Potwierdzam obecność"
 msgstr "I'm here – confirm"

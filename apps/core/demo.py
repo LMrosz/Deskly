@@ -110,14 +110,31 @@ def _create_desks(config):
     desks = []
     for index in range(config.desks):
         zone = zones[index // per_zone]
+        x, y, rotation = _island_position(index % per_zone)
         desks.append(
             Desk(
                 code=f"{chr(ord('A') + zones.index(zone))}-{index % per_zone + 1:02d}",
                 zone=zone,
                 description=("Monitor 27\", stacja dokująca" if index % 3 else "Strefa cicha"),
+                map_x=x,
+                map_y=y,
+                map_rotation=rotation,
             )
         )
     return Desk.objects.bulk_create(desks)
+
+
+ISLANDS_PER_ROW = 3
+
+
+def _island_position(number):
+    """Biurka zestawione po cztery w wyspy z przejściem między nimi;
+    co drugi rząd wysp stoi bokiem, żeby plan przypominał prawdziwe biuro."""
+    island, seat = divmod(number, 4)
+    row, column = divmod(island, ISLANDS_PER_ROW)
+    x = column * 3 + seat % 2
+    y = row * 3 + seat // 2
+    return x, y, 90 if row % 2 else 0
 
 
 def _create_users(config, rng):

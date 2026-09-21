@@ -133,3 +133,40 @@ def test_demo_desks_are_grouped_in_islands():
     assert _island_position(12) == (0, 3, 90)
     positions = [_island_position(n)[:2] for n in range(40)]
     assert len(set(positions)) == 40
+
+
+
+@pytest.mark.django_db
+def test_unreliable_people_miss_more_reservations(set_now, monkeypatch):
+    from apps.core import demo_patterns
+    from apps.reservations.models import Reservation
+
+    set_now(2026, 12, 2, 12, 0)
+    original = demo_patterns.assign_habits
+    seen = {}
+
+    def remember(*args):
+        seen.update(original(*args))
+        return seen
+
+    monkeypatch.setattr(demo_patterns, "assign_habits", remember)
+    seed_demo(DemoConfig(desks=30, users=40, zones=2, history_days=40, upcoming_days=0))
+
+    def released_share(persona):
+        ids = [pk for pk, habit in seen.items() if habit.persona == persona]
+        past = Reservation.objects.filter(user_id__in=ids, date__lt="2026-12-02")
+        return past.filter(status=Reservation.Status.RELEASED).count() / max(1, past.count())
+
+    assert released_share("unreliable") > 2 * released_share("reliable")
+
+
+def test_no_show_grows_on_friday_and_with_lead_time():
+    import datetime
+
+    from apps.core.demo_patterns import Habit, no_show_probability
+
+    habit = Habit("x", 0.1, 0.0, 1.0, False, 0)
+    wednesday, friday = datetime.date(2026, 12, 2), datetime.date(2026, 12, 4)
+
+    assert no_show_probability(habit, friday, 1) > no_show_probability(habit, wednesday, 1)
+    assert no_show_probability(habit, wednesday, 10) > no_show_probability(habit, wednesday, 1)

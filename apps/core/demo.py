@@ -21,6 +21,8 @@ from apps.reservations.models import Reservation, ReservationEvent
 from apps.reservations.rules import arrival_time_choices
 from apps.maintenance.kpi import next_working_day
 from apps.maintenance.models import FaultReport
+
+from . import demo_patterns as patterns
 from apps.teams.models import Team, TeamDay
 
 Status = Reservation.Status
@@ -28,14 +30,6 @@ Reason = ReservationEvent.Reason
 
 # Jaka część pracowników chce przyjść w dany dzień tygodnia (pon.–pt.).
 DEMAND = {0: 0.45, 1: 0.75, 2: 0.8, 3: 0.7, 4: 0.35}
-
-# Wynik rezerwacji: (status końcowy, powód zdarzenia, prawdopodobieństwo).
-OUTCOMES = [
-    (Status.CONFIRMED, Reason.CHECK_IN, 0.78),
-    (Status.RELEASED, Reason.NO_CHECK_IN, 0.10),
-    (Status.CANCELLED_LATE, Reason.CANCELLED_BY_USER, 0.04),
-    (Status.CANCELLED_ON_TIME, Reason.CANCELLED_BY_USER, 0.08),
-]
 
 FAULTS = [
     "Monitor nie włącza się",
@@ -87,8 +81,9 @@ def seed_demo(config):
     with transaction.atomic():
         desks = _create_desks(config)
         users = _create_users(config, rng)
+        habits = patterns.assign_habits(rng, users, config.zones)
         team_days = _create_teams(config, rng, users)
-        history = _create_history(config, rng, desks, users, team_days)
+        history = _create_history(config, rng, desks, users, team_days, habits)
         history += _take_over_released_desks(rng, history, users)
         faults = _create_faults(config, rng, desks, users)
         upcoming = _create_upcoming(config, rng, desks, users)
@@ -170,15 +165,6 @@ def _morning_arrivals():
     return [t for t in arrival_time_choices() if t <= datetime.time(10, 0)]
 
 
-def _pick_outcome(rng):
-    roll = rng.random()
-    for status, reason, probability in OUTCOMES:
-        if roll < probability:
-            return status, reason
-        roll -= probability
-    return OUTCOMES[0][:2]
-
-
 def _history_days(config):
     today = clock.today()
     return working_days(
@@ -213,9 +199,19 @@ def _create_teams(config, rng, users):
     return TeamDay.objects.bulk_create(team_days)
 
 
-def _create_history(config, rng, desks, users, team_days):
-    """Minione dni robocze: rezerwacje z kompletną ewidencją zdarzeń (RB-08)."""
+OUTCOME_STATUS = {
+    "confirmed": (Status.CONFIRMED, Reason.CHECK_IN),
+    "released": (Status.RELEASED, Reason.NO_CHECK_IN),
+    "cancelled_late": (Status.CANCELLED_LATE, Reason.CANCELLED_BY_USER),
+    "cancelled_on_time": (Status.CANCELLED_ON_TIME, Reason.CANCELLED_BY_USER),
+}
+
+
+def _create_history(config, rng, desks, users, team_days, habits):
+    """Minione dni robocze: rezerwacje z kompletną ewidencją zdarzeń (RB-08).
+    Kto, gdzie i czy przyjdzie – zależy od ukrytych nawyków (demo_patterns)."""
     arrivals = _morning_arrivals()
+    zones = sorted({desk.zone for desk in desks if desk.zone}, key=lambda zone: zone.name)
     expected = {}
     for team_day in team_days:
         expected.setdefault(team_day.date, set()).update(
@@ -230,14 +226,17 @@ def _create_history(config, rng, desks, users, team_days):
         ]
         others = [u for u in users if u.pk not in expected.get(day, ())]
         extra = max(0, min(len(others), round(len(users) * demand) - len(coming)))
-        wanting = coming + rng.sample(others, extra)
-        for user, desk in zip(wanting, rng.sample(desks, len(desks))):
+        wanting = coming + patterns.weighted_sample(
+            rng, others, lambda u: habits[u.pk].attendance, extra
+        )
+        for user, desk in patterns.assign_desks(rng, wanting, desks, habits, zones):
+            habit = habits[user.pk]
             booked_days_before = rng.randint(1, 10)
             reservation = Reservation(
                 user=user,
                 desk=desk,
                 date=day,
-                arrival_time=rng.choice(arrivals),
+                arrival_time=patterns.pick_arrival(rng, habit, arrivals),
                 created_at=_at(
                     day - datetime.timedelta(days=booked_days_before),
                     datetime.time(rng.randint(8, 20), rng.randint(0, 59)),
@@ -247,7 +246,9 @@ def _create_history(config, rng, desks, users, team_days):
             if user in coming and rng.random() < TEAM_DAY_CHECK_IN:
                 reservation.status, reason = Status.CONFIRMED, Reason.CHECK_IN
             else:
-                reservation.status, reason = _pick_outcome(rng)
+                reservation.status, reason = OUTCOME_STATUS[
+                    patterns.outcome_kind(rng, habit, day, booked_days_before)
+                ]
             reservations.append(reservation)
             outcomes.append(reason)
 

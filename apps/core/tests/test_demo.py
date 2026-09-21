@@ -170,3 +170,26 @@ def test_no_show_grows_on_friday_and_with_lead_time():
 
     assert no_show_probability(habit, friday, 1) > no_show_probability(habit, wednesday, 1)
     assert no_show_probability(habit, wednesday, 10) > no_show_probability(habit, wednesday, 1)
+
+
+
+def test_worn_and_busy_desks_fail_more_often():
+    import datetime
+    import random
+
+    from apps.core.demo_patterns import simulate_wear
+    from types import SimpleNamespace
+
+    desks = [SimpleNamespace(pk=n) for n in range(40)]
+    days = [datetime.date(2026, 1, 1) + datetime.timedelta(days=n) for n in range(400)]
+    fragility = {d.pk: (4.0 if d.pk < 10 else 0.7) for d in desks}
+    busy = {d.pk for d in desks if d.pk % 2}
+    uses_by_day = {day: busy for day in days}
+
+    faults = simulate_wear(random.Random(1), days, desks, uses_by_day, fragility)
+
+    def count(selector):
+        return sum(1 for _, desk in faults if selector(desk.pk))
+
+    assert count(lambda pk: pk < 10) > 2 * count(lambda pk: 10 <= pk < 20)
+    assert count(lambda pk: pk >= 10 and pk % 2) > count(lambda pk: pk >= 10 and not pk % 2)

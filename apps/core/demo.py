@@ -38,8 +38,6 @@ FAULTS = [
     "Nie działa stacja dokująca",
     "Lampka biurkowa nie świeci",
 ]
-# Zgłoszeń usterek tygodniowo na każde 20 stanowisk.
-FAULTS_PER_WEEK_PER_20_DESKS = 1
 
 TEAM_SIZE = 8
 TEAM_NAMES = ["Backend", "Frontend", "Mobile", "Dane", "QA", "DevOps", "Sprzedaż", "HR"]
@@ -85,7 +83,7 @@ def seed_demo(config):
         team_days = _create_teams(config, rng, users)
         history = _create_history(config, rng, desks, users, team_days, habits)
         history += _take_over_released_desks(rng, history, users)
-        faults = _create_faults(config, rng, desks, users)
+        faults = _create_faults(config, rng, desks, users, history)
         upcoming = _create_upcoming(config, rng, desks, users)
     return {
         "stanowiska": len(desks),
@@ -352,12 +350,21 @@ def _take_over_released_desks(rng, history, users):
     return taken_over
 
 
-def _create_faults(config, rng, desks, users):
-    """Usterki: zwykle zlecane w ciągu dnia roboczego, czasem później; ostatnia otwarta."""
+def _create_faults(config, rng, desks, users, history):
+    """Usterki wynikają ze zużycia (demo_patterns.simulate_wear): stare biurka i te
+    często używane psują się częściej. Zwykle zlecane w ciągu dnia roboczego,
+    czasem później; ostatnia zostaje otwarta."""
     days = _history_days(config)
-    count = max(2, round(len(days) / 5 * len(desks) / 20 * FAULTS_PER_WEEK_PER_20_DESKS))
+    uses_by_day = {}
+    for reservation in history:
+        if reservation.status == Status.CONFIRMED:
+            uses_by_day.setdefault(reservation.date, set()).add(reservation.desk_id)
+    fragility = patterns.assign_fragility(rng, desks)
+    worn = patterns.simulate_wear(rng, days, desks, uses_by_day, fragility)
+    while len(worn) < 2:  # malutkie biuro w krótkim okresie – zawsze coś do pokazania
+        worn.append((rng.choice(days), max(desks, key=lambda d: fragility[d.pk])))
     reports = []
-    for day in sorted(rng.choice(days) for _ in range(count)):
+    for day, desk in sorted(worn, key=lambda item: (item[0], item[1].pk)):
         reported_at = _at(day, datetime.time(rng.randint(8, 15), rng.randint(0, 59)))
         delay_days = rng.choices([0, 1, 2], weights=[6, 3, 1])[0]
         ordered_day = day
@@ -369,7 +376,7 @@ def _create_faults(config, rng, desks, users):
         )
         reports.append(
             FaultReport(
-                desk=rng.choice(desks),
+                desk=desk,
                 reported_by=rng.choice(users),
                 description=rng.choice(FAULTS),
                 status=FaultReport.Status.RESOLVED,

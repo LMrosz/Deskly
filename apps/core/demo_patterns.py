@@ -100,3 +100,38 @@ def assign_desks(rng, users, desks, habits, zones):
             break
         pairs.append((user, pool.pop()))
     return pairs
+
+
+# Zużycie biurek: część sprzętu jest stara i psuje się kilka razy częściej,
+# a każde użycie od ostatniej naprawy podnosi ryzyko awarii.
+WORN_SHARE = 0.15
+WORN_FRAGILITY = 4.0
+FAULT_BASE_HAZARD = 0.005  # szansa usterki sprawnego, nowego biurka w dzień roboczy
+USES_DOUBLING_HAZARD = 20  # po tylu użyciach od naprawy ryzyko jest dwa razy większe
+
+
+def assign_fragility(rng, desks):
+    return {
+        desk.pk: WORN_FRAGILITY if rng.random() < WORN_SHARE else rng.uniform(0.5, 1.0)
+        for desk in desks
+    }
+
+
+def fault_hazard(fragility, uses_since_repair):
+    return min(0.5, FAULT_BASE_HAZARD * fragility * (1 + uses_since_repair / USES_DOUBLING_HAZARD))
+
+
+def simulate_wear(rng, days, desks, uses_by_day, fragility):
+    """Zwraca listę (dzień, biurko) awarii. uses_by_day: dzień -> zbiór id biurek
+    użytych (potwierdzona obecność) tego dnia. Naprawa zeruje licznik użyć."""
+    uses = {desk.pk: 0 for desk in desks}
+    faults = []
+    for day in days:
+        used = uses_by_day.get(day, set())
+        for desk in desks:
+            if rng.random() < fault_hazard(fragility[desk.pk], uses[desk.pk]):
+                faults.append((day, desk))
+                uses[desk.pk] = 0
+            elif desk.pk in used:
+                uses[desk.pk] += 1
+    return faults

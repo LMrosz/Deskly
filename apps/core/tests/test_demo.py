@@ -133,3 +133,63 @@ def test_demo_desks_are_grouped_in_islands():
     assert _island_position(12) == (0, 3, 90)
     positions = [_island_position(n)[:2] for n in range(40)]
     assert len(set(positions)) == 40
+
+
+
+@pytest.mark.django_db
+def test_unreliable_people_miss_more_reservations(set_now, monkeypatch):
+    from apps.core import demo_patterns
+    from apps.reservations.models import Reservation
+
+    set_now(2026, 12, 2, 12, 0)
+    original = demo_patterns.assign_habits
+    seen = {}
+
+    def remember(*args):
+        seen.update(original(*args))
+        return seen
+
+    monkeypatch.setattr(demo_patterns, "assign_habits", remember)
+    seed_demo(DemoConfig(desks=30, users=40, zones=2, history_days=40, upcoming_days=0))
+
+    def released_share(persona):
+        ids = [pk for pk, habit in seen.items() if habit.persona == persona]
+        past = Reservation.objects.filter(user_id__in=ids, date__lt="2026-12-02")
+        return past.filter(status=Reservation.Status.RELEASED).count() / max(1, past.count())
+
+    assert released_share("unreliable") > 2 * released_share("reliable")
+
+
+def test_no_show_grows_on_friday_and_with_lead_time():
+    import datetime
+
+    from apps.core.demo_patterns import Habit, no_show_probability
+
+    habit = Habit("x", 0.1, 0.0, 1.0, False, 0)
+    wednesday, friday = datetime.date(2026, 12, 2), datetime.date(2026, 12, 4)
+
+    assert no_show_probability(habit, friday, 1) > no_show_probability(habit, wednesday, 1)
+    assert no_show_probability(habit, wednesday, 10) > no_show_probability(habit, wednesday, 1)
+
+
+
+def test_worn_and_busy_desks_fail_more_often():
+    import datetime
+    import random
+
+    from apps.core.demo_patterns import simulate_wear
+    from types import SimpleNamespace
+
+    desks = [SimpleNamespace(pk=n) for n in range(40)]
+    days = [datetime.date(2026, 1, 1) + datetime.timedelta(days=n) for n in range(400)]
+    fragility = {d.pk: (4.0 if d.pk < 10 else 0.7) for d in desks}
+    busy = {d.pk for d in desks if d.pk % 2}
+    uses_by_day = {day: busy for day in days}
+
+    faults = simulate_wear(random.Random(1), days, desks, uses_by_day, fragility)
+
+    def count(selector):
+        return sum(1 for _, desk in faults if selector(desk.pk))
+
+    assert count(lambda pk: pk < 10) > 2 * count(lambda pk: 10 <= pk < 20)
+    assert count(lambda pk: pk >= 10 and pk % 2) > count(lambda pk: pk >= 10 and not pk % 2)

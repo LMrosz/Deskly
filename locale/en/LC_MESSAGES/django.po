@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 22:51+0100\n"
+"POT-Creation-Date: 2026-12-02 22:56+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -597,6 +597,36 @@ msgstr "Desks in this zone were put back into the automatic grid."
 
 msgid "Zapisano układ stanowisk."
 msgstr "Desk layout saved."
+
+msgid "Analizy AI"
+msgstr "AI insights"
+
+msgid "ryzyko usterki"
+msgstr "fault risk"
+
+msgid "ryzyko nieobecności"
+msgstr "no-show risk"
+
+msgid "model"
+msgstr "model"
+
+msgid "parametry"
+msgstr "parameters"
+
+msgid "jakość"
+msgstr "quality"
+
+msgid "liczba przykładów"
+msgstr "number of samples"
+
+msgid "wytrenowano"
+msgstr "trained at"
+
+msgid "wytrenowany model"
+msgstr "trained model"
+
+msgid "wytrenowane modele"
+msgstr "trained models"
 
 msgid "Usterki"
 msgstr "Faults"

@@ -19,6 +19,7 @@ Opis działania i budowy aplikacji. Instrukcja uruchomienia jest w [README](../R
 - [Obsługa biura](office.md)
 - [Zespoły i dni zespołowe](teams.md)
 - [Statystyki biura](statistics.md)
+- [Analizy AI](insights.md)
 - [Interfejs](frontend.md)
 - [Tłumaczenia](translations.md)
 

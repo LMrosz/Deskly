@@ -51,6 +51,7 @@ INSTALLED_APPS = [
     'apps.reports',
     'apps.maintenance',
     'apps.teams',
+    'apps.insights',
 ]
 
 MIDDLEWARE = [

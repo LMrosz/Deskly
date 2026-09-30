@@ -61,7 +61,8 @@ class DemoConfig:
     desks: int = 80
     users: int = 120
     zones: int = 4
-    history_days: int = 60
+    # Modele AI potrzebują kilku miesięcy historii, żeby zobaczyć rzadkie usterki.
+    history_days: int = 150
     upcoming_days: int = 7
     seed: int = 2026
     password: str = "deskly-demo"

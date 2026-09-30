@@ -33,8 +33,8 @@ dniem rezerwacji z wyprzedzeniem ponad dwa dni (+8%). Do tego część osób to
 
 **Zużycie stanowisk**
 
-15% stanowisk ma stary sprzęt i psuje się ok. 4 razy częściej. Ryzyko awarii
-w dniu roboczym rośnie z liczbą użyć od ostatniej naprawy (dwukrotnie po 20
+15% stanowisk ma stary sprzęt i psuje się ok. 5 razy częściej. Ryzyko awarii
+w dniu roboczym rośnie z liczbą użyć od ostatniej naprawy (dwukrotnie po 10
 użyciach), a naprawa zeruje licznik. Usterki demo powstają z tej symulacji,
 więc historia zgłoszeń niesie sygnał: biurko, które psuło się niedawno i jest
 intensywnie używane, popsuje się prędzej.

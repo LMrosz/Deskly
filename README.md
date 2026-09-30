@@ -43,7 +43,7 @@ Do pustej bazy można wgrać biuro z historią rezerwacji, usterkami i zespołam
 docker compose exec web python manage.py seed_demo
 ```
 
-Domyślnie: 80 stanowisk w 4 strefach, 120 pracowników, 60 dni historii i 7 dni
+Domyślnie: 80 stanowisk w 4 strefach, 120 pracowników, 150 dni historii i 7 dni
 nadchodzących rezerwacji. Każdą liczbę można zmienić, np.
 `seed_demo --desks 200 --users 300 --zones 6 --history-days 90 --seed 7`.
 

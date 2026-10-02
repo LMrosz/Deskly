@@ -179,6 +179,15 @@ MAP_GRID_COLUMNS = int(os.environ.get('DESKLY_MAP_GRID_COLUMNS', '8'))
 
 SITE_NAME = os.environ.get('DESKLY_SITE_NAME', 'Deskly')
 
+# Analizy AI (apps.insights)
+# Prognoza usterek: na ile dni do przodu, z ilu dni historii się uczy i jaka
+# część stanowisk trafia na listę „do sprawdzenia”.
+FAULT_HORIZON_DAYS = int(os.environ.get('DESKLY_FAULT_HORIZON_DAYS', '7'))
+FAULT_HISTORY_DAYS = int(os.environ.get('DESKLY_FAULT_HISTORY_DAYS', '180'))
+FAULT_TOP_SHARE = float(os.environ.get('DESKLY_FAULT_TOP_SHARE', '0.1'))
+# Ziarno losowości treningu – ten sam stan bazy daje ten sam model.
+INSIGHTS_SEED = int(os.environ.get('DESKLY_INSIGHTS_SEED', '2026'))
+
 # Logowanie dwuetapowe obowiązkowe dla kont z rolą inną niż pracownik i dla
 # administratorów. Domyślnie wyłączone - każdy może je włączyć sam.
 REQUIRE_2FA_FOR_STAFF = os.environ.get('DESKLY_REQUIRE_2FA_FOR_STAFF', '0') == '1'

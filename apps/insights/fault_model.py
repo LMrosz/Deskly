@@ -16,6 +16,7 @@ from dataclasses import dataclass
 
 import numpy as np
 from django.conf import settings
+from django.utils.translation import gettext as _
 
 from apps.core import clock
 from apps.desks.models import Desk
@@ -95,11 +96,11 @@ def train(today=None, seed=None):
         start + datetime.timedelta(days=WARM_UP_DAYS), today - datetime.timedelta(days=horizon)
     )
     if not desks or len(days) < 4:
-        raise NotEnoughData("Za krótka historia, żeby uczyć model.")
+        raise NotEnoughData(_("Za krótka historia, żeby uczyć model."))
     history = load_history(desks, start, today)
     data = build_dataset(history, days, horizon)
     if data.y.sum() < MIN_POSITIVES:
-        raise NotEnoughData("Za mało zgłoszeń usterek, żeby uczyć model.")
+        raise NotEnoughData(_("Za mało zgłoszeń usterek, żeby uczyć model."))
 
     cut = int(len(days) * (1 - TEST_SHARE))
     learn, check = data.groups < cut, data.groups >= cut

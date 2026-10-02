@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Prognoza usterek" %} – {{ site_name }}{% endblock %}
+
+{% block content %}
+  <h2>{% translate "Prognoza usterek" %}</h2>
+  <p>{% blocktranslate with days=metrics.horizon_days|default:7 %}Stanowiska, które najprawdopodobniej zepsują się w ciągu {{ days }} dni. Sprawdź je przy najbliższym obchodzie, zanim ktoś trafi na niedziałające biurko.{% endblocktranslate %}</p>
+
+  {% if not model %}
+    <p class="notice">{% translate "Model nie jest jeszcze wytrenowany. Trening odbywa się co noc; możesz go też uruchomić teraz." %}</p>
+  {% else %}
+    <section class="forecast-quality">
+      <h3>{% translate "Jak trafne są prognozy" %}</h3>
+      <ul class="stats">
+        <li class="stat"><strong>{{ metrics.lift|default:"—" }}×</strong> {% translate "trafniej niż losowy wybór" %}</li>
+        <li class="stat"><strong>{% widthratio metrics.precision_at_k 1 100 %}%</strong> {% blocktranslate with k=metrics.k %}stanowisk z listy {{ k }} najbardziej zagrożonych zepsuło się{% endblocktranslate %}</li>
+        <li class="stat"><strong>{% widthratio metrics.base_rate 1 100 %}%</strong> {% translate "zepsuło się spośród wszystkich" %}</li>
+      </ul>
+      <p class="map-hint">{% blocktranslate with trained=model.trained_at|date:"d.m.Y H:i" samples=model.samples %}Sprawdzone na ostatnich tygodniach historii, których model nie widział podczas nauki. Wytrenowano {{ trained }} na {{ samples }} przykładach.{% endblocktranslate %}</p>
+    </section>
+
+    <section>
+      <h3>{% translate "Stanowiska wg ryzyka" %}</h3>
+      <table class="forecast-table">
+        <thead>
+          <tr>
+            <th>{% translate "Stanowisko" %}</th>
+            <th>{% translate "Ryzyko" %}</th>
+            <th>{% translate "Główny powód" %}</th>
+            {% for name in feature_names %}<th>{{ name }}</th>{% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in page %}
+            <tr{% if row.to_check %} class="is-to-check"{% endif %}>
+              <th scope="row">
+                <a href="{{ row.risk.desk.get_absolute_url }}">{{ row.risk.desk.code }}</a>
+                {% if row.risk.desk.zone %}<small>{{ row.risk.desk.zone }}</small>{% endif %}
+                {% if row.to_check %}<span class="badge badge-to-check">{% translate "do sprawdzenia" %}</span>{% endif %}
+              </th>
+              <td>{{ row.percent }}%</td>
+              <td>{{ row.reason }}</td>
+              {% for value in row.risk.values.values %}<td>{{ value }}</td>{% endfor %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% include "includes/pagination.html" %}
+    </section>
+
+    <section>
+      <h3>{% translate "Co model bierze pod uwagę" %}</h3>
+      <p>{% translate "Wagi znalezione przez algorytm ewolucyjny. Dodatnia waga podnosi ryzyko, ujemna je obniża." %}</p>
+      <ul class="weight-list">
+        {% for item in weights %}
+          <li class="{% if item.weight >= 0 %}is-positive{% else %}is-negative{% endif %}">
+            <span>{{ item.name }}</span>
+            <span class="weight-bar" style="--weight: {{ item.percent }}"></span>
+            <span>{% if item.weight >= 0 %}+{% endif %}{{ item.weight|floatformat:2 }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
+  <form method="post" action="{% url 'insights:faults_retrain' %}">
+    {% csrf_token %}
+    <button type="submit">{% translate "Wytrenuj model teraz" %}</button>
+  </form>
+{% endblock %}

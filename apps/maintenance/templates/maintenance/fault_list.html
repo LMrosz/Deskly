@@ -5,6 +5,7 @@
 
 {% block content %}
   <h2>{% translate "Otwarte zgłoszenia usterek" %}</h2>
+  <p><a href="{% url 'insights:faults' %}">{% translate "Prognoza usterek – które stanowiska sprawdzić zawczasu" %}</a></p>
   {% if reports %}
     <table>
       <thead>

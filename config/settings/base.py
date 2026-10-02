@@ -13,6 +13,8 @@ https://docs.djangoproject.com/en/4.2/ref/settings/
 import os
 from pathlib import Path
 
+from celery.schedules import crontab
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
@@ -246,6 +248,11 @@ CELERY_BEAT_SCHEDULE = {
     'probe-check-in-availability': {
         'task': 'apps.monitoring.tasks.probe_check_in_availability',
         'schedule': 60.0,
+    },
+    # Modele AI uczą się w nocy, gdy nikt nie rezerwuje (godzina w strefie TIME_ZONE).
+    'train-insight-models': {
+        'task': 'apps.insights.tasks.train_insight_models',
+        'schedule': crontab(hour=int(os.environ.get('DESKLY_INSIGHTS_TRAINING_HOUR', '3')), minute=0),
     },
 }
 

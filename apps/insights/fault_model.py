@@ -20,6 +20,7 @@ from django.utils.translation import gettext as _
 
 from apps.core import clock
 from apps.desks.models import Desk
+from apps.reservations.models import Reservation
 from apps.reports.kpi import working_days
 
 from .evolution import evolve
@@ -91,6 +92,11 @@ def train(today=None, seed=None):
     today = today or clock.today()
     horizon = settings.FAULT_HORIZON_DAYS
     start = today - datetime.timedelta(days=settings.FAULT_HISTORY_DAYS)
+    # Okno zaczyna się najwcześniej w dniu pierwszej rezerwacji – puste tygodnie
+    # sprzed uruchomienia systemu nauczyłyby model samych zer.
+    first = Reservation.objects.order_by("date").values_list("date", flat=True).first()
+    if first is not None:
+        start = max(start, first)
     desks = list(Desk.objects.order_by("pk"))
     days = working_days(
         start + datetime.timedelta(days=WARM_UP_DAYS), today - datetime.timedelta(days=horizon)

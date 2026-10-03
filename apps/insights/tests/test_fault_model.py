@@ -64,3 +64,16 @@ def test_forecast_ranks_operational_desks_with_reasons(office):
     assert all(0 < p < 1 for p in probabilities)
     assert all(risk.desk.is_operational for risk in risks)
     assert risks[0].reason in fault_model.FEATURES
+
+
+
+@pytest.mark.django_db
+def test_window_longer_than_history_starts_at_first_reservation(set_now, settings):
+    settings.FAULT_HISTORY_DAYS = 400
+    set_now(2026, 12, 2, 3, 0)
+    seed_demo(DemoConfig(desks=80, users=100, zones=2, history_days=150, upcoming_days=0))
+
+    model = train()
+
+    assert model.parameters["mean"][0] > 1  # średnia liczba użyć od naprawy z prawdziwych dni
+    assert model.metrics["lift"] > 1.3

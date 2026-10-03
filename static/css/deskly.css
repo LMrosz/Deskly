@@ -1443,3 +1443,52 @@ main figure.office-map svg {
 .layout-table th .badge {
   font-weight: 400;
 }
+
+/* Prognoza usterek */
+.forecast-table th small {
+  display: block;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.forecast-table tr.is-to-check th,
+.forecast-table tr.is-to-check td {
+  background: var(--warning-bg);
+}
+
+.badge-to-check {
+  margin-left: 0.35rem;
+  background: var(--warning-text);
+  color: var(--surface);
+}
+
+.weight-list {
+  display: grid;
+  grid-template-columns: max-content minmax(6rem, 18rem) max-content;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.weight-list li {
+  display: contents;
+}
+
+.weight-bar {
+  height: 0.6rem;
+  width: calc(var(--weight) * 1%);
+  min-width: 2px;
+  border-radius: 999px;
+  background: var(--danger);
+}
+
+.weight-list .is-negative .weight-bar {
+  background: var(--success-text);
+}
+
+.weight-list li > span:last-child {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}

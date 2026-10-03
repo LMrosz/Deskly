@@ -63,7 +63,17 @@ def test_forecast_ranks_operational_desks_with_reasons(office):
     assert probabilities == sorted(probabilities, reverse=True)
     assert all(0 < p < 1 for p in probabilities)
     assert all(risk.desk.is_operational for risk in risks)
-    assert risks[0].reason in fault_model.FEATURES
+    assert risks[0].reason.split(":")[0] in fault_model.FEATURES
+
+
+def test_reason_names_feature_and_direction():
+    from apps.insights.fault_model import _reason
+    from apps.insights.labels import FEATURE_REASONS
+
+    # niska wartość cechy z ujemną wagą podnosi ryzyko
+    assert _reason(np.array([0.5, -2.0, 0, 0]), np.array([0.1, 0.8, 0, 0])) == "uses_last_14_days:low"
+    assert _reason(np.array([1, 1, 1, 1]), np.array([-0.1, -0.2, 0, -0.3])) == "none"
+    assert all(f"{name}:{side}" in FEATURE_REASONS for name in fault_model.FEATURES for side in ("high", "low"))
 
 
 

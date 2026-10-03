@@ -157,7 +157,18 @@ class DeskRisk:
     desk: object
     probability: float
     values: dict  # surowe wartości cech
-    reason: str  # cecha, która najbardziej podniosła ryzyko
+    reason: str  # np. "faults_last_90_days:high" – cecha i kierunek, który najbardziej podniósł ryzyko
+
+
+NO_SIGNAL = "none"
+
+
+def _reason(z_row, contribution_row):
+    """Cecha o największym wkładzie w ryzyko i to, czy jej wartość jest wysoka, czy niska."""
+    strongest = int(np.argmax(contribution_row))
+    if contribution_row[strongest] <= 0:
+        return NO_SIGNAL
+    return f"{FEATURES[strongest]}:{'high' if z_row[strongest] > 0 else 'low'}"
 
 
 def forecast(today=None):
@@ -174,14 +185,15 @@ def forecast(today=None):
         return []
     history = load_history(desks, today - datetime.timedelta(days=settings.FAULT_HISTORY_DAYS), today)
     X = features_on(history, today)
-    contributions = (X - np.array(p["mean"])) / np.array(p["std"]) * np.array(p["weights"])
+    Z = (X - np.array(p["mean"])) / np.array(p["std"])
+    contributions = Z * np.array(p["weights"])
     probability = _sigmoid(p["scale"] * contributions.sum(axis=1) + p["bias"])
     risks = [
         DeskRisk(
             desk=desk,
             probability=float(probability[row]),
             values=dict(zip(FEATURES, X[row].astype(int).tolist())),
-            reason=FEATURES[int(np.argmax(contributions[row]))],
+            reason=_reason(Z[row], contributions[row]),
         )
         for row, desk in enumerate(desks)
     ]

@@ -13,6 +13,8 @@ https://docs.djangoproject.com/en/4.2/ref/settings/
 import os
 from pathlib import Path
 
+from celery.schedules import crontab
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
@@ -179,6 +181,15 @@ MAP_GRID_COLUMNS = int(os.environ.get('DESKLY_MAP_GRID_COLUMNS', '8'))
 
 SITE_NAME = os.environ.get('DESKLY_SITE_NAME', 'Deskly')
 
+# Analizy AI (apps.insights)
+# Prognoza usterek: na ile dni do przodu, z ilu dni historii się uczy i jaka
+# część stanowisk trafia na listę „do sprawdzenia”.
+FAULT_HORIZON_DAYS = int(os.environ.get('DESKLY_FAULT_HORIZON_DAYS', '7'))
+FAULT_HISTORY_DAYS = int(os.environ.get('DESKLY_FAULT_HISTORY_DAYS', '180'))
+FAULT_TOP_SHARE = float(os.environ.get('DESKLY_FAULT_TOP_SHARE', '0.1'))
+# Ziarno losowości treningu – ten sam stan bazy daje ten sam model.
+INSIGHTS_SEED = int(os.environ.get('DESKLY_INSIGHTS_SEED', '2026'))
+
 # Logowanie dwuetapowe obowiązkowe dla kont z rolą inną niż pracownik i dla
 # administratorów. Domyślnie wyłączone - każdy może je włączyć sam.
 REQUIRE_2FA_FOR_STAFF = os.environ.get('DESKLY_REQUIRE_2FA_FOR_STAFF', '0') == '1'
@@ -237,6 +248,11 @@ CELERY_BEAT_SCHEDULE = {
     'probe-check-in-availability': {
         'task': 'apps.monitoring.tasks.probe_check_in_availability',
         'schedule': 60.0,
+    },
+    # Modele AI uczą się w nocy, gdy nikt nie rezerwuje (godzina w strefie TIME_ZONE).
+    'train-insight-models': {
+        'task': 'apps.insights.tasks.train_insight_models',
+        'schedule': crontab(hour=int(os.environ.get('DESKLY_INSIGHTS_TRAINING_HOUR', '3')), minute=0),
     },
 }
 

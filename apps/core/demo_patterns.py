@@ -105,9 +105,9 @@ def assign_desks(rng, users, desks, habits, zones):
 # Zużycie biurek: część sprzętu jest stara i psuje się kilka razy częściej,
 # a każde użycie od ostatniej naprawy podnosi ryzyko awarii.
 WORN_SHARE = 0.15
-WORN_FRAGILITY = 4.0
+WORN_FRAGILITY = 5.0
 FAULT_BASE_HAZARD = 0.005  # szansa usterki sprawnego, nowego biurka w dzień roboczy
-USES_DOUBLING_HAZARD = 20  # po tylu użyciach od naprawy ryzyko jest dwa razy większe
+USES_DOUBLING_HAZARD = 10  # po tylu użyciach od naprawy ryzyko jest dwa razy większe
 
 
 def assign_fragility(rng, desks):

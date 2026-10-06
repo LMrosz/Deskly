@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 22:56+0100\n"
+"POT-Creation-Date: 2026-12-02 23:07+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -601,6 +601,51 @@ msgstr "Desk layout saved."
 msgid "Analizy AI"
 msgstr "AI insights"
 
+msgid "Za krótka historia, żeby uczyć model."
+msgstr "The history is too short to train the model."
+
+msgid "Za mało zgłoszeń usterek, żeby uczyć model."
+msgstr "Too few fault reports to train the model."
+
+msgid "użycia od naprawy"
+msgstr "uses since repair"
+
+msgid "użycia w 14 dni"
+msgstr "uses in 14 days"
+
+msgid "usterki w 90 dni"
+msgstr "faults in 90 days"
+
+msgid "dni od usterki"
+msgstr "days since fault"
+
+msgid "dużo użyć od ostatniej naprawy"
+msgstr "many uses since the last repair"
+
+msgid "niedawno naprawiane"
+msgstr "repaired recently"
+
+msgid "intensywne użycie w ostatnich dniach"
+msgstr "heavy use in recent days"
+
+msgid "mało używane w ostatnich dniach"
+msgstr "little use in recent days"
+
+msgid "psuło się w ostatnich miesiącach"
+msgstr "had faults in recent months"
+
+msgid "nie psuło się w ostatnich miesiącach"
+msgstr "no faults in recent months"
+
+msgid "dawno nie było przeglądu ani usterki"
+msgstr "no check or fault for a long time"
+
+msgid "niedawno miało usterkę"
+msgstr "had a fault recently"
+
+msgid "brak wyraźnych sygnałów"
+msgstr "no clear signals"
+
 msgid "ryzyko usterki"
 msgstr "fault risk"
 
@@ -627,6 +672,87 @@ msgstr "trained model"
 
 msgid "wytrenowane modele"
 msgstr "trained models"
+
+msgid "Prognoza usterek"
+msgstr "Fault forecast"
+
+#, python-format
+msgid ""
+"Stanowiska, które najprawdopodobniej zepsują się w ciągu %(days)s dni. "
+"Sprawdź je przy najbliższym obchodzie, zanim ktoś trafi na niedziałające "
+"biurko."
+msgstr ""
+"Desks most likely to break within %(days)s days. Check them on your next "
+"round, before someone sits down at a broken desk."
+
+msgid ""
+"Model nie jest jeszcze wytrenowany. Trening odbywa się co noc; możesz go też"
+" uruchomić teraz."
+msgstr ""
+"The model has not been trained yet. Training runs every night; you can also "
+"start it now."
+
+msgid "Jak trafne są prognozy"
+msgstr "How accurate the forecasts are"
+
+msgid ""
+"Model nie znalazł w historii wyraźnych wzorców – jego lista jest niewiele "
+"lepsza od losowej. Traktuj ją ostrożnie; z każdym tygodniem danych prognozy "
+"mogą się poprawić."
+msgstr ""
+"The model found no clear patterns in the history – its list is barely better"
+" than random. Treat it with care; forecasts may improve with every week of "
+"data."
+
+msgid "trafniej niż losowy wybór"
+msgstr "more accurate than a random pick"
+
+#, python-format
+msgid "stanowisk z listy %(k)s najbardziej zagrożonych zepsuło się"
+msgstr "of the %(k)s most at-risk desks on the list broke"
+
+msgid "zepsuło się spośród wszystkich"
+msgstr "of all desks broke"
+
+#, python-format
+msgid ""
+"Sprawdzone na ostatnich tygodniach historii, których model nie widział "
+"podczas nauki. Wytrenowano %(trained)s na %(samples)s przykładach."
+msgstr ""
+"Checked on the last weeks of history, which the model did not see while "
+"learning. Trained on %(trained)s with %(samples)s samples."
+
+msgid "Stanowiska wg ryzyka"
+msgstr "Desks by risk"
+
+msgid "Ryzyko"
+msgstr "Risk"
+
+msgid "Główny powód"
+msgstr "Main reason"
+
+msgid "do sprawdzenia"
+msgstr "to check"
+
+msgid "Co model bierze pod uwagę"
+msgstr "What the model takes into account"
+
+msgid ""
+"Wagi znalezione przez algorytm ewolucyjny. Dodatnia waga podnosi ryzyko, "
+"ujemna je obniża."
+msgstr ""
+"Weights found by the evolutionary algorithm. A positive weight raises the "
+"risk, a negative one lowers it."
+
+msgid "Wytrenuj model teraz"
+msgstr "Train the model now"
+
+#, python-format
+msgid "Nie udało się wytrenować modelu: %(reason)s"
+msgstr "Could not train the model: %(reason)s"
+
+msgid "Model prognozy usterek został wytrenowany na aktualnej historii."
+msgstr "The fault forecast model was trained on the current history."
 
 msgid "Usterki"
 msgstr "Faults"
@@ -689,6 +815,9 @@ msgstr "Nobody checked in on this day – nothing to clean."
 
 msgid "Otwarte zgłoszenia usterek"
 msgstr "Open fault reports"
+
+msgid "Prognoza usterek – które stanowiska sprawdzić zawczasu"
+msgstr "Fault forecast – which desks to check in advance"
 
 msgid "Zgłosił(a)"
 msgstr "Reported by"

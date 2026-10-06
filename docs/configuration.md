@@ -35,6 +35,11 @@ unikalności, wyzwalacze) działa w pełni tylko na nim.
 | `DESKLY_DESKS_PAGE_SIZE` | `20` | stanowisk na stronę listy |
 | `DESKLY_QR_PRINT_PAGE_SIZE` | `12` | kodów QR na jeden arkusz do druku |
 | `DESKLY_USERS_PAGE_SIZE` | `25` | kont na stronę listy użytkowników |
+| `DESKLY_FAULT_HORIZON_DAYS` | `7` | na ile dni do przodu prognozujemy usterki |
+| `DESKLY_FAULT_HISTORY_DAYS` | `180` | z ilu ostatnich dni uczy się model usterek |
+| `DESKLY_FAULT_TOP_SHARE` | `0.1` | jaka część stanowisk trafia na listę „do sprawdzenia” |
+| `DESKLY_INSIGHTS_SEED` | `2026` | ziarno losowości treningu – ta sama baza daje ten sam model |
+| `DESKLY_INSIGHTS_TRAINING_HOUR` | `3` | godzina nocnego treningu modeli |
 | `DESKLY_MAP_GRID_COLUMNS` | `8` | szerokość automatycznej siatki na planie biura (stanowiska bez współrzędnych) |
 | `DESKLY_REQUIRE_2FA_FOR_STAFF` | `0` | `1` wymusza logowanie dwuetapowe na administratorach i wszystkich rolach poza pracownikiem |
 

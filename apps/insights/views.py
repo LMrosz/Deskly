@@ -12,6 +12,10 @@ from .labels import FEATURE_NAMES, FEATURE_REASONS
 from .models import TrainedModel, load_model
 
 
+# Poniżej tego model niewiele lepszy od losowania – mówimy o tym wprost.
+WEAK_LIFT = 1.2
+
+
 @office_manager_required
 def fault_forecast(request):
     """Lista stanowisk do sprawdzenia, zanim się zepsują."""
@@ -45,6 +49,7 @@ def fault_forecast(request):
             "feature_names": FEATURE_NAMES.values(),
             "weights": weights,
             "metrics": model.metrics if model else {},
+            "weak": bool(model) and (model.metrics.get("lift") or 0) < WEAK_LIFT,
         },
     )
 

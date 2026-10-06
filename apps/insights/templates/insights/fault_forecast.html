@@ -12,6 +12,9 @@
   {% else %}
     <section class="forecast-quality">
       <h3>{% translate "Jak trafne są prognozy" %}</h3>
+      {% if weak %}
+        <p class="notice">{% translate "Model nie znalazł w historii wyraźnych wzorców – jego lista jest niewiele lepsza od losowej. Traktuj ją ostrożnie; z każdym tygodniem danych prognozy mogą się poprawić." %}</p>
+      {% endif %}
       <ul class="stats">
         <li class="stat"><strong>{{ metrics.lift|default:"—" }}×</strong> {% translate "trafniej niż losowy wybór" %}</li>
         <li class="stat"><strong>{% widthratio metrics.precision_at_k 1 100 %}%</strong> {% blocktranslate with k=metrics.k %}stanowisk z listy {{ k }} najbardziej zagrożonych zepsuło się{% endblocktranslate %}</li>

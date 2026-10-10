@@ -25,6 +25,25 @@ class TrainedModel(models.Model):
         return self.get_kind_display()
 
 
+class EmployeeProfile(models.Model):
+    """Profil zachowań rezerwacyjnych jednej osoby – przeliczany co noc."""
+
+    user = models.OneToOneField(
+        "accounts.User", on_delete=models.CASCADE, related_name="insight_profile"
+    )
+    segment = models.CharField(_("grupa"), max_length=30)
+    features = models.JSONField(_("cechy"), default=dict)
+    no_show_risk = models.FloatField(_("ryzyko nieobecności"), null=True, blank=True)
+    computed_at = models.DateTimeField(_("przeliczono"))
+
+    class Meta:
+        verbose_name = _("profil pracownika")
+        verbose_name_plural = _("profile pracowników")
+
+    def __str__(self):
+        return f"{self.user} – {self.segment}"
+
+
 def save_model(kind, parameters, metrics, samples, trained_at):
     obj, _created = TrainedModel.objects.update_or_create(
         kind=kind,

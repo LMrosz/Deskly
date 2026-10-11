@@ -18,6 +18,7 @@ from django.utils.translation import gettext as _
 from apps.core import clock
 from apps.reservations.models import Reservation
 
+from .exceptions import NotEnoughData
 from .mlp import MLP, auc
 from .models import TrainedModel, load_model, save_model
 from .profiling_features import FINISHED, profiled_users, team_days_by_user
@@ -41,10 +42,6 @@ WASTED = (Reservation.Status.RELEASED, Reservation.Status.CANCELLED_LATE)
 PRIOR_WEIGHT = 5
 MIN_EXAMPLES = 200
 MIN_WASTED = 20
-
-
-class NotEnoughData(Exception):
-    pass
 
 
 class History:
@@ -130,6 +127,9 @@ def window(today):
 
 
 def train(today=None, seed=None):
+    if not settings.PROFILING_ENABLED:
+        TrainedModel.objects.filter(kind=TrainedModel.Kind.NO_SHOW).delete()
+        raise NotEnoughData(_("Profilowanie jest wyłączone w tej instalacji."))
     today = today or clock.today()
     start, end = window(today)
     X, y, days, _history = build_examples(profiled_users(), start, end)

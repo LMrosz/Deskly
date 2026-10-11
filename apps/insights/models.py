@@ -10,6 +10,7 @@ class TrainedModel(models.Model):
     class Kind(models.TextChoices):
         FAULT_RISK = "fault_risk", _("ryzyko usterki")
         NO_SHOW = "no_show", _("ryzyko nieobecności")
+        SEGMENTS = "segments", _("grupy pracowników")
 
     kind = models.CharField(_("model"), max_length=20, choices=Kind.choices, unique=True)
     parameters = models.JSONField(_("parametry"), default=dict)

@@ -1,4 +1,5 @@
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.conf import settings
 from django.shortcuts import redirect, render
@@ -6,10 +7,12 @@ from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from apps.accounts.decorators import office_manager_required
+from apps.core import clock
 
 from . import fault_model
-from .labels import FEATURE_NAMES, FEATURE_REASONS
-from .models import TrainedModel, load_model
+from .labels import FEATURE_NAMES, FEATURE_REASONS, PROFILE_FEATURE_NAMES, format_feature
+from .models import EmployeeProfile, TrainedModel, load_model
+from .segments import SEGMENTS
 
 
 # Poniżej tego model niewiele lepszy od losowania – mówimy o tym wprost.
@@ -64,3 +67,62 @@ def retrain_fault_model(request):
     else:
         messages.success(request, _("Model prognozy usterek został wytrenowany na aktualnej historii."))
     return redirect("insights:faults")
+
+
+def _profile_rows(profile, segments_model):
+    office = dict(zip(segments_model.parameters["features"], segments_model.parameters["mean"])) if segments_model else {}
+    return [
+        {
+            "name": PROFILE_FEATURE_NAMES[name],
+            "mine": format_feature(name, value),
+            "office": format_feature(name, office.get(name)),
+        }
+        for name, value in profile.features.items()
+    ]
+
+
+@login_required
+def my_profile(request):
+    """Własny profil pracownika z klauzulą informacyjną i prawem sprzeciwu (ADR 0005)."""
+    user = request.user
+    profile = EmployeeProfile.objects.filter(user=user).first()
+    segments_model = load_model(TrainedModel.Kind.SEGMENTS)
+    no_show = load_model(TrainedModel.Kind.NO_SHOW)
+    return render(
+        request,
+        "insights/my_profile.html",
+        {
+            "enabled": settings.PROFILING_ENABLED,
+            "profile": profile,
+            "segment": SEGMENTS.get(profile.segment) if profile else None,
+            "rows": _profile_rows(profile, segments_model) if profile else [],
+            "risk_percent": round(profile.no_show_risk * 100) if profile and profile.no_show_risk is not None else None,
+            "office_percent": round(no_show.parameters["base_rate"] * 100) if no_show else None,
+            "history_days": settings.PROFILING_HISTORY_DAYS,
+            "min_group": settings.PROFILING_MIN_GROUP,
+            "controller": settings.DATA_CONTROLLER,
+            "contact": settings.PRIVACY_CONTACT,
+        },
+    )
+
+
+@require_POST
+@login_required
+def object_to_profiling(request):
+    """Art. 21 RODO: sprzeciw działa od razu – profil znika, dane wypadają z nauki."""
+    user = request.user
+    user.profiling_objected_at = clock.now()
+    user.save(update_fields=["profiling_objected_at"])
+    EmployeeProfile.objects.filter(user=user).delete()
+    messages.success(request, _("Przyjęliśmy sprzeciw. Twój profil został usunięty i nie będzie tworzony."))
+    return redirect("insights:me")
+
+
+@require_POST
+@login_required
+def withdraw_objection(request):
+    user = request.user
+    user.profiling_objected_at = None
+    user.save(update_fields=["profiling_objected_at"])
+    messages.success(request, _("Sprzeciw wycofany. Profil powstanie przy najbliższym nocnym przeliczeniu."))
+    return redirect("insights:me")

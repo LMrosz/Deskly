@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Profil AI" %} – {{ site_name }}{% endblock %}
+
+{% block content %}
+  <h2>{% translate "Profil AI" %}</h2>
+  {% include "accounts/includes/account_tabs.html" %}
+
+  {% if not enabled %}
+    <p>{% translate "Profilowanie jest wyłączone w tej organizacji – nie tworzymy żadnych profili." %}</p>
+  {% elif user.objects_to_profiling %}
+    <section>
+      <h3>{% translate "Nie tworzymy Twojego profilu" %}</h3>
+      <p>{% blocktranslate with day=user.profiling_objected_at|date:"d.m.Y" %}Wniesiono sprzeciw wobec profilowania {{ day }}. Twoje rezerwacje nie są używane ani do tworzenia profilu, ani do uczenia modeli.{% endblocktranslate %}</p>
+      <form method="post" action="{% url 'insights:withdraw_objection' %}">
+        {% csrf_token %}
+        <button type="submit">{% translate "Wycofaj sprzeciw" %}</button>
+      </form>
+    </section>
+  {% elif profile %}
+    <section class="profile-card">
+      <h3>{{ segment.name }}</h3>
+      <p>{{ segment.description }}</p>
+      {% if risk_percent is not None %}
+        <p class="profile-risk">{% blocktranslate with risk=risk_percent office=office_percent %}Szansa, że Twoja typowa rezerwacja przepadnie: <strong>{{ risk }}%</strong> (średnio w biurze {{ office }}%).{% endblocktranslate %}</p>
+        <p class="map-hint">{% translate "Rezerwacja przepada, gdy stanowisko zostaje zwolnione bez potwierdzenia obecności albo odwołane po terminie. Odwołując niepotrzebne rezerwacje wcześniej, zwalniasz miejsce dla innych." %}</p>
+      {% endif %}
+      <table>
+        <thead><tr><th></th><th>{% translate "Ty" %}</th><th>{% translate "Średnio w biurze" %}</th></tr></thead>
+        <tbody>
+          {% for row in rows %}
+            <tr><th scope="row">{{ row.name }}</th><td>{{ row.mine }}</td><td>{{ row.office }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <p class="map-hint">{% blocktranslate with day=profile.computed_at|date:"d.m.Y H:i" days=history_days %}Przeliczono {{ day }} z rezerwacji z ostatnich {{ days }} dni.{% endblocktranslate %}</p>
+    </section>
+  {% else %}
+    <p>{% blocktranslate with days=history_days %}Twój profil jeszcze nie powstał – potrzeba co najmniej kilku zakończonych rezerwacji z ostatnich {{ days }} dni. Profile są przeliczane co noc.{% endblocktranslate %}</p>
+  {% endif %}
+
+  <section class="privacy-notice">
+    <h3>{% translate "Informacja o przetwarzaniu danych (RODO)" %}</h3>
+    <dl>
+      <dt>{% translate "Administrator danych" %}</dt>
+      <dd>{% if controller %}{{ controller }}{% else %}{% translate "Twój pracodawca – organizacja, która udostępnia Ci ten system." %}{% endif %}{% if contact %}<br>{% translate "Kontakt w sprawie danych:" %} {{ contact }}{% endif %}</dd>
+      <dt>{% translate "Cel" %}</dt>
+      <dd>{% translate "Planowanie wykorzystania biura (ile stanowisk będzie naprawdę zajętych) oraz informacja zwrotna dla Ciebie o Twoich nawykach rezerwacyjnych." %}</dd>
+      <dt>{% translate "Podstawa prawna" %}</dt>
+      <dd>{% translate "Prawnie uzasadniony interes administratora – organizacja pracy biura (art. 6 ust. 1 lit. f RODO)." %}</dd>
+      <dt>{% translate "Jakie dane" %}</dt>
+      <dd>{% blocktranslate with days=history_days %}Wyłącznie Twoje rezerwacje z ostatnich {{ days }} dni: dni i godziny, wyprzedzenie, czy rezerwacja została wykorzystana lub odwołana, strefa stanowiska i udział w dniach zespołowych.{% endblocktranslate %}</dd>
+      <dt>{% translate "Kto widzi profil" %}</dt>
+      <dd>{% blocktranslate with min=min_group %}Tylko Ty. Zarządca biura i zarząd widzą wyłącznie zestawienia zbiorcze grup liczących co najmniej {{ min }} osób – bez imion i nazwisk.{% endblocktranslate %}</dd>
+      <dt>{% translate "Decyzje" %}</dt>
+      <dd>{% translate "Profil nie wpływa na możliwość rezerwowania, kolejność ani ocenę Twojej pracy – nie podejmujemy na jego podstawie żadnych decyzji wobec Ciebie (art. 22 RODO)." %}</dd>
+      <dt>{% translate "Jak długo" %}</dt>
+      <dd>{% translate "Profil jest przeliczany co noc (poprzednia wersja jest nadpisywana) i usuwany po wniesieniu sprzeciwu albo wyłączeniu konta." %}</dd>
+      <dt>{% translate "Twoje prawa" %}</dt>
+      <dd>{% translate "Dostęp do danych (ta strona), ich sprostowanie, usunięcie, ograniczenie przetwarzania, sprzeciw wobec profilowania (przycisk poniżej) oraz skarga do Prezesa Urzędu Ochrony Danych Osobowych." %}</dd>
+    </dl>
+    {% if enabled and not user.objects_to_profiling %}
+      <form method="post" action="{% url 'insights:object' %}" data-confirm="object-to-profiling">
+        {% csrf_token %}
+        <button type="submit">{% translate "Wnoszę sprzeciw wobec profilowania" %}</button>
+      </form>
+    {% endif %}
+  </section>
+{% endblock %}

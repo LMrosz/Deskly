@@ -452,3 +452,8 @@ Deskly.ready(function () {
     }
   });
 });
+
+Deskly.confirmations["object-to-profiling"] = {
+  pl: "Wnieść sprzeciw? Twój profil zostanie od razu usunięty, a Twoje rezerwacje przestaną być używane do analiz. Sprzeciw możesz później wycofać.",
+  en: "Object to profiling? Your profile will be deleted right away and your reservations will no longer be used for analysis. You can withdraw the objection later."
+};

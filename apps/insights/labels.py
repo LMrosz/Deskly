@@ -20,3 +20,27 @@ FEATURE_REASONS = {
     "days_since_fault:low": _("niedawno miało usterkę"),
     "none": _("brak wyraźnych sygnałów"),
 }
+
+
+PROFILE_FEATURE_NAMES = {
+    "bookings_per_week": _("rezerwacji tygodniowo"),
+    "no_show_rate": _("rezerwacje przepadłe bez obecności"),
+    "late_cancel_rate": _("odwołania po terminie"),
+    "lead_days": _("rezerwacja z wyprzedzeniem (dni)"),
+    "monday_friday_share": _("rezerwacje na poniedziałek i piątek"),
+    "arrival_hour": _("zwykła godzina przyjścia"),
+    "zone_loyalty": _("rezerwacje w ulubionej strefie"),
+    "team_day_share": _("rezerwacje w dni zespołowe"),
+}
+PERCENT_FEATURES = {"no_show_rate", "late_cancel_rate", "monday_friday_share", "zone_loyalty", "team_day_share"}
+
+
+def format_feature(name, value):
+    if value is None:
+        return "—"
+    if name in PERCENT_FEATURES:
+        return f"{round(value * 100)}%"
+    if name == "arrival_hour":
+        hours, minutes = int(value), int(round((value % 1) * 60)) % 60
+        return f"{hours}:{minutes:02d}"
+    return f"{value:.1f}".replace(".", ",")

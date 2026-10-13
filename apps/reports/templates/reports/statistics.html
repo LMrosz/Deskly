@@ -5,6 +5,7 @@
 
 {% block content %}
   <h2>{% translate "Statystyki biura" %}</h2>
+  <p><a href="{% url 'insights:segments' %}">{% translate "Grupy pracowników i prognoza przepadłych rezerwacji (AI)" %}</a></p>
   <form method="get">
     {{ form.as_p }}
     <button type="submit">{% translate "Pokaż" %}</button>

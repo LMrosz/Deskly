@@ -1,3 +1,5 @@
+import datetime
+
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
@@ -6,10 +8,11 @@ from django.shortcuts import redirect, render
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
-from apps.accounts.decorators import office_manager_required
+from apps.accounts.decorators import office_manager_required, statistics_required
+from apps.reports.kpi import working_days
 from apps.core import clock
 
-from . import fault_model
+from . import fault_model, no_show_model
 from .labels import FEATURE_NAMES, FEATURE_REASONS, PROFILE_FEATURE_NAMES, format_feature
 from .models import EmployeeProfile, TrainedModel, load_model
 from .segments import SEGMENTS
@@ -126,3 +129,43 @@ def withdraw_objection(request):
     user.save(update_fields=["profiling_objected_at"])
     messages.success(request, _("Sprzeciw wycofany. Profil powstanie przy najbliższym nocnym przeliczeniu."))
     return redirect("insights:me")
+
+
+@statistics_required
+def segments(request):
+    """Zestawienie zbiorcze dla planowania – bez nazwisk, małe grupy ukryte (ADR 0005)."""
+    model = load_model(TrainedModel.Kind.SEGMENTS) if settings.PROFILING_ENABLED else None
+    groups = []
+    if model:
+        for key, group in sorted(model.metrics.items(), key=lambda item: -item[1]["count"]):
+            visible = group["count"] >= settings.PROFILING_MIN_GROUP
+            groups.append(
+                {
+                    "segment": SEGMENTS[key],
+                    "count": group["count"] if visible else None,
+                    "features": [
+                        (PROFILE_FEATURE_NAMES[name], format_feature(name, value))
+                        for name, value in group["mean"].items()
+                    ] if visible else [],
+                }
+            )
+    today = clock.today()
+    upcoming = working_days(today + datetime.timedelta(days=1), today + datetime.timedelta(days=7))
+    forecast = no_show_model.expected_wasted(upcoming) if settings.PROFILING_ENABLED else None
+    no_show = load_model(TrainedModel.Kind.NO_SHOW)
+    return render(
+        request,
+        "insights/segments.html",
+        {
+            "enabled": settings.PROFILING_ENABLED,
+            "model": model,
+            "groups": groups,
+            "min_group": settings.PROFILING_MIN_GROUP,
+            "forecast": [
+                {"day": day, "reservations": count, "expected": round(expected),
+                 "percent": round(expected / count * 100) if count else 0}
+                for day, count, expected in forecast or []
+            ],
+            "no_show": no_show,
+        },
+    )

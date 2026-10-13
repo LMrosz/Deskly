@@ -191,3 +191,26 @@ class Predictor:
 def predictor(today=None):
     model = load_model(TrainedModel.Kind.NO_SHOW)
     return Predictor(model, today) if model else None
+
+
+def expected_wasted(days, today=None):
+    """Dla każdego dnia: (dzień, aktywne rezerwacje, spodziewana liczba przepadłych).
+    Osoby bez profilowania (sprzeciw) liczymy średnią biura – bez prognozy indywidualnej."""
+    current = predictor(today)
+    if current is None:
+        return None
+    profiled = set(current.users.values_list("pk", flat=True))
+    rows = Reservation.objects.filter(date__in=days, status=Reservation.Status.ACTIVE).values_list(
+        "user_id", "date", "created_at", "arrival_time"
+    )
+    known, counts, unknown = [], defaultdict(int), defaultdict(int)
+    for user_id, day, created_at, arrival in rows:
+        counts[day] += 1
+        if user_id in profiled:
+            known.append((user_id, day, (day - clock.localtime(created_at).date()).days, arrival))
+        else:
+            unknown[day] += 1
+    expected = defaultdict(float)
+    for (_user, day, _lead, _arrival), probability in zip(known, current.probabilities(known)):
+        expected[day] += probability
+    return [(day, counts[day], expected[day] + unknown[day] * current.base_rate) for day in days]

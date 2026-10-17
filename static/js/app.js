@@ -277,11 +277,12 @@ Deskly.ready(function () {
   });
 });
 
-/* Statystyki: w każdej kolumnie z paskami wyróżnia najwyższą wartość. */
+/* Statystyki: w każdej kolumnie z paskami wyróżnia najwyższą wartość.
+   Tabele, w których wiersze to różne miary, mają klasę no-peak. */
 Deskly.ready(function () {
   "use strict";
 
-  document.querySelectorAll("main table").forEach(function (table) {
+  document.querySelectorAll("main table:not(.no-peak)").forEach(function (table) {
     var columns = {};
     table.querySelectorAll("td.has-bar").forEach(function (cell) {
       (columns[cell.cellIndex] = columns[cell.cellIndex] || []).push(cell);

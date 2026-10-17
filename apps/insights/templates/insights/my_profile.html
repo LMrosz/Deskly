@@ -26,7 +26,7 @@
         <p class="profile-risk">{% blocktranslate with risk=risk_percent office=office_percent %}Szansa, że Twoja typowa rezerwacja przepadnie: <strong>{{ risk }}%</strong> (średnio w biurze {{ office }}%).{% endblocktranslate %}</p>
         <p class="map-hint">{% translate "Rezerwacja przepada, gdy stanowisko zostaje zwolnione bez potwierdzenia obecności albo odwołane po terminie. Odwołując niepotrzebne rezerwacje wcześniej, zwalniasz miejsce dla innych." %}</p>
       {% endif %}
-      <table>
+      <table class="profile-table no-peak">
         <thead><tr><th></th><th>{% translate "Ty" %}</th><th>{% translate "Średnio w biurze" %}</th></tr></thead>
         <tbody>
           {% for row in rows %}

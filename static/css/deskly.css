@@ -1563,3 +1563,11 @@ main figure.office-map svg {
     grid-template-columns: 1fr;
   }
 }
+
+.profile-table tbody th {
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: inherit;
+  font-weight: 500;
+  color: var(--text);
+}

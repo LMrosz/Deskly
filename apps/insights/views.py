@@ -15,6 +15,7 @@ from apps.core import clock
 from . import fault_model, no_show_model
 from .labels import FEATURE_NAMES, FEATURE_REASONS, PROFILE_FEATURE_NAMES, format_feature
 from .models import EmployeeProfile, TrainedModel, load_model
+from .profiling_features import PROFILE_FEATURES
 from .segments import SEGMENTS
 
 
@@ -72,6 +73,11 @@ def retrain_fault_model(request):
     return redirect("insights:faults")
 
 
+def _in_order(values):
+    """Cechy w stałej kolejności – jsonb w Postgresie nie zachowuje kolejności kluczy."""
+    return [(name, values[name]) for name in PROFILE_FEATURES if name in values]
+
+
 def _profile_rows(profile, segments_model):
     office = dict(zip(segments_model.parameters["features"], segments_model.parameters["mean"])) if segments_model else {}
     return [
@@ -80,7 +86,7 @@ def _profile_rows(profile, segments_model):
             "mine": format_feature(name, value),
             "office": format_feature(name, office.get(name)),
         }
-        for name, value in profile.features.items()
+        for name, value in _in_order(profile.features)
     ]
 
 
@@ -145,7 +151,7 @@ def segments(request):
                     "count": group["count"] if visible else None,
                     "features": [
                         (PROFILE_FEATURE_NAMES[name], format_feature(name, value))
-                        for name, value in group["mean"].items()
+                        for name, value in _in_order(group["mean"])
                     ] if visible else [],
                 }
             )

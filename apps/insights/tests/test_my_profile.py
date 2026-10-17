@@ -76,3 +76,15 @@ def test_disabled_profiling_offers_no_objection(employee_client, settings):
 
 def test_objecting_requires_post(employee_client):
     assert employee_client.get(reverse("insights:object")).status_code == 405
+
+
+
+def test_features_follow_fixed_order(employee_client, employee):
+    EmployeeProfile.objects.create(
+        user=employee, segment="regular", computed_at=NOW,
+        features={"team_day_share": 0.1, "bookings_per_week": 2.0, "arrival_hour": 9.0},
+    )
+
+    rows = employee_client.get(reverse("insights:me")).context["rows"]
+
+    assert [row["mine"] for row in rows] == ["2,0", "9:00", "10%"]

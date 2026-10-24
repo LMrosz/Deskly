@@ -35,7 +35,7 @@ unikalności, wyzwalacze) działa w pełni tylko na nim.
 | `DESKLY_DESKS_PAGE_SIZE` | `20` | stanowisk na stronę listy |
 | `DESKLY_QR_PRINT_PAGE_SIZE` | `12` | kodów QR na jeden arkusz do druku |
 | `DESKLY_USERS_PAGE_SIZE` | `25` | kont na stronę listy użytkowników |
-| `DESKLY_FAULT_HORIZON_DAYS` | `7` | na ile dni do przodu prognozujemy usterki |
+| `DESKLY_FAULT_HORIZON_DAYS` | `14` | na ile dni do przodu prognozujemy usterki |
 | `DESKLY_FAULT_HISTORY_DAYS` | `180` | z ilu ostatnich dni uczy się model usterek |
 | `DESKLY_FAULT_TOP_SHARE` | `0.1` | jaka część stanowisk trafia na listę „do sprawdzenia” |
 | `DESKLY_PROFILING_ENABLED` | `1` | `0` wyłącza profilowanie pracowników i usuwa istniejące profile |

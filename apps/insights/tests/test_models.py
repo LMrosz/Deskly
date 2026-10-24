@@ -21,3 +21,16 @@ def test_saving_again_replaces_previous_version():
 @pytest.mark.django_db
 def test_missing_model_is_none():
     assert load_model(TrainedModel.Kind.NO_SHOW) is None
+
+
+
+@pytest.mark.django_db
+def test_profile_is_removed_with_its_user(employee):
+    from apps.insights.models import EmployeeProfile
+
+    EmployeeProfile.objects.create(user=employee, segment="regular", computed_at=AT)
+    assert not employee.objects_to_profiling
+
+    employee.delete()
+
+    assert not EmployeeProfile.objects.exists()

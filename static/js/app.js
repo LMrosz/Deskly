@@ -277,11 +277,12 @@ Deskly.ready(function () {
   });
 });
 
-/* Statystyki: w każdej kolumnie z paskami wyróżnia najwyższą wartość. */
+/* Statystyki: w każdej kolumnie z paskami wyróżnia najwyższą wartość.
+   Tabele, w których wiersze to różne miary, mają klasę no-peak. */
 Deskly.ready(function () {
   "use strict";
 
-  document.querySelectorAll("main table").forEach(function (table) {
+  document.querySelectorAll("main table:not(.no-peak)").forEach(function (table) {
     var columns = {};
     table.querySelectorAll("td.has-bar").forEach(function (cell) {
       (columns[cell.cellIndex] = columns[cell.cellIndex] || []).push(cell);
@@ -452,3 +453,8 @@ Deskly.ready(function () {
     }
   });
 });
+
+Deskly.confirmations["object-to-profiling"] = {
+  pl: "Wnieść sprzeciw? Twój profil zostanie od razu usunięty, a Twoje rezerwacje przestaną być używane do analiz. Sprzeciw możesz później wycofać.",
+  en: "Object to profiling? Your profile will be deleted right away and your reservations will no longer be used for analysis. You can withdraw the objection later."
+};

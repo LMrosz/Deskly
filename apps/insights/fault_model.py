@@ -24,6 +24,7 @@ from apps.reservations.models import Reservation
 from apps.reports.kpi import working_days
 
 from .evolution import evolve
+from .exceptions import NotEnoughData
 from .fault_features import FEATURES, features_on, labels_after, load_history
 from .models import TrainedModel, load_model, save_model
 
@@ -32,10 +33,6 @@ WARM_UP_DAYS = 21
 TEST_SHARE = 0.3
 MIN_POSITIVES = 5
 WEIGHT_PENALTY = 0.001
-
-
-class NotEnoughData(Exception):
-    pass
 
 
 @dataclass

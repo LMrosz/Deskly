@@ -39,6 +39,15 @@ class User(AbstractUser):
         help_text=_("Podpowiadana przy rezerwacji stanowiska."),
     )
 
+    # Sprzeciw wobec profilowania (art. 21 RODO): data jego wniesienia, pusto = brak.
+    profiling_objected_at = models.DateTimeField(
+        _("sprzeciw wobec profilowania"), null=True, blank=True
+    )
+
+    @property
+    def objects_to_profiling(self):
+        return self.profiling_objected_at is not None
+
     class Meta:
         verbose_name = _("użytkownik")
         verbose_name_plural = _("użytkownicy")

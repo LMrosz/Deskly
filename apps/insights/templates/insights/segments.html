@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Grupy pracowników" %} – {{ site_name }}{% endblock %}
+
+{% block content %}
+  <h2>{% translate "Grupy pracowników" %}</h2>
+  <p>{% blocktranslate with min=min_group %}Zestawienie zbiorcze do planowania biura. Nie pokazuje nazwisk, a grupy mniejsze niż {{ min }} osób są ukryte. Każdy pracownik widzi swój profil w koncie i może wnieść sprzeciw.{% endblocktranslate %}</p>
+
+  {% if not enabled %}
+    <p>{% translate "Profilowanie jest wyłączone w tej instalacji." %}</p>
+  {% else %}
+    <section>
+      <h3>{% translate "Ile rezerwacji przepadnie" %}</h3>
+      {% if forecast %}
+        <p>{% translate "Prognoza sieci neuronowej dla aktywnych rezerwacji – ile stanowisk prawdopodobnie zostanie puste mimo rezerwacji." %}</p>
+        <table>
+          <thead><tr><th>{% translate "Dzień" %}</th><th>{% translate "Rezerwacje" %}</th><th>{% translate "Przepadnie (ok.)" %}</th></tr></thead>
+          <tbody>
+            {% for row in forecast %}
+              <tr><th scope="row">{{ row.day|date:"l, d.m" }}</th><td>{{ row.reservations }}</td><td>{{ row.percent }}% – {{ row.expected }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% if no_show.metrics.auc %}
+          <p class="map-hint">{% blocktranslate with auc=no_show.metrics.auc|floatformat:2 baseline=no_show.metrics.auc_baseline|floatformat:2 %}Jakość na dniach, których sieć nie widziała: AUC {{ auc }} (prosta reguła „dotychczasowy odsetek przepadłych” – {{ baseline }}; 0,5 to zgadywanie).{% endblocktranslate %}</p>
+        {% endif %}
+      {% else %}
+        <p>{% translate "Sieć nie jest jeszcze wytrenowana – trening odbywa się co noc." %}</p>
+      {% endif %}
+    </section>
+
+    <section>
+      <h3>{% translate "Grupy wg nawyków" %}</h3>
+      {% if groups %}
+        <ul class="segment-list">
+          {% for group in groups %}
+            <li class="segment-card">
+              <h4>{{ group.segment.name }}</h4>
+              {% if group.count %}
+                <p class="segment-count">{% blocktranslate count counter=group.count %}{{ counter }} osoba{% plural %}{{ counter }} osób{% endblocktranslate %}</p>
+                <p>{{ group.segment.description }}</p>
+                <dl>
+                  {% for name, value in group.features %}<dt>{{ name }}</dt><dd>{{ value }}</dd>{% endfor %}
+                </dl>
+              {% else %}
+                <p class="segment-count">{% blocktranslate with min=min_group %}mniej niż {{ min }} osób – ukryte{% endblocktranslate %}</p>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+        <p class="map-hint">{% blocktranslate with day=model.trained_at|date:"d.m.Y H:i" count=model.samples %}Grupy wyznaczył algorytm k-średnich {{ day }} na podstawie {{ count }} profili.{% endblocktranslate %}</p>
+      {% else %}
+        <p>{% translate "Grupy jeszcze nie powstały – są przeliczane co noc." %}</p>
+      {% endif %}
+    </section>
+  {% endif %}
+{% endblock %}

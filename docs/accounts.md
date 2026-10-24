@@ -33,6 +33,7 @@ Kliknięcie własnego imienia w menu otwiera `/accounts/profile/` z zakładkami:
 | Ustawienia | `profile/settings/` | język, motyw, przypomnienia e-mail, zwykła godzina przyjścia |
 | Hasło | `profile/password/` | zmiana hasła; sesja zostaje zachowana |
 | Bezpieczeństwo | `profile/security/` | logowanie dwuetapowe i kody zapasowe |
+| Profil AI | `/insights/me/` | własny profil nawyków, klauzula RODO, sprzeciw – zob. [Analizy AI](insights.md) |
 
 Ustawienia zapisują się na koncie (`language`, `email_reminders`,
 `preferred_arrival_time`), a język i motyw dodatkowo w ciasteczkach, żeby od razu

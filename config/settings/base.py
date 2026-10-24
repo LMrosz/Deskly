@@ -187,6 +187,13 @@ SITE_NAME = os.environ.get('DESKLY_SITE_NAME', 'Deskly')
 FAULT_HORIZON_DAYS = int(os.environ.get('DESKLY_FAULT_HORIZON_DAYS', '7'))
 FAULT_HISTORY_DAYS = int(os.environ.get('DESKLY_FAULT_HISTORY_DAYS', '180'))
 FAULT_TOP_SHARE = float(os.environ.get('DESKLY_FAULT_TOP_SHARE', '0.1'))
+# Profilowanie pracowników (RODO: zob. docs/adr/0005).
+PROFILING_ENABLED = os.environ.get('DESKLY_PROFILING_ENABLED', '1') == '1'
+PROFILING_HISTORY_DAYS = int(os.environ.get('DESKLY_PROFILING_HISTORY_DAYS', '90'))
+# Grupy mniejsze niż tyle osób są ukryte w zestawieniach zbiorczych.
+PROFILING_MIN_GROUP = int(os.environ.get('DESKLY_PROFILING_MIN_GROUP', '5'))
+DATA_CONTROLLER = os.environ.get('DESKLY_DATA_CONTROLLER', '')
+PRIVACY_CONTACT = os.environ.get('DESKLY_PRIVACY_CONTACT', '')
 # Ziarno losowości treningu – ten sam stan bazy daje ten sam model.
 INSIGHTS_SEED = int(os.environ.get('DESKLY_INSIGHTS_SEED', '2026'))
 

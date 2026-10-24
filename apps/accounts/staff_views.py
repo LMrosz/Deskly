@@ -9,6 +9,7 @@ from django.utils.translation import gettext as _
 from django.utils.translation import ngettext
 from django.views.decorators.http import require_POST
 
+from apps.insights.models import EmployeeProfile
 from apps.reservations.services import cancel_for_deactivated_user
 
 from . import two_factor
@@ -75,6 +76,8 @@ def user_set_active(request, pk):
         messages.success(request, _("Konto zostało przywrócone."))
     else:
         cancelled = cancel_for_deactivated_user(person)
+        # ADR 0005: profil nieaktywnej osoby nie jest już potrzebny.
+        EmployeeProfile.objects.filter(user=person).delete()
         messages.success(
             request,
             ngettext(

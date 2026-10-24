@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 23:07+0100\n"
+"POT-Creation-Date: 2026-12-02 23:21+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -105,6 +105,9 @@ msgstr "usual arrival time"
 msgid "Podpowiadana przy rezerwacji stanowiska."
 msgstr "Suggested when you book a desk."
 
+msgid "sprzeciw wobec profilowania"
+msgstr "objection to profiling"
+
 msgid "użytkownik"
 msgstr "user"
 
@@ -174,6 +177,9 @@ msgstr "Settings"
 
 msgid "Bezpieczeństwo"
 msgstr "Security"
+
+msgid "Profil AI"
+msgstr "AI profile"
 
 msgid "Logowanie"
 msgstr "Log in"
@@ -646,11 +652,35 @@ msgstr "had a fault recently"
 msgid "brak wyraźnych sygnałów"
 msgstr "no clear signals"
 
+msgid "rezerwacji tygodniowo"
+msgstr "bookings per week"
+
+msgid "rezerwacje przepadłe bez obecności"
+msgstr "reservations wasted without check-in"
+
+msgid "odwołania po terminie"
+msgstr "late cancellations"
+
+msgid "rezerwacja z wyprzedzeniem (dni)"
+msgstr "booked in advance (days)"
+
+msgid "rezerwacje na poniedziałek i piątek"
+msgstr "bookings for Monday and Friday"
+
+msgid "rezerwacje w ulubionej strefie"
+msgstr "bookings in favourite zone"
+
+msgid "rezerwacje w dni zespołowe"
+msgstr "bookings on team days"
+
 msgid "ryzyko usterki"
 msgstr "fault risk"
 
 msgid "ryzyko nieobecności"
 msgstr "no-show risk"
+
+msgid "grupy pracowników"
+msgstr "employee groups"
 
 msgid "model"
 msgstr "model"
@@ -672,6 +702,73 @@ msgstr "trained model"
 
 msgid "wytrenowane modele"
 msgstr "trained models"
+
+msgid "grupa"
+msgstr "group"
+
+msgid "cechy"
+msgstr "features"
+
+msgid "przeliczono"
+msgstr "computed at"
+
+msgid "profil pracownika"
+msgstr "employee profile"
+
+msgid "profile pracowników"
+msgstr "employee profiles"
+
+msgid "Brak zakończonych rezerwacji do nauki."
+msgstr "No finished reservations to learn from."
+
+msgid "Profilowanie jest wyłączone w tej instalacji."
+msgstr "Profiling is turned off in this installation."
+
+msgid "Za mało rezerwacji, żeby uczyć sieć."
+msgstr "Too few reservations to train the network."
+
+msgid "Za mało osób z historią rezerwacji, żeby tworzyć grupy."
+msgstr "Too few people with reservation history to form groups."
+
+msgid "Rezerwuje na zapas"
+msgstr "Books just in case"
+
+msgid ""
+"Część rezerwacji przepada bez odwołania – miejsce stoi puste, choć mógłby z "
+"niego skorzystać ktoś inny."
+msgstr ""
+"Some reservations go unused without cancelling – the desk stays empty "
+"although someone else could use it."
+
+msgid "Stały bywalec"
+msgstr "Regular"
+
+msgid "Przychodzi do biura często i zwykle wykorzystuje rezerwacje."
+msgstr "Comes to the office often and usually uses their reservations."
+
+msgid "Okazjonalny gość"
+msgstr "Occasional visitor"
+
+msgid "Bywa w biurze rzadko, na konkretne okazje."
+msgstr "Comes to the office rarely, for specific occasions."
+
+msgid "Ranny ptaszek"
+msgstr "Early bird"
+
+msgid "Przychodzi wcześniej niż większość biura."
+msgstr "Arrives earlier than most of the office."
+
+msgid "Gracz zespołowy"
+msgstr "Team player"
+
+msgid "Przychodzi głównie w dni zespołowe."
+msgstr "Comes mostly on team days."
+
+msgid "Zrównoważony"
+msgstr "Balanced"
+
+msgid "Nawyki bliskie średniej w biurze."
+msgstr "Habits close to the office average."
 
 msgid "Prognoza usterek"
 msgstr "Fault forecast"
@@ -747,12 +844,236 @@ msgstr ""
 msgid "Wytrenuj model teraz"
 msgstr "Train the model now"
 
+msgid ""
+"Profilowanie jest wyłączone w tej organizacji – nie tworzymy żadnych "
+"profili."
+msgstr ""
+"Profiling is turned off in this organisation – no profiles are created."
+
+msgid "Nie tworzymy Twojego profilu"
+msgstr "We do not create your profile"
+
+#, python-format
+msgid ""
+"Wniesiono sprzeciw wobec profilowania %(day)s. Twoje rezerwacje nie są "
+"używane ani do tworzenia profilu, ani do uczenia modeli."
+msgstr ""
+"You objected to profiling on %(day)s. Your reservations are used neither for"
+" a profile nor for training models."
+
+msgid "Wycofaj sprzeciw"
+msgstr "Withdraw objection"
+
+#, python-format
+msgid ""
+"Szansa, że Twoja typowa rezerwacja przepadnie: <strong>%(risk)s%%</strong> "
+"(średnio w biurze %(office)s%%)."
+msgstr ""
+"Chance that your typical reservation goes unused: "
+"<strong>%(risk)s%%</strong> (office average %(office)s%%)."
+
+msgid ""
+"Rezerwacja przepada, gdy stanowisko zostaje zwolnione bez potwierdzenia "
+"obecności albo odwołane po terminie. Odwołując niepotrzebne rezerwacje "
+"wcześniej, zwalniasz miejsce dla innych."
+msgstr ""
+"A reservation goes unused when the desk is released without check-in or "
+"cancelled late. Cancelling reservations you don't need early frees the desk "
+"for others."
+
+msgid "Ty"
+msgstr "You"
+
+msgid "Średnio w biurze"
+msgstr "Office average"
+
+#, python-format
+msgid "Przeliczono %(day)s z rezerwacji z ostatnich %(days)s dni."
+msgstr "Computed on %(day)s from reservations of the last %(days)s days."
+
+#, python-format
+msgid ""
+"Twój profil jeszcze nie powstał – potrzeba co najmniej kilku zakończonych "
+"rezerwacji z ostatnich %(days)s dni. Profile są przeliczane co noc."
+msgstr ""
+"Your profile does not exist yet – it needs at least a few finished "
+"reservations from the last %(days)s days. Profiles are recomputed every "
+"night."
+
+msgid "Informacja o przetwarzaniu danych (RODO)"
+msgstr "Information on data processing (GDPR)"
+
+msgid "Administrator danych"
+msgstr "Data controller"
+
+msgid "Twój pracodawca – organizacja, która udostępnia Ci ten system."
+msgstr "Your employer – the organisation that provides this system to you."
+
+msgid "Kontakt w sprawie danych:"
+msgstr "Data protection contact:"
+
+msgid "Cel"
+msgstr "Purpose"
+
+msgid ""
+"Planowanie wykorzystania biura (ile stanowisk będzie naprawdę zajętych) oraz"
+" informacja zwrotna dla Ciebie o Twoich nawykach rezerwacyjnych."
+msgstr ""
+"Planning office use (how many desks will really be occupied) and feedback "
+"for you about your booking habits."
+
+msgid "Podstawa prawna"
+msgstr "Legal basis"
+
+msgid ""
+"Prawnie uzasadniony interes administratora – organizacja pracy biura (art. 6"
+" ust. 1 lit. f RODO)."
+msgstr ""
+"The controller's legitimate interest – organising office work (Art. 6(1)(f) "
+"GDPR)."
+
+msgid "Jakie dane"
+msgstr "What data"
+
+#, python-format
+msgid ""
+"Wyłącznie Twoje rezerwacje z ostatnich %(days)s dni: dni i godziny, "
+"wyprzedzenie, czy rezerwacja została wykorzystana lub odwołana, strefa "
+"stanowiska i udział w dniach zespołowych."
+msgstr ""
+"Only your reservations from the last %(days)s days: days and times, how far "
+"ahead you booked, whether a reservation was used or cancelled, the desk zone"
+" and team-day attendance."
+
+msgid "Kto widzi profil"
+msgstr "Who sees the profile"
+
+#, python-format
+msgid ""
+"Tylko Ty. Zarządca biura i zarząd widzą wyłącznie zestawienia zbiorcze grup "
+"liczących co najmniej %(min)s osób – bez imion i nazwisk."
+msgstr ""
+"Only you. The office manager and management see only aggregated summaries of"
+" groups of at least %(min)s people – without names."
+
+msgid "Decyzje"
+msgstr "Decisions"
+
+msgid ""
+"Profil nie wpływa na możliwość rezerwowania, kolejność ani ocenę Twojej "
+"pracy – nie podejmujemy na jego podstawie żadnych decyzji wobec Ciebie (art."
+" 22 RODO)."
+msgstr ""
+"The profile does not affect your ability to book, priority or the assessment"
+" of your work – no decisions about you are made based on it (Art. 22 GDPR)."
+
+msgid "Jak długo"
+msgstr "How long"
+
+msgid ""
+"Profil jest przeliczany co noc (poprzednia wersja jest nadpisywana) i "
+"usuwany po wniesieniu sprzeciwu albo wyłączeniu konta."
+msgstr ""
+"The profile is recomputed every night (the previous version is overwritten) "
+"and deleted after an objection or when the account is deactivated."
+
+msgid "Twoje prawa"
+msgstr "Your rights"
+
+msgid ""
+"Dostęp do danych (ta strona), ich sprostowanie, usunięcie, ograniczenie "
+"przetwarzania, sprzeciw wobec profilowania (przycisk poniżej) oraz skarga do"
+" Prezesa Urzędu Ochrony Danych Osobowych."
+msgstr ""
+"Access to your data (this page), rectification, erasure, restriction of "
+"processing, objection to profiling (button below) and a complaint to the "
+"President of the Personal Data Protection Office (UODO)."
+
+msgid "Wnoszę sprzeciw wobec profilowania"
+msgstr "I object to profiling"
+
+msgid "Grupy pracowników"
+msgstr "Employee groups"
+
+#, python-format
+msgid ""
+"Zestawienie zbiorcze do planowania biura. Nie pokazuje nazwisk, a grupy "
+"mniejsze niż %(min)s osób są ukryte. Każdy pracownik widzi swój profil w "
+"koncie i może wnieść sprzeciw."
+msgstr ""
+"Aggregated summary for office planning. It shows no names, and groups "
+"smaller than %(min)s people are hidden. Every employee sees their own "
+"profile in their account and can object."
+
+msgid "Ile rezerwacji przepadnie"
+msgstr "How many reservations will go unused"
+
+msgid ""
+"Prognoza sieci neuronowej dla aktywnych rezerwacji – ile stanowisk "
+"prawdopodobnie zostanie puste mimo rezerwacji."
+msgstr ""
+"Neural network forecast for active reservations – how many desks will "
+"probably stay empty despite being booked."
+
+msgid "Dzień"
+msgstr "Day"
+
+msgid "Rezerwacje"
+msgstr "Reservations"
+
+msgid "Przepadnie (ok.)"
+msgstr "Will go unused (approx.)"
+
+#, python-format
+msgid ""
+"Jakość na dniach, których sieć nie widziała: AUC %(auc)s (prosta reguła "
+"„dotychczasowy odsetek przepadłych” – %(baseline)s; 0,5 to zgadywanie)."
+msgstr ""
+"Quality on days the network has not seen: AUC %(auc)s (simple rule “past "
+"share of wasted reservations” – %(baseline)s; 0.5 is guessing)."
+
+msgid "Sieć nie jest jeszcze wytrenowana – trening odbywa się co noc."
+msgstr "The network is not trained yet – training runs every night."
+
+msgid "Grupy wg nawyków"
+msgstr "Groups by habits"
+
+#, python-format
+msgid "%(counter)s osoba"
+msgid_plural "%(counter)s osób"
+msgstr[0] "%(counter)s person"
+msgstr[1] "%(counter)s people"
+
+#, python-format
+msgid "mniej niż %(min)s osób – ukryte"
+msgstr "fewer than %(min)s people – hidden"
+
+#, python-format
+msgid ""
+"Grupy wyznaczył algorytm k-średnich %(day)s na podstawie %(count)s profili."
+msgstr ""
+"Groups found by the k-means algorithm on %(day)s from %(count)s profiles."
+
+msgid "Grupy jeszcze nie powstały – są przeliczane co noc."
+msgstr "Groups do not exist yet – they are recomputed every night."
+
 #, python-format
 msgid "Nie udało się wytrenować modelu: %(reason)s"
 msgstr "Could not train the model: %(reason)s"
 
 msgid "Model prognozy usterek został wytrenowany na aktualnej historii."
 msgstr "The fault forecast model was trained on the current history."
+
+msgid ""
+"Przyjęliśmy sprzeciw. Twój profil został usunięty i nie będzie tworzony."
+msgstr ""
+"Objection received. Your profile has been deleted and will not be created."
+
+msgid ""
+"Sprzeciw wycofany. Profil powstanie przy najbliższym nocnym przeliczeniu."
+msgstr ""
+"Objection withdrawn. Your profile will be created during the next nightly "
+"run."
 
 msgid "Usterki"
 msgstr "Faults"
@@ -768,9 +1089,6 @@ msgstr "This report is already closed."
 
 msgid "Np. nie działa monitor, brak krzesła."
 msgstr "E.g. the monitor does not work, the chair is missing."
-
-msgid "Dzień"
-msgstr "Day"
 
 msgid "nowe"
 msgstr "new"
@@ -1120,6 +1438,9 @@ msgstr ""
 msgid "Statystyki biura"
 msgstr "Office statistics"
 
+msgid "Grupy pracowników i prognoza przepadłych rezerwacji (AI)"
+msgstr "Employee groups and forecast of wasted reservations (AI)"
+
 #, python-format
 msgid "Okres: %(start)s – %(end)s (dni robocze)."
 msgstr "Period: %(start)s – %(end)s (working days)."
@@ -1174,9 +1495,6 @@ msgstr "used"
 
 msgid "zajętość %"
 msgstr "occupancy %"
-
-msgid "Rezerwacje"
-msgstr "Bookings"
 
 msgid "Nie można utworzyć rezerwacji."
 msgstr "The booking could not be created."

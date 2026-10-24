@@ -84,3 +84,59 @@ ostatniej naprawy” albo „niedawno miało usterkę”). Wagi są pokazane na 
 `python manage.py train_insights` albo przyciskiem na stronie. Okno historii
 zaczyna się najwcześniej w dniu pierwszej rezerwacji. Bez wystarczającej liczby
 usterek (min. 5 przykładów) model nie powstaje, a strona o tym informuje.
+
+## Profilowanie pracowników
+
+Zasady ochrony danych opisuje [ADR 0005](adr/0005-employee-profiling-under-gdpr.md).
+W skrócie: podstawą jest prawnie uzasadniony interes, profil nie służy do
+żadnych decyzji wobec osoby, pracownik widzi tylko swój profil, kierownictwo
+– tylko zestawienia zbiorcze, a sprzeciw działa od razu.
+
+**Cechy osoby** (`profiling_features.py`) – z zakończonych rezerwacji z
+ostatnich `DESKLY_PROFILING_HISTORY_DAYS` dni, tylko dla aktywnych kont bez
+sprzeciwu i z co najmniej 3 rezerwacjami: rezerwacje tygodniowo, odsetek
+przepadłych bez obecności, odwołań po terminie, średnie wyprzedzenie, udział
+poniedziałków i piątków, średnia godzina przyjścia, udział ulubionej strefy,
+udział dni zespołowych.
+
+**Grupy** – k-średnie (`kmeans.py`, inicjalizacja k-means++, najlepszy z 8
+startów) na cechach ustandaryzowanych; do 4 grup, ale nie więcej niż liczba
+osób podzielona przez `DESKLY_PROFILING_MIN_GROUP`. Nazwy (`segments.py`)
+wynikają z tego, czym środek grupy wyróżnia się od średniej o co najmniej
+0,3 odchylenia: „Rezerwuje na zapas”, „Stały bywalec”, „Okazjonalny gość”,
+„Ranny ptaszek”, „Gracz zespołowy”, w pozostałych przypadkach „Zrównoważony”.
+
+**Sieć neuronowa** (`mlp.py`, `no_show_model.py`) – perceptron 11 → 8 → 1
+(tanh, sigmoida) uczony w numpy: entropia krzyżowa, Adam, mini-paczki 64,
+kara L2, wczesne zatrzymanie. Przewiduje, że rezerwacja *przepadnie*:
+zwolnienie bez obecności albo odwołanie po terminie. Wejście:
+
+| Cecha | Skąd |
+|---|---|
+| dotychczasowy odsetek przepadłych / późnych odwołań | historia osoby sprzed dnia rezerwacji, wygładzona średnią biura |
+| liczba dotychczasowych rezerwacji (log) | j.w. |
+| wyprzedzenie w dniach | data utworzenia rezerwacji |
+| dzień tygodnia (5 wejść 0/1) | data |
+| godzina przyjścia | rezerwacja |
+| dzień zespołowy | dni zespołowe zespołów osoby |
+
+Dni są dzielone w czasie: 60% do nauki, 20% do wczesnego zatrzymania, 20%
+do oceny. Miara to AUC, porównywana z prostą regułą „dotychczasowy odsetek
+przepadłych”. Na danych demo sieć osiąga AUC ok. 0,8 wobec ok. 0,78 reguły –
+zysk pochodzi z dnia tygodnia i wyprzedzenia, których reguła nie widzi.
+
+**Profil** (`profiling.py`) powstaje co noc po treningu sieci: grupa, cechy
+i ryzyko „typowej rezerwacji” (średnia prognoza dla dni pn–pt kolejnego
+tygodnia przy zwykłym wyprzedzeniu i godzinie przyjścia tej osoby).
+
+**Widoki**
+
+| Adres | Kto | Co |
+|---|---|---|
+| `/insights/me/` | każdy | własny profil na tle średniej biura, klauzula informacyjna, sprzeciw i jego wycofanie |
+| `/insights/segments/` | zarządca biura, zarząd | grupy bez nazwisk (małe ukryte) i prognoza, ile aktywnych rezerwacji przepadnie w kolejnych dniach roboczych |
+
+W prognozie zbiorczej rezerwacje osób ze sprzeciwem liczone są średnią biura –
+bez indywidualnej prognozy. Profil znika natychmiast po sprzeciwie i po
+wyłączeniu konta; `DESKLY_PROFILING_ENABLED=0` usuwa wszystkie profile przy
+najbliższym treningu i ukrywa widoki.

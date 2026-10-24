@@ -38,6 +38,11 @@ unikalności, wyzwalacze) działa w pełni tylko na nim.
 | `DESKLY_FAULT_HORIZON_DAYS` | `7` | na ile dni do przodu prognozujemy usterki |
 | `DESKLY_FAULT_HISTORY_DAYS` | `180` | z ilu ostatnich dni uczy się model usterek |
 | `DESKLY_FAULT_TOP_SHARE` | `0.1` | jaka część stanowisk trafia na listę „do sprawdzenia” |
+| `DESKLY_PROFILING_ENABLED` | `1` | `0` wyłącza profilowanie pracowników i usuwa istniejące profile |
+| `DESKLY_PROFILING_HISTORY_DAYS` | `90` | z ilu dni rezerwacji powstaje profil i uczy się sieć |
+| `DESKLY_PROFILING_MIN_GROUP` | `5` | mniejsze grupy są ukryte w zestawieniach zbiorczych |
+| `DESKLY_DATA_CONTROLLER` | puste | administrator danych w klauzuli informacyjnej (np. nazwa firmy) |
+| `DESKLY_PRIVACY_CONTACT` | puste | kontakt w sprawie danych osobowych (np. adres IOD) |
 | `DESKLY_INSIGHTS_SEED` | `2026` | ziarno losowości treningu – ta sama baza daje ten sam model |
 | `DESKLY_INSIGHTS_TRAINING_HOUR` | `3` | godzina nocnego treningu modeli |
 | `DESKLY_MAP_GRID_COLUMNS` | `8` | szerokość automatycznej siatki na planie biura (stanowiska bez współrzędnych) |

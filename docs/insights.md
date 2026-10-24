@@ -73,7 +73,8 @@ i odchyleniem z danych uczących.
 najnowszych do sprawdzenia. Strona pokazuje precision@k na dniach, których
 model nie widział, odsetek usterek wśród wszystkich i ich iloraz (lift).
 Przy lift < 1,2 strona ostrzega, że lista jest niewiele lepsza od losowej.
-Na danych demo (`seed_demo`, 150 dni) lift wynosi zwykle 1,3–2,5; nawet
+Na danych demo (`seed_demo`, 150 dni) lift wynosi zwykle 1,3–2,5 – stabilniej przy
+horyzoncie 14 dni niż 7, bo rzadkich usterek jest wtedy więcej w każdej migawce; nawet
 „wyrocznia” znająca ukryte zużycie osiąga ok. 2–3, bo usterki są losowe.
 
 **Wyjaśnienie:** wkład cechy to zᵢ·wᵢ. Główny powód przy stanowisku to cecha

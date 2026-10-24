@@ -5,7 +5,7 @@
 
 {% block content %}
   <h2>{% translate "Prognoza usterek" %}</h2>
-  <p>{% blocktranslate with days=metrics.horizon_days|default:7 %}Stanowiska, które najprawdopodobniej zepsują się w ciągu {{ days }} dni. Sprawdź je przy najbliższym obchodzie, zanim ktoś trafi na niedziałające biurko.{% endblocktranslate %}</p>
+  <p>{% blocktranslate with days=horizon_days %}Stanowiska, które najprawdopodobniej zepsują się w ciągu {{ days }} dni. Sprawdź je przy najbliższym obchodzie, zanim ktoś trafi na niedziałające biurko.{% endblocktranslate %}</p>
 
   {% if not model %}
     <p class="notice">{% translate "Model nie jest jeszcze wytrenowany. Trening odbywa się co noc; możesz go też uruchomić teraz." %}</p>

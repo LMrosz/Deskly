@@ -56,6 +56,7 @@ def fault_forecast(request):
             "feature_names": FEATURE_NAMES.values(),
             "weights": weights,
             "metrics": model.metrics if model else {},
+            "horizon_days": model.metrics.get("horizon_days") if model else settings.FAULT_HORIZON_DAYS,
             "weak": bool(model) and (model.metrics.get("lift") or 0) < WEAK_LIFT,
         },
     )

@@ -176,7 +176,7 @@ def test_booking_suggests_preferred_arrival_time(employee_client, employee, book
     employee.preferred_arrival_time = datetime.time(8, 15)
     employee.save()
 
-    response = employee_client.get(reverse("reservations:new"))
+    response = employee_client.get(reverse("reservations:new"), {"date": "2026-11-11"})
 
     assert response.context["reservation_form"]["arrival_time"].value() == "08:15"
 
@@ -188,6 +188,6 @@ def test_booking_ignores_preferred_time_outside_allowed_hours(
     employee.preferred_arrival_time = datetime.time(5, 0)
     employee.save()
 
-    response = employee_client.get(reverse("reservations:new"))
+    response = employee_client.get(reverse("reservations:new"), {"date": "2026-11-11"})
 
     assert response.context["reservation_form"]["arrival_time"].value() == settings.ARRIVAL_TIME_DEFAULT

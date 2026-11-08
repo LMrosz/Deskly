@@ -8,11 +8,11 @@ from apps.core import clock
 from apps.core.widgets import NativeDateInput
 from apps.desks.models import Desk
 
-from .rules import arrival_time_choices, default_arrival_time
+from .rules import arrival_time_choices, default_arrival_time, open_arrival_times
 
 
-def _time_choices():
-    return [(t.strftime("%H:%M"), t.strftime("%H:%M")) for t in arrival_time_choices()]
+def _time_choices(times):
+    return [(t.strftime("%H:%M"), t.strftime("%H:%M")) for t in times]
 
 
 class DayForm(forms.Form):
@@ -36,9 +36,13 @@ class ReservationForm(forms.Form):
     date = forms.DateField(widget=forms.HiddenInput)
     arrival_time = forms.TimeField(label=_("Godzina przyjścia"), widget=forms.Select)
 
-    def __init__(self, *args, preferred_arrival=None, **kwargs):
+    def __init__(self, *args, preferred_arrival=None, day=None, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields["arrival_time"].widget.choices = _time_choices()
-        if preferred_arrival not in arrival_time_choices():
+        # Dla wybranego dnia tylko godziny, z którymi da się jeszcze zdążyć.
+        times = open_arrival_times(day) if day else arrival_time_choices()
+        self.fields["arrival_time"].widget.choices = _time_choices(times)
+        if preferred_arrival not in times:
             preferred_arrival = default_arrival_time()
+            if times and preferred_arrival not in times:
+                preferred_arrival = times[0]
         self.fields["arrival_time"].initial = preferred_arrival.strftime("%H:%M")

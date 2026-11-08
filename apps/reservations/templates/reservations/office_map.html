@@ -50,14 +50,17 @@
 
     {% if selected %}
       <section id="booking" class="map-booking">
-        {% if selected.state == states.FREE %}
+        {% if closed %}
+    <p class="notice">{% translate "Na ten dzień nie można już rezerwować – minął termin potwierdzenia obecności dla ostatniej godziny przyjścia." %}
+      <a href="?date={{ next_day }}">{% translate "Pokaż następny dzień" %}</a></p>
+        {% elif selected.state == states.FREE %}
           <h3>{% blocktranslate with desk=selected.desk.code day=day|date:"l, d.m.Y" %}Stanowisko {{ desk }} – {{ day }}{% endblocktranslate %}</h3>
           {% if selected.desk.description %}<p>{{ selected.desk.description }}</p>{% endif %}
           <form method="post" action="{% url 'reservations:create' %}">
             {% csrf_token %}
             <input type="hidden" name="desk" value="{{ selected.desk.code }}">
             <input type="hidden" name="date" value="{{ day|date:'Y-m-d' }}">
-            {{ reservation_form.arrival_time.label_tag }} {{ reservation_form.arrival_time }}
+            <label>{{ reservation_form.arrival_time.label }}: {{ reservation_form.arrival_time }}</label>
             <button type="submit">{% translate "Zarezerwuj" %}</button>
           </form>
         {% else %}

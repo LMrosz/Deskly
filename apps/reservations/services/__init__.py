@@ -4,6 +4,7 @@ from .account import cancel_for_deactivated_user
 from .booking import create_reservation, swap_desk
 from .cancellation import cancel_reservation
 from .check_in import check_in, move_and_check_in
+from .check_out import check_out
 from .desk_fault import cancel_for_desk_fault
 from .release import process_deadlines, release_overdue_reservations
 from .reminders import claim_evening_reminders, claim_morning_reminders

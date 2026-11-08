@@ -45,7 +45,7 @@ def load_history(desks, start, end):
     uses = np.zeros((len(desks), days))
     faults = np.zeros((len(desks), days))
     confirmed = Reservation.objects.filter(
-        status=Reservation.Status.CONFIRMED, date__range=(start, end), desk_id__in=position
+        status__in=Reservation.USED_STATUSES, date__range=(start, end), desk_id__in=position
     ).values_list("desk_id", "date")
     for desk_id, day in confirmed:
         uses[position[desk_id], (day - start).days] = 1

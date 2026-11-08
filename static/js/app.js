@@ -303,6 +303,11 @@ Deskly.ready(function () {
   });
 });
 
+Deskly.confirmations["check-out"] = {
+  pl: "Zwolnić stanowisko na resztę dnia? Ktoś inny będzie mógł je zarezerwować.",
+  en: "Free the desk for the rest of the day? Someone else will be able to book it."
+};
+
 Deskly.confirmations["deactivate-user"] = {
   pl: "Wyłączyć konto? Ta osoba nie zaloguje się, a jej przyszłe rezerwacje zostaną zwolnione.",
   en: "Deactivate this account? The person will not be able to log in and their upcoming reservations will be released."

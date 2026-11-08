@@ -19,6 +19,7 @@ from .exceptions import (
     BookingError,
     CancellationError,
     CheckInError,
+    CheckOutError,
     CheckInTooLate,
     UserAlreadyHasReservation,
     WrongDeskScanned,
@@ -30,6 +31,7 @@ from .models import Reservation
 from .services import (
     cancel_reservation,
     check_in,
+    check_out,
     create_reservation,
     move_and_check_in,
     swap_desk,
@@ -50,7 +52,7 @@ def my_reservations(request):
     return render(
         request,
         "reservations/my_reservations.html",
-        {"reservations": reservations, "team_days": team_days},
+        {"reservations": reservations, "team_days": team_days, "today": today},
     )
 
 
@@ -236,6 +238,24 @@ def move_and_check_in_view(request, token):
             request,
             _("Przeniesiono rezerwację na %(desk)s i potwierdzono obecność.")
             % {"desk": desk},
+        )
+    return redirect("reservations:mine")
+
+
+@login_required
+@require_POST
+def check_out_view(request, pk):
+    """Zwolnienie stanowiska po pracy – biurko wraca do puli na resztę dnia."""
+    reservation = get_object_or_404(Reservation, pk=pk, user=request.user)
+    try:
+        reservation = check_out(reservation)
+    except CheckOutError as error:
+        messages.error(request, str(error))
+    else:
+        messages.success(
+            request,
+            _("Zwolniono stanowisko %(desk)s. Dziękujemy – ktoś inny może z niego skorzystać.")
+            % {"desk": reservation.desk},
         )
     return redirect("reservations:mine")
 

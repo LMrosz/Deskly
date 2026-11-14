@@ -303,6 +303,11 @@ Deskly.ready(function () {
   });
 });
 
+Deskly.confirmations["resolve-fault"] = {
+  pl: "Oznaczyć usterkę jako naprawioną? Zgłoszenie zniknie z listy, a stanowisko wróci do rezerwacji, jeśli nie ma innych otwartych zgłoszeń.",
+  en: "Mark the fault as fixed? The report leaves the list and the desk becomes bookable again if it has no other open reports."
+};
+
 Deskly.confirmations["check-out"] = {
   pl: "Zwolnić stanowisko na resztę dnia? Ktoś inny będzie mógł je zarezerwować.",
   en: "Free the desk for the rest of the day? Someone else will be able to book it."

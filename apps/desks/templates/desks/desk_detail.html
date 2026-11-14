@@ -18,6 +18,13 @@
   <p><a href="{% url 'maintenance:report' desk.code %}">{% translate "Zgłoś usterkę" %}</a></p>
   {% if can_manage_office %}
     <p><a href="{% url 'desks:qr' desk.code %}">{% translate "Kod QR do wydruku" %}</a></p>
+    {% if not desk.is_operational %}
+      <form method="post" action="{% url 'maintenance:enable_desk' desk.code %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ desk.get_absolute_url }}">
+        <button type="submit">{% translate "Przywróć stanowisko" %}</button>
+      </form>
+    {% endif %}
   {% endif %}
   <p><a href="{% url 'desks:list' %}">{% translate "Wróć do listy stanowisk" %}</a></p>
 {% endblock %}

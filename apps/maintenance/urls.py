@@ -11,4 +11,5 @@ urlpatterns = [
     path("<int:pk>/order/", views.order, name="order"),
     path("<int:pk>/disable-desk/", views.disable_desk, name="disable_desk"),
     path("<int:pk>/resolve/", views.resolve, name="resolve"),
+    path("desks/<str:code>/enable/", views.enable_desk, name="enable_desk"),
 ]

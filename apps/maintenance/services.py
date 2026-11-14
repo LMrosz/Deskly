@@ -51,6 +51,17 @@ def _notify_cancelled(reservations):
         send_desk_fault_cancelled.delay(reservation.pk)
 
 
+def return_desk_to_service(desk):
+    """Przywraca stanowisko do rezerwacji; otwarte zgłoszenia zostają otwarte."""
+    Desk.objects.filter(pk=desk.pk).update(status=Desk.Status.OPERATIONAL)
+    desk.status = Desk.Status.OPERATIONAL
+    return desk
+
+
+def open_reports_count(desk_id):
+    return FaultReport.objects.filter(desk_id=desk_id, status__in=FaultReport.OPEN_STATUSES).count()
+
+
 def resolve_fault(report):
     """Zamyka zgłoszenie; stanowisko wraca, gdy nie ma innych otwartych usterek."""
     with transaction.atomic():

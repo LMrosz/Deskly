@@ -20,7 +20,11 @@
   <section>
     <h3>{% translate "Hasło" %}</h3>
     <p>{% translate "Gdy ktoś zapomni hasła, ustaw nowe i przekaż je tej osobie – po zalogowaniu może je zmienić w swoim koncie." %}</p>
-    <p><a class="button" href="{% url 'accounts:user_set_password' person.pk %}">{% translate "Ustaw nowe hasło" %}</a></p>
+    {% if person == request.user %}
+      <p><a class="button" href="{% url 'accounts:password_change' %}">{% translate "Zmień swoje hasło" %}</a></p>
+    {% else %}
+      <p><a class="button" href="{% url 'accounts:user_set_password' person.pk %}">{% translate "Ustaw nowe hasło" %}</a></p>
+    {% endif %}
   </section>
 
   {% if person.two_factor %}

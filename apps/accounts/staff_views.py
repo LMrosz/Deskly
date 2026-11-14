@@ -4,6 +4,7 @@ from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.forms import SetPasswordForm
 from django.core.paginator import Paginator
+from django.urls import reverse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.translation import gettext as _
 from django.utils.translation import ngettext
@@ -94,6 +95,9 @@ def user_set_active(request, pk):
 def user_set_password(request, pk):
     """Nowe hasło, np. gdy ktoś zapomniał swojego. Stare sesje tej osoby wygasają."""
     person = get_object_or_404(User, pk=pk)
+    if person.pk == request.user.pk:
+        # Własne hasło zmienia się ze starym hasłem – i bez wylogowania.
+        return redirect("accounts:password_change")
     form = SetPasswordForm(person, request.POST or None)
     if request.method == "POST" and form.is_valid():
         form.save()
@@ -104,7 +108,11 @@ def user_set_password(request, pk):
     return render(
         request,
         "accounts/users/form.html",
-        {"form": form, "title": _("Nowe hasło – %(username)s") % {"username": person.username}},
+        {
+            "form": form,
+            "title": _("Nowe hasło – %(username)s") % {"username": person.username},
+            "cancel_url": reverse("accounts:user_edit", args=[person.pk]),
+        },
     )
 
 

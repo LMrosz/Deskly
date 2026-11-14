@@ -182,7 +182,34 @@ def swap(request, pk):
 def scan(request, token):
     """Strona otwierana po zeskanowaniu kodu QR stanowiska."""
     desk = get_object_or_404(Desk.objects.select_related("zone"), qr_token=token)
-    return render(request, "reservations/scan.html", {"desk": desk})
+    today = clock.today()
+    mine = (
+        Reservation.objects.filter(
+            user=request.user,
+            date=today,
+            status__in=(*Reservation.HOLDING_STATUSES, Reservation.Status.CHECKED_OUT),
+        )
+        .select_related("desk")
+        .order_by("-pk")
+        .first()
+    )
+    # Co pokazać: przycisk ma sens tylko przy aktywnej (niepotwierdzonej) rezerwacji.
+    if not desk.is_operational:
+        state = "out_of_order"
+    elif mine is None:
+        state = "no_reservation"
+    else:
+        state = mine.status
+    can_book = (
+        state == "no_reservation"
+        and bool(open_arrival_times(today))
+        and free_desks(today).filter(pk=desk.pk).exists()
+    )
+    return render(
+        request,
+        "reservations/scan.html",
+        {"desk": desk, "reservation": mine, "state": state, "can_book": can_book, "today": today},
+    )
 
 
 @login_required

@@ -21,8 +21,14 @@ def test_my_bookings_in_english(english_client):
 
 
 @pytest.mark.django_db
-def test_scan_page_in_english(english_client):
+def test_scan_page_in_english(english_client, employee, set_now):
+    import datetime
+
+    from .factories import make_reservation
+
+    set_now(2026, 11, 17, 8, 50)
     desk = make_desk("B-12")
+    make_reservation(user=employee, desk=desk, date=datetime.date(2026, 11, 17), arrival_time=datetime.time(9, 30))
 
     content = english_client.get(desk.get_scan_url()).content.decode()
 

@@ -25,7 +25,8 @@ def check_in_url(desk):
 
 
 @pytest.mark.django_db
-def test_scan_page_offers_confirmation_button(employee_client, my_b12):
+def test_scan_page_offers_confirmation_button(employee_client, my_b12, set_now):
+    set_now(2026, 11, 17, 8, 50)
     response = employee_client.get(my_b12.desk.get_scan_url())
 
     content = response.content.decode()

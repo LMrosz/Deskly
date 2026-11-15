@@ -64,3 +64,15 @@ def send_team_day_planned(team_day_id):
     team_day = TeamDay.objects.select_related("team__lead").get(pk=team_day_id)
     members = team_day.team.members.filter(is_active=True)
     return sum(notify.team_day_planned(team_day, member) for member in members)
+
+
+@shared_task(autoretry_for=(OSError,), retry_backoff=True, max_retries=5)
+def send_team_day_cancelled(team_id, date):
+    import datetime
+
+    from apps.teams.models import Team
+
+    team = Team.objects.select_related("lead").get(pk=team_id)
+    day = datetime.date.fromisoformat(date)
+    members = team.members.filter(is_active=True)
+    return sum(notify.team_day_cancelled(team, day, member) for member in members)

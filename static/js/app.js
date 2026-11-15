@@ -303,6 +303,11 @@ Deskly.ready(function () {
   });
 });
 
+Deskly.confirmations["cancel-team-day"] = {
+  pl: "Odwołać dzień zespołowy? Członkowie zespołu dostaną e-mail; ich rezerwacje zostaną.",
+  en: "Cancel the team day? Team members will get an email; their reservations stay."
+};
+
 Deskly.confirmations["resolve-fault"] = {
   pl: "Oznaczyć usterkę jako naprawioną? Zgłoszenie zniknie z listy, a stanowisko wróci do rezerwacji, jeśli nie ma innych otwartych zgłoszeń.",
   en: "Mark the fault as fixed? The report leaves the list and the desk becomes bookable again if it has no other open reports."

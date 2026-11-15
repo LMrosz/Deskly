@@ -90,3 +90,11 @@ def team_day_planned(team_day, member):
         "team_day_planned",
         {"team_day": team_day, "booking_url": settings.SITE_URL + path},
     )
+
+
+def team_day_cancelled(team, date, member):
+    return send_template_email(
+        member,
+        "team_day_cancelled",
+        {"team": team, "date": date, "reservations_url": settings.SITE_URL + reverse("reservations:mine")},
+    )

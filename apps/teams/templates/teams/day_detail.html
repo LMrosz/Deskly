@@ -18,5 +18,11 @@
       {% endfor %}
     </tbody>
   </table>
+  {% if upcoming %}
+    <form method="post" action="{% url 'teams:cancel_day' day.pk %}" data-confirm="cancel-team-day">
+      {% csrf_token %}
+      <button type="submit">{% translate "Odwołaj dzień zespołowy" %}</button>
+    </form>
+  {% endif %}
   <p><a href="{% url 'teams:overview' %}">{% translate "Wróć do zespołów" %}</a></p>
 {% endblock %}

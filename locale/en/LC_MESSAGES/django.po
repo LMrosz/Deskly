@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 23:21+0100\n"
+"POT-Creation-Date: 2026-12-02 23:49+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -321,6 +321,9 @@ msgstr ""
 "If someone forgets their password, set a new one and pass it on – they can "
 "change it in their account after logging in."
 
+msgid "Zmień swoje hasło"
+msgstr "Change your password"
+
 msgid "Ustaw nowe hasło"
 msgstr "Set new password"
 
@@ -531,6 +534,9 @@ msgstr "Report a fault"
 msgid "Kod QR do wydruku"
 msgstr "Printable QR code"
 
+msgid "Przywróć stanowisko"
+msgstr "Return desk to service"
+
 msgid "Wróć do listy stanowisk"
 msgstr "Back to desk list"
 
@@ -556,6 +562,31 @@ msgstr "QR codes"
 
 msgid "Kody QR stanowisk"
 msgstr "Desk QR codes"
+
+#, python-format
+msgid "Strefa: %(zone)s."
+msgstr "Zone: %(zone)s."
+
+msgid "Wszystkie strefy."
+msgstr "All zones."
+
+#, python-format
+msgid "Drukuj %(counter)s kod"
+msgid_plural "Drukuj %(counter)s kodów"
+msgstr[0] "Print %(counter)s code"
+msgstr[1] "Print %(counter)s codes"
+
+msgid "Wróć do podziału na strony"
+msgstr "Back to pages"
+
+#, python-format
+msgid "Pokaż do druku wszystkie (%(counter)s)"
+msgid_plural "Pokaż do druku wszystkie (%(counter)s)"
+msgstr[0] "Show all for printing (%(counter)s)"
+msgstr[1] "Show all for printing (%(counter)s)"
+
+msgid "Drukuj tę stronę"
+msgstr "Print this page"
 
 msgid "Filtruj"
 msgstr "Filter"
@@ -1143,6 +1174,9 @@ msgstr "Reported by"
 msgid "Zgłoszono"
 msgstr "Reported"
 
+msgid "stanowisko wyłączone"
+msgstr "desk out of order"
+
 msgid "Zleć naprawę"
 msgstr "Order repair"
 
@@ -1154,6 +1188,16 @@ msgstr "Take desk out of use"
 
 msgid "Brak otwartych zgłoszeń."
 msgstr "No open reports."
+
+msgid "Wyłączone stanowiska"
+msgstr "Desks out of order"
+
+msgid ""
+"Tych stanowisk nie można rezerwować. Przywróć je, gdy da się przy nich "
+"pracować – otwarte zgłoszenia zostaną na liście."
+msgstr ""
+"These desks cannot be booked. Return them to service once they can be used –"
+" open reports stay on the list."
 
 #, python-format
 msgid "Zgłoś usterkę %(code)s"
@@ -1183,8 +1227,26 @@ msgstr[0] "Desk %(desk)s taken out of use. %(count)d booking cancelled."
 msgstr[1] "Desk %(desk)s taken out of use. %(count)d bookings cancelled."
 
 #, python-format
-msgid "Usterka stanowiska %(desk)s usunięta."
-msgstr "Fault at desk %(desk)s fixed."
+msgid "Usterka stanowiska %(desk)s usunięta – stanowisko można rezerwować."
+msgstr "Fault at desk %(desk)s fixed – the desk can be booked again."
+
+#, python-format
+msgid ""
+"Usterka stanowiska %(desk)s usunięta. Stanowisko nadal wyłączone – zostało "
+"%(count)d otwarte zgłoszenie."
+msgid_plural ""
+"Usterka stanowiska %(desk)s usunięta. Stanowisko nadal wyłączone – zostały "
+"%(count)d otwarte zgłoszenia."
+msgstr[0] ""
+"Fault at desk %(desk)s fixed. The desk stays out of order – %(count)d open "
+"report left."
+msgstr[1] ""
+"Fault at desk %(desk)s fixed. The desk stays out of order – %(count)d open "
+"reports left."
+
+#, python-format
+msgid "Stanowisko %(desk)s znów można rezerwować."
+msgstr "Desk %(desk)s can be booked again."
 
 msgid "Monitoring"
 msgstr "Monitoring"
@@ -1307,6 +1369,21 @@ msgstr ""
 #, python-format
 msgid "Rezerwacja stanowiska %(code)s została zwolniona"
 msgstr "Your booking of desk %(code)s was released"
+
+#, python-format
+msgid "%(lead)s odwołał(a) dzień zespołowy zespołu %(team)s: %(date)s."
+msgstr "%(lead)s cancelled the team day of %(team)s: %(date)s."
+
+msgid ""
+"Jeśli masz na ten dzień rezerwację, a jej nie potrzebujesz, anuluj ją, żeby "
+"zwolnić miejsce:"
+msgstr ""
+"If you have a booking that day and no longer need it, cancel it to free the "
+"desk:"
+
+#, python-format
+msgid "Odwołany dzień zespołowy %(team)s – %(date)s"
+msgstr "Team day cancelled: %(team)s – %(date)s"
 
 #, python-format
 msgid "%(lead)s zaplanował(a) dzień zespołowy zespołu %(team)s: %(date)s."
@@ -1559,6 +1636,12 @@ msgstr "Your booking is for desk %(mine)s, but you scanned %(scanned)s."
 msgid "Obecność przy stanowisku %(desk)s potwierdzono już o %(time)s."
 msgstr "Presence at desk %(desk)s was already confirmed at %(time)s."
 
+msgid ""
+"Stanowisko można zwolnić tylko w dniu rezerwacji, po potwierdzeniu "
+"obecności."
+msgstr ""
+"You can free the desk only on the day of the booking, after checking in."
+
 msgid "Nie można anulować rezerwacji."
 msgstr "The booking could not be cancelled."
 
@@ -1593,6 +1676,9 @@ msgstr "released automatically"
 msgid "anulowana – usterka"
 msgstr "cancelled – desk fault"
 
+msgid "zakończona – stanowisko zwolnione"
+msgstr "finished – desk freed"
+
 msgid "godzina przyjścia"
 msgstr "arrival time"
 
@@ -1604,6 +1690,9 @@ msgstr "status"
 
 msgid "potwierdzono obecność"
 msgstr "checked in at"
+
+msgid "zwolniono stanowisko"
+msgstr "desk freed at"
 
 msgid "wysłano przypomnienie wieczorne"
 msgstr "evening reminder sent at"
@@ -1643,6 +1732,9 @@ msgstr "account deactivated"
 
 msgid "przesunięcie terminu po awarii"
 msgstr "deadline postponed after outage"
+
+msgid "zwolnienie stanowiska po pracy"
+msgstr "desk freed after work"
 
 msgid "poprzedni status"
 msgstr "previous status"
@@ -1716,6 +1808,9 @@ msgstr "Arrival"
 msgid "Potwierdź do"
 msgstr "Confirm by"
 
+msgid "Zwolnij stanowisko"
+msgstr "Free the desk"
+
 msgid "Nie masz zaplanowanych rezerwacji."
 msgstr "You have no upcoming bookings."
 
@@ -1730,6 +1825,16 @@ msgstr "Book a desk"
 
 msgid "Pokaż wolne"
 msgstr "Show free desks"
+
+msgid ""
+"Na ten dzień nie można już rezerwować – minął termin potwierdzenia obecności"
+" dla ostatniej godziny przyjścia."
+msgstr ""
+"You can no longer book for this day – the check-in deadline for the last "
+"arrival time has passed."
+
+msgid "Pokaż następny dzień"
+msgstr "Show the next day"
 
 #, python-format
 msgid "Wolne stanowiska – %(day)s"
@@ -1768,8 +1873,29 @@ msgstr "Desk %(desk)s cannot be booked on this day."
 msgid "Kliknij wolne stanowisko na planie, żeby je zarezerwować."
 msgstr "Click a free desk on the plan to book it."
 
+#, python-format
+msgid "Twoja dzisiejsza rezerwacja dotyczy stanowiska %(mine)s."
+msgstr "Your booking today is for desk %(mine)s."
+
 msgid "Potwierdzam obecność"
 msgstr "I'm here – confirm"
+
+#, python-format
+msgid "Obecność przy stanowisku %(mine)s potwierdzono o %(time)s."
+msgstr "You checked in at desk %(mine)s at %(time)s."
+
+msgid "Moje rezerwacje – tam zwolnisz stanowisko, gdy skończysz pracę"
+msgstr "My bookings – free the desk there when you finish work"
+
+#, python-format
+msgid "Stanowisko %(mine)s zostało dziś zwolnione o %(time)s."
+msgstr "Desk %(mine)s was freed today at %(time)s."
+
+msgid "Nie masz dziś rezerwacji."
+msgstr "You have no booking today."
+
+msgid "Zarezerwuj to stanowisko na dziś"
+msgstr "Book this desk for today"
 
 msgid "Coś nie działa? Zgłoś usterkę"
 msgstr "Something broken? Report a fault"
@@ -1846,6 +1972,12 @@ msgstr "Booking moved to %(desk)s and presence confirmed."
 
 #, python-format
 msgid ""
+"Zwolniono stanowisko %(desk)s. Dziękujemy – ktoś inny może z niego "
+"skorzystać."
+msgstr "Desk %(desk)s freed. Thank you – someone else can use it now."
+
+#, python-format
+msgid ""
 "Anulowano rezerwację stanowiska %(desk)s na %(date)s. Dziękujemy – biurko "
 "jest już wolne dla innych."
 msgstr ""
@@ -1860,6 +1992,9 @@ msgstr "A team day cannot be planned in the past."
 
 msgid "Dzień zespołowy musi przypadać w dzień roboczy."
 msgstr "A team day must fall on a working day."
+
+msgid "Dzień zespołowy już minął – nie można go odwołać."
+msgstr "The team day is already over – it cannot be cancelled."
 
 msgid "Ten dzień jest już zaplanowany dla zespołu."
 msgstr "This day is already planned for the team."
@@ -1897,6 +2032,9 @@ msgstr "no booking"
 msgid "Osoba"
 msgstr "Person"
 
+msgid "Odwołaj dzień zespołowy"
+msgstr "Cancel team day"
+
 msgid "Wróć do zespołów"
 msgstr "Back to teams"
 
@@ -1928,8 +2066,16 @@ msgid "Podaj poprawną datę dnia zespołowego."
 msgstr "Enter a valid date for the team day."
 
 #, python-format
-msgid "Zaplanowano dzień zespołowy %(date)s."
-msgstr "Team day planned for %(date)s."
+msgid ""
+"Zaplanowano dzień zespołowy %(date)s. Członkowie zespołu dostaną e-mail; "
+"pomyłkę możesz odwołać na stronie tego dnia."
+msgstr ""
+"Team day planned for %(date)s. Team members will get an email; if it was a "
+"mistake, cancel it on that day's page."
+
+#, python-format
+msgid "Odwołano dzień zespołowy %(date)s. Członkowie zespołu dostaną e-mail."
+msgstr "Team day %(date)s cancelled. Team members will get an email."
 
 msgid "KPI"
 msgstr "KPI"

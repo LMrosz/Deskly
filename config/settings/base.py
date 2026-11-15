@@ -175,6 +175,8 @@ LOGOUT_REDIRECT_URL = 'accounts:login'
 
 DESKS_PAGE_SIZE = int(os.environ.get('DESKLY_DESKS_PAGE_SIZE', '20'))
 QR_PRINT_PAGE_SIZE = int(os.environ.get('DESKLY_QR_PRINT_PAGE_SIZE', '12'))
+# Najwięcej kodów w trybie „drukuj wszystkie” (dalsze trafiają na kolejne strony).
+QR_PRINT_MAX = int(os.environ.get('DESKLY_QR_PRINT_MAX', '400'))
 USERS_PAGE_SIZE = int(os.environ.get('DESKLY_USERS_PAGE_SIZE', '25'))
 # Szerokość automatycznej siatki na planie biura (stanowiska bez współrzędnych).
 MAP_GRID_COLUMNS = int(os.environ.get('DESKLY_MAP_GRID_COLUMNS', '8'))

@@ -63,10 +63,10 @@ def desk_qr_sheet(request):
     """Arkusz kodów QR do wydruku, stronicowany i filtrowany po strefie."""
     selected_zone = request.GET.get("zone", "")
     desks = filter_by_zone(Desk.objects.select_related("zone"), selected_zone)
-
-    page = Paginator(desks, settings.QR_PRINT_PAGE_SIZE).get_page(
-        request.GET.get("page")
-    )
+    # „Wszystkie” – jeden wydruk całej strefy zamiast drukowania strona po stronie.
+    show_all = request.GET.get("all") == "1"
+    size = settings.QR_PRINT_MAX if show_all else settings.QR_PRINT_PAGE_SIZE
+    page = Paginator(desks, size).get_page(request.GET.get("page"))
     labels = [
         {
             "desk": desk,
@@ -79,6 +79,10 @@ def desk_qr_sheet(request):
         "desks/desk_qr_sheet.html",
         {
             "labels": labels,
+            "zone_name": Zone.objects.filter(pk=selected_zone).values_list("name", flat=True).first()
+            if selected_zone.isdigit()
+            else None,
+            "show_all": show_all,
             "page": page,
             "zones": Zone.objects.all(),
             "selected_zone": selected_zone,

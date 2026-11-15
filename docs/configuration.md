@@ -34,6 +34,7 @@ unikalności, wyzwalacze) działa w pełni tylko na nim.
 | `DESKLY_SITE_NAME` | `Deskly` | nazwa w nagłówku stron i w e-mailach |
 | `DESKLY_DESKS_PAGE_SIZE` | `20` | stanowisk na stronę listy |
 | `DESKLY_QR_PRINT_PAGE_SIZE` | `12` | kodów QR na jeden arkusz do druku |
+| `DESKLY_QR_PRINT_MAX` | `400` | najwięcej kodów w widoku „Pokaż do druku wszystkie” |
 | `DESKLY_USERS_PAGE_SIZE` | `25` | kont na stronę listy użytkowników |
 | `DESKLY_FAULT_HORIZON_DAYS` | `14` | na ile dni do przodu prognozujemy usterki |
 | `DESKLY_FAULT_HISTORY_DAYS` | `180` | z ilu ostatnich dni uczy się model usterek |

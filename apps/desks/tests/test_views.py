@@ -209,3 +209,18 @@ def test_desk_list_in_english(employee_client):
 
     assert "No desks." in content
     assert ">Filter<" in content
+
+
+@pytest.mark.django_db
+def test_qr_sheet_can_show_whole_zone_for_one_print(manager_client, settings):
+    settings.QR_PRINT_PAGE_SIZE = 2
+    for number in range(5):
+        Desk.objects.create(code=f"Q-0{number}")
+
+    paged = manager_client.get(reverse("desks:qr_sheet"))
+    everything = manager_client.get(reverse("desks:qr_sheet"), {"all": "1"})
+
+    assert len(paged.context["labels"]) == 2
+    assert "all=1" in paged.content.decode()
+    assert len(everything.context["labels"]) == 5
+    assert "Drukuj 5 kodów" in everything.content.decode()

@@ -3,6 +3,7 @@ from django.utils.translation import gettext as _
 from django.utils.translation import ngettext
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
 from apps.accounts.decorators import office_manager_required
@@ -14,7 +15,9 @@ from .forms import CleaningDayForm, FaultReportForm
 from .models import FaultReport
 from .selectors import used_desks
 from .services import (
+    open_reports_count,
     order_repair,
+    return_desk_to_service,
     report_fault,
     resolve_fault,
     take_desk_out_of_order,
@@ -44,7 +47,10 @@ def fault_list(request):
         .select_related("desk", "reported_by")
         .order_by("reported_at")
     )
-    return render(request, "maintenance/fault_list.html", {"reports": reports})
+    disabled = Desk.objects.filter(status=Desk.Status.OUT_OF_ORDER).select_related("zone").order_by("code")
+    return render(
+        request, "maintenance/fault_list.html", {"reports": reports, "disabled_desks": disabled}
+    )
 
 
 @office_manager_required
@@ -88,9 +94,30 @@ def resolve(request, pk):
     except MaintenanceError as error:
         messages.error(request, str(error))
     else:
-        messages.success(
-            request, _("Usterka stanowiska %(desk)s usunięta.") % {"desk": report.desk.code}
-        )
+        desk = Desk.objects.get(pk=report.desk_id)
+        still_open = open_reports_count(desk.pk)
+        if desk.is_operational:
+            text = _("Usterka stanowiska %(desk)s usunięta – stanowisko można rezerwować.")
+        else:
+            text = ngettext(
+                "Usterka stanowiska %(desk)s usunięta. Stanowisko nadal wyłączone – zostało %(count)d otwarte zgłoszenie.",
+                "Usterka stanowiska %(desk)s usunięta. Stanowisko nadal wyłączone – zostały %(count)d otwarte zgłoszenia.",
+                still_open,
+            )
+        messages.success(request, text % {"desk": desk.code, "count": still_open})
+    return redirect("maintenance:list")
+
+
+@office_manager_required
+@require_POST
+def enable_desk(request, code):
+    """Zarządca przywraca stanowisko do rezerwacji, np. po pomyłce albo gdy usterka nie przeszkadza."""
+    desk = get_object_or_404(Desk, code=code)
+    return_desk_to_service(desk)
+    messages.success(request, _("Stanowisko %(desk)s znów można rezerwować.") % {"desk": desk.code})
+    target = request.POST.get("next", "")
+    if url_has_allowed_host_and_scheme(target, allowed_hosts={request.get_host()}):
+        return redirect(target)
     return redirect("maintenance:list")
 
 

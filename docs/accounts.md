@@ -51,7 +51,7 @@ w biurze i uprawnienia administracyjne to osobne rzeczy.
 | `users/` | lista ze stronicowaniem (`DESKLY_USERS_PAGE_SIZE`), wyszukiwanie po imieniu, nazwisku, loginie i e-mailu, filtr roli i statusu |
 | `users/new/` | nowe konto z hasłem początkowym, rolą i językiem |
 | `users/<id>/` | zmiana danych i roli |
-| `users/<id>/password/` | ustawienie nowego hasła |
+| `users/<id>/password/` | ustawienie nowego hasła innej osobie (własne konto przekierowuje do zmiany hasła w profilu, bez wylogowania) |
 | `users/<id>/active/` | wyłączenie lub przywrócenie konta (POST) |
 | `users/<id>/two-factor/reset/` | wyłączenie logowania dwuetapowego, gdy ktoś zgubił telefon i kody (POST) |
 

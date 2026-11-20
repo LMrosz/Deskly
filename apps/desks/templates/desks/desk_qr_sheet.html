@@ -6,7 +6,18 @@
 {% block content %}
   <h2>{% translate "Kody QR stanowisk" %}</h2>
 
-  {% include "desks/includes/zone_filter.html" with printable=True %}
+  {% include "desks/includes/zone_filter.html" %}
+
+  <p class="qr-print-actions">
+    {% if zone_name %}{% blocktranslate with zone=zone_name %}Strefa: {{ zone }}.{% endblocktranslate %}{% else %}{% translate "Wszystkie strefy." %}{% endif %}
+    {% if show_all %}
+      <button type="button" onclick="window.print()">{% blocktranslate count counter=labels|length %}Drukuj {{ counter }} kod{% plural %}Drukuj {{ counter }} kodów{% endblocktranslate %}</button>
+      <a href="?zone={{ selected_zone|urlencode }}">{% translate "Wróć do podziału na strony" %}</a>
+    {% else %}
+      <a class="button" href="?zone={{ selected_zone|urlencode }}&amp;all=1">{% blocktranslate count counter=page.paginator.count %}Pokaż do druku wszystkie ({{ counter }}){% plural %}Pokaż do druku wszystkie ({{ counter }}){% endblocktranslate %}</a>
+      <button type="button" onclick="window.print()">{% translate "Drukuj tę stronę" %}</button>
+    {% endif %}
+  </p>
 
   <div class="qr-sheet">
     {% for label in labels %}
@@ -19,5 +30,9 @@
     {% endfor %}
   </div>
 
-  {% include "includes/pagination.html" with query="zone="|add:selected_zone %}
+  {% if show_all %}
+    {% include "includes/pagination.html" with query="all=1&zone="|add:selected_zone %}
+  {% else %}
+    {% include "includes/pagination.html" with query="zone="|add:selected_zone %}
+  {% endif %}
 {% endblock %}

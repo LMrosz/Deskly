@@ -56,7 +56,7 @@ def booking_summary(user, today, days=30):
         user=user, date__gte=today - datetime.timedelta(days=days), date__lt=today
     ).aggregate(
         total=Count("pk", filter=~Q(status__in=_NOT_COUNTED)),
-        confirmed=Count("pk", filter=Q(status=Reservation.Status.CONFIRMED)),
+        confirmed=Count("pk", filter=Q(status__in=Reservation.USED_STATUSES)),
         released=Count("pk", filter=Q(status=Reservation.Status.RELEASED)),
     )
     return BookingSummary(

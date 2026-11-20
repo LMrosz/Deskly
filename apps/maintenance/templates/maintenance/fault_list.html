@@ -18,7 +18,10 @@
             <td>{{ report.description|linebreaksbr }}</td>
             <td>{{ report.reported_by.get_full_name|default:report.reported_by.username }}</td>
             <td>{{ report.reported_at|date:"d.m.Y H:i" }}</td>
-            <td><span class="badge badge-{{ report.status }}">{{ report.get_status_display }}</span></td>
+            <td>
+              <span class="badge badge-{{ report.status }}">{{ report.get_status_display }}</span>
+              {% if not report.desk.is_operational %}<span class="badge badge-out_of_order">{% translate "stanowisko wyłączone" %}</span>{% endif %}
+            </td>
             <td>
               {% if report.status == "new" %}
                 <form method="post" action="{% url 'maintenance:order' report.pk %}">
@@ -26,7 +29,7 @@
                   <button type="submit">{% translate "Zleć naprawę" %}</button>
                 </form>
               {% endif %}
-              <form method="post" action="{% url 'maintenance:resolve' report.pk %}">
+              <form method="post" action="{% url 'maintenance:resolve' report.pk %}" data-confirm="resolve-fault">
                 {% csrf_token %}
                 <button type="submit">{% translate "Naprawione" %}</button>
               </form>
@@ -34,6 +37,11 @@
                 <form method="post" action="{% url 'maintenance:disable_desk' report.pk %}" data-confirm="disable-desk">
                   {% csrf_token %}
                   <button type="submit">{% translate "Wyłącz stanowisko" %}</button>
+                </form>
+              {% else %}
+                <form method="post" action="{% url 'maintenance:enable_desk' report.desk.code %}">
+                  {% csrf_token %}
+                  <button type="submit">{% translate "Przywróć stanowisko" %}</button>
                 </form>
               {% endif %}
             </td>
@@ -43,5 +51,21 @@
     </table>
   {% else %}
     <p>{% translate "Brak otwartych zgłoszeń." %}</p>
+  {% endif %}
+
+  {% if disabled_desks %}
+    <h3>{% translate "Wyłączone stanowiska" %}</h3>
+    <p>{% translate "Tych stanowisk nie można rezerwować. Przywróć je, gdy da się przy nich pracować – otwarte zgłoszenia zostaną na liście." %}</p>
+    <ul>
+      {% for desk in disabled_desks %}
+        <li>
+          <a href="{{ desk.get_absolute_url }}">{{ desk.code }}</a>{% if desk.zone %} ({{ desk.zone }}){% endif %}
+          <form method="post" action="{% url 'maintenance:enable_desk' desk.code %}" class="inline-form">
+            {% csrf_token %}
+            <button type="submit">{% translate "Przywróć stanowisko" %}</button>
+          </form>
+        </li>
+      {% endfor %}
+    </ul>
   {% endif %}
 {% endblock %}

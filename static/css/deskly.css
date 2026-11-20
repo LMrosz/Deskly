@@ -791,7 +791,8 @@ form button ~ a:hover {
   color: var(--accent);
 }
 
-.badge-confirmed {
+.badge-confirmed,
+.badge-checked_out {
   background: var(--success-bg);
   color: var(--success-text);
 }

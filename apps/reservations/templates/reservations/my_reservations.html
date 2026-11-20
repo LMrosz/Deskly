@@ -25,13 +25,18 @@
           <td{% if reservation.status == "active" %} data-deadline="{{ reservation.confirmation_deadline|date:'c' }}"{% endif %}>{{ reservation.confirmation_deadline|time:"H:i" }}</td>
           <td>
             <span class="badge badge-{{ reservation.status }}">{{ reservation.get_status_display }}</span>
-            {% if reservation.checked_in_at %}({{ reservation.checked_in_at|time:"H:i" }}){% endif %}
+            {% if reservation.checked_in_at %}({{ reservation.checked_in_at|time:"H:i" }}{% if reservation.checked_out_at %}–{{ reservation.checked_out_at|time:"H:i" }}{% endif %}){% endif %}
           </td>
           <td>
             {% if reservation.status == "active" %}
               <form method="post" action="{% url 'reservations:cancel' reservation.pk %}" data-confirm="cancel-reservation">
                 {% csrf_token %}
                 <button type="submit">{% translate "Anuluj" %}</button>
+              </form>
+            {% elif reservation.status == "confirmed" and reservation.date == today %}
+              <form method="post" action="{% url 'reservations:check_out' reservation.pk %}" data-confirm="check-out">
+                {% csrf_token %}
+                <button type="submit">{% translate "Zwolnij stanowisko" %}</button>
               </form>
             {% endif %}
           </td>

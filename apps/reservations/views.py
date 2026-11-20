@@ -1,3 +1,4 @@
+import datetime
 from urllib.parse import urlencode
 
 from django.conf import settings
@@ -19,17 +20,20 @@ from .exceptions import (
     BookingError,
     CancellationError,
     CheckInError,
+    CheckOutError,
     CheckInTooLate,
     UserAlreadyHasReservation,
     WrongDeskScanned,
 )
 from .forms import DayForm, ReservationForm
+from .rules import default_booking_day, open_arrival_times
 from .tokens import read_cancel_token
 from .selectors import MapState, free_desks, map_desks, upcoming_reservations
 from .models import Reservation
 from .services import (
     cancel_reservation,
     check_in,
+    check_out,
     create_reservation,
     move_and_check_in,
     swap_desk,
@@ -50,18 +54,19 @@ def my_reservations(request):
     return render(
         request,
         "reservations/my_reservations.html",
-        {"reservations": reservations, "team_days": team_days},
+        {"reservations": reservations, "team_days": team_days, "today": today},
     )
 
 
 @login_required
 def new_reservation(request):
     """WF-01: wolne stanowiska na wybrany dzień i wybór godziny przyjścia."""
-    day_form = DayForm(request.GET or {"date": clock.today()})
-    day = day_form.cleaned_data["date"] if day_form.is_valid() else clock.today()
+    day_form = DayForm(request.GET or {"date": default_booking_day()})
+    day = day_form.cleaned_data["date"] if day_form.is_valid() else default_booking_day()
+    closed = not open_arrival_times(day)
     selected_zone = request.GET.get("zone", "")
 
-    desks = filter_by_zone(free_desks(day), selected_zone)
+    desks = filter_by_zone(free_desks(day), selected_zone) if not closed else Desk.objects.none()
     page = Paginator(desks, settings.DESKS_PAGE_SIZE).get_page(request.GET.get("page"))
     return render(
         request,
@@ -73,8 +78,10 @@ def new_reservation(request):
             "zones": Zone.objects.all(),
             "selected_zone": selected_zone,
             "query": urlencode({"date": day.isoformat(), "zone": selected_zone}),
+            "closed": closed,
+            "next_day": (day + datetime.timedelta(days=1)).isoformat(),
             "reservation_form": ReservationForm(
-                auto_id=False, preferred_arrival=request.user.preferred_arrival_time
+                auto_id=False, preferred_arrival=request.user.preferred_arrival_time, day=day
             ),
         },
     )
@@ -83,8 +90,9 @@ def new_reservation(request):
 @login_required
 def office_map(request):
     """Plan strefy na wybrany dzień: wolne, zajęte, własne i niedostępne stanowiska."""
-    day_form = DayForm(request.GET or {"date": clock.today()})
-    day = day_form.cleaned_data["date"] if day_form.is_valid() else clock.today()
+    day_form = DayForm(request.GET or {"date": default_booking_day()})
+    day = day_form.cleaned_data["date"] if day_form.is_valid() else default_booking_day()
+    closed = not open_arrival_times(day)
     selected_zone, zone_choices, desks = plan_zone(request.GET.get("zone", ""))
     plan = build_plan(desks)
     items = map_desks(plan, day, request.user)
@@ -103,8 +111,10 @@ def office_map(request):
             "selected_zone": selected_zone,
             "states": MapState,
             "query": urlencode({"date": day.isoformat(), "zone": selected_zone}),
+            "closed": closed,
+            "next_day": (day + datetime.timedelta(days=1)).isoformat(),
             "reservation_form": ReservationForm(
-                auto_id=False, preferred_arrival=request.user.preferred_arrival_time
+                auto_id=False, preferred_arrival=request.user.preferred_arrival_time, day=day
             ),
         },
     )
@@ -172,7 +182,34 @@ def swap(request, pk):
 def scan(request, token):
     """Strona otwierana po zeskanowaniu kodu QR stanowiska."""
     desk = get_object_or_404(Desk.objects.select_related("zone"), qr_token=token)
-    return render(request, "reservations/scan.html", {"desk": desk})
+    today = clock.today()
+    mine = (
+        Reservation.objects.filter(
+            user=request.user,
+            date=today,
+            status__in=(*Reservation.HOLDING_STATUSES, Reservation.Status.CHECKED_OUT),
+        )
+        .select_related("desk")
+        .order_by("-pk")
+        .first()
+    )
+    # Co pokazać: przycisk ma sens tylko przy aktywnej (niepotwierdzonej) rezerwacji.
+    if not desk.is_operational:
+        state = "out_of_order"
+    elif mine is None:
+        state = "no_reservation"
+    else:
+        state = mine.status
+    can_book = (
+        state == "no_reservation"
+        and bool(open_arrival_times(today))
+        and free_desks(today).filter(pk=desk.pk).exists()
+    )
+    return render(
+        request,
+        "reservations/scan.html",
+        {"desk": desk, "reservation": mine, "state": state, "can_book": can_book, "today": today},
+    )
 
 
 @login_required
@@ -236,6 +273,24 @@ def move_and_check_in_view(request, token):
             request,
             _("Przeniesiono rezerwację na %(desk)s i potwierdzono obecność.")
             % {"desk": desk},
+        )
+    return redirect("reservations:mine")
+
+
+@login_required
+@require_POST
+def check_out_view(request, pk):
+    """Zwolnienie stanowiska po pracy – biurko wraca do puli na resztę dnia."""
+    reservation = get_object_or_404(Reservation, pk=pk, user=request.user)
+    try:
+        reservation = check_out(reservation)
+    except CheckOutError as error:
+        messages.error(request, str(error))
+    else:
+        messages.success(
+            request,
+            _("Zwolniono stanowisko %(desk)s. Dziękujemy – ktoś inny może z niego skorzystać.")
+            % {"desk": reservation.desk},
         )
     return redirect("reservations:mine")
 

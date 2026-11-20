@@ -303,6 +303,21 @@ Deskly.ready(function () {
   });
 });
 
+Deskly.confirmations["cancel-team-day"] = {
+  pl: "Odwołać dzień zespołowy? Członkowie zespołu dostaną e-mail; ich rezerwacje zostaną.",
+  en: "Cancel the team day? Team members will get an email; their reservations stay."
+};
+
+Deskly.confirmations["resolve-fault"] = {
+  pl: "Oznaczyć usterkę jako naprawioną? Zgłoszenie zniknie z listy, a stanowisko wróci do rezerwacji, jeśli nie ma innych otwartych zgłoszeń.",
+  en: "Mark the fault as fixed? The report leaves the list and the desk becomes bookable again if it has no other open reports."
+};
+
+Deskly.confirmations["check-out"] = {
+  pl: "Zwolnić stanowisko na resztę dnia? Ktoś inny będzie mógł je zarezerwować.",
+  en: "Free the desk for the rest of the day? Someone else will be able to book it."
+};
+
 Deskly.confirmations["deactivate-user"] = {
   pl: "Wyłączyć konto? Ta osoba nie zaloguje się, a jej przyszłe rezerwacje zostaną zwolnione.",
   en: "Deactivate this account? The person will not be able to log in and their upcoming reservations will be released."

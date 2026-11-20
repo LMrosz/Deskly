@@ -9,6 +9,6 @@
     {% csrf_token %}
     {{ form.as_p }}
     <button type="submit">{% translate "Zapisz" %}</button>
-    <a href="{% url 'accounts:users' %}">{% translate "Anuluj" %}</a>
+    <a href="{% if cancel_url %}{{ cancel_url }}{% else %}{% url 'accounts:users' %}{% endif %}">{% translate "Anuluj" %}</a>
   </form>
 {% endblock %}

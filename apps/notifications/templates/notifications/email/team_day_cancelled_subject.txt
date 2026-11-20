@@ -1,0 +1,1 @@
+{% load i18n %}[{{ site_name }}] {% blocktranslate with team=team.name date=date|date:"d.m.Y" %}Odwołany dzień zespołowy {{ team }} – {{ date }}{% endblocktranslate %}

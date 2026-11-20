@@ -15,7 +15,7 @@ from .forms import TeamDayForm
 from .kpi import team_days_with_quorum
 from .models import TeamDay
 from .selectors import team_day_presence
-from .services import plan_team_day
+from .services import cancel_team_day, plan_team_day
 
 RECENT_DAYS = 30
 
@@ -61,7 +61,11 @@ def plan_day(request, pk):
     else:
         messages.success(
             request,
-            _("Zaplanowano dzień zespołowy %(date)s.") % {"date": f"{day.date:%d.%m.%Y}"},
+            _(
+                "Zaplanowano dzień zespołowy %(date)s. Członkowie zespołu dostaną e-mail; "
+                "pomyłkę możesz odwołać na stronie tego dnia."
+            )
+            % {"date": f"{day.date:%d.%m.%Y}"},
         )
     return redirect("teams:overview")
 
@@ -72,5 +76,25 @@ def day_detail(request, pk):
         TeamDay.objects.select_related("team"), pk=pk, team__lead=request.user
     )
     return render(
-        request, "teams/day_detail.html", {"day": day, "presence": team_day_presence(day)}
+        request,
+        "teams/day_detail.html",
+        {"day": day, "presence": team_day_presence(day), "upcoming": day.date >= clock.today()},
     )
+
+
+@team_lead_required
+@require_POST
+def cancel_day(request, pk):
+    day = get_object_or_404(TeamDay, pk=pk, team__lead=request.user)
+    date = day.date
+    try:
+        cancel_team_day(day)
+    except TeamDayError as error:
+        messages.error(request, str(error))
+        return redirect("teams:day", pk=pk)
+    messages.success(
+        request,
+        _("Odwołano dzień zespołowy %(date)s. Członkowie zespołu dostaną e-mail.")
+        % {"date": f"{date:%d.%m.%Y}"},
+    )
+    return redirect("teams:overview")

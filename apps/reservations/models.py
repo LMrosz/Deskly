@@ -26,9 +26,12 @@ class Reservation(models.Model):
         CANCELLED_LATE = "cancelled_late", _("anulowana po terminie")
         RELEASED = "released", _("zwolniona automatycznie")
         CANCELLED_DESK_FAULT = "cancelled_desk_fault", _("anulowana – usterka")
+        CHECKED_OUT = "checked_out", _("zakończona – stanowisko zwolnione")
 
     # Statusy, przy których rezerwacja zajmuje stanowisko (RB-01, wolne stanowisko).
     HOLDING_STATUSES = (Status.ACTIVE, Status.CONFIRMED)
+    # Statusy rezerwacji, z których ktoś faktycznie skorzystał (był check-in).
+    USED_STATUSES = (Status.CONFIRMED, Status.CHECKED_OUT)
 
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -54,6 +57,7 @@ class Reservation(models.Model):
         default=Status.ACTIVE,
     )
     checked_in_at = models.DateTimeField(_("potwierdzono obecność"), null=True, blank=True)
+    checked_out_at = models.DateTimeField(_("zwolniono stanowisko"), null=True, blank=True)
     evening_reminder_sent_at = models.DateTimeField(
         _("wysłano przypomnienie wieczorne"), null=True, blank=True
     )
@@ -131,6 +135,7 @@ class ReservationEvent(models.Model):
         DESK_SWAPPED = "desk_swapped", _("zmiana stanowiska")
         ACCOUNT_DEACTIVATED = "account_deactivated", _("dezaktywacja konta")
         DEADLINE_POSTPONED = "deadline_postponed", _("przesunięcie terminu po awarii")
+        CHECK_OUT = "check_out", _("zwolnienie stanowiska po pracy")
 
     reservation = models.ForeignKey(
         Reservation,

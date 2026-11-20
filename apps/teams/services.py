@@ -4,7 +4,7 @@ from django.db import IntegrityError, transaction
 
 from apps.core import clock
 
-from .exceptions import TeamDayAlreadyPlanned, TeamDayInPast, TeamDayOnWeekend
+from .exceptions import TeamDayAlreadyPast, TeamDayAlreadyPlanned, TeamDayInPast, TeamDayOnWeekend
 from .models import TeamDay
 
 
@@ -26,3 +26,21 @@ def _notify_members(team_day):
     from apps.notifications.tasks import send_team_day_planned
 
     send_team_day_planned.delay(team_day.pk)
+
+
+def cancel_team_day(team_day):
+    """Odwołuje przyszły dzień zespołowy; członkowie dostają e-mail z odwołaniem.
+
+    Rezerwacje członków zostają – każdy sam decyduje, czy przyjdzie mimo to.
+    """
+    if team_day.date < clock.today():
+        raise TeamDayAlreadyPast
+    team_id, date = team_day.team_id, team_day.date.isoformat()
+    team_day.delete()
+    transaction.on_commit(lambda: _notify_cancelled(team_id, date))
+
+
+def _notify_cancelled(team_id, date):
+    from apps.notifications.tasks import send_team_day_cancelled
+
+    send_team_day_cancelled.delay(team_id, date)

@@ -27,7 +27,7 @@ PROFILE_FEATURES = [
 # Mniej rezerwacji to za mało, żeby mówić o nawykach.
 MIN_RESERVATIONS = 3
 FINISHED = [
-    Reservation.Status.CONFIRMED,
+    *Reservation.USED_STATUSES,
     Reservation.Status.RELEASED,
     Reservation.Status.CANCELLED_LATE,
     Reservation.Status.CANCELLED_ON_TIME,

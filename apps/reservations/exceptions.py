@@ -127,6 +127,15 @@ class AlreadyCheckedIn(CheckInError):
         )
 
 
+class CheckOutError(Exception):
+    message = gettext_lazy(
+        "Stanowisko można zwolnić tylko w dniu rezerwacji, po potwierdzeniu obecności."
+    )
+
+    def __init__(self, message=None):
+        super().__init__(message or self.message)
+
+
 class CancellationError(Exception):
     message = gettext_lazy("Nie można anulować rezerwacji.")
 

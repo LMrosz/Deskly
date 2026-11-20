@@ -1,0 +1,7 @@
+{% load i18n %}{% blocktranslate with name=user.first_name|default:user.username %}Cześć {{ name }},{% endblocktranslate %}
+
+{% blocktranslate trimmed with lead=team.lead.get_full_name|default:team.lead.username team=team.name date=date|date:"l, d.m.Y" %}
+{{ lead }} odwołał(a) dzień zespołowy zespołu {{ team }}: {{ date }}.
+{% endblocktranslate %}
+
+{% translate "Jeśli masz na ten dzień rezerwację, a jej nie potrzebujesz, anuluj ją, żeby zwolnić miejsce:" %} {{ reservations_url }}

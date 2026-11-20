@@ -21,6 +21,9 @@
     <button type="submit">{% translate "Pokaż wolne" %}</button>
   </form>
 
+  {% if existing %}
+    <p class="notice">{% blocktranslate with desk=existing.desk.code %}Masz już na ten dzień stanowisko {{ desk }}. Wybranie innego zaproponuje zamianę.{% endblocktranslate %}</p>
+  {% endif %}
   {% if closed %}
     <p class="notice">{% translate "Na ten dzień nie można już rezerwować – minął termin potwierdzenia obecności dla ostatniej godziny przyjścia." %}
       <a href="?date={{ next_day }}">{% translate "Pokaż następny dzień" %}</a></p>
@@ -35,7 +38,7 @@
           <input type="hidden" name="desk" value="{{ desk.code }}">
           <input type="hidden" name="date" value="{{ day|date:'Y-m-d' }}">
           <label>{{ reservation_form.arrival_time.label }}: {{ reservation_form.arrival_time }}</label>
-          <button type="submit">{% translate "Zarezerwuj" %}</button>
+          <button type="submit" aria-label="{% blocktranslate with desk=desk.code %}Zarezerwuj {{ desk }}{% endblocktranslate %}">{% translate "Zarezerwuj" %}</button>
         </form>
       </li>
     {% empty %}

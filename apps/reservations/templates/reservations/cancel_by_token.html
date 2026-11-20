@@ -9,6 +9,7 @@
     <p>
       {% blocktranslate with code=reservation.desk.code date=reservation.date|date:"d.m.Y" %}Stanowisko {{ code }} na {{ date }} jest już wolne dla innych. Dziękujemy!{% endblocktranslate %}
     </p>
+    <p><a href="{% url 'reservations:new' %}">{% translate "Zarezerwuj inne stanowisko" %}</a></p>
   {% elif error %}
     <h2>{% translate "Nie można anulować" %}</h2>
     <p>{{ error }}</p>

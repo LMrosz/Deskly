@@ -31,7 +31,7 @@
             {% if reservation.status == "active" %}
               <form method="post" action="{% url 'reservations:cancel' reservation.pk %}" data-confirm="cancel-reservation">
                 {% csrf_token %}
-                <button type="submit">{% translate "Anuluj" %}</button>
+                <button type="submit" aria-label="{% blocktranslate with desk=reservation.desk.code date=reservation.date|date:'d.m.Y' %}Anuluj rezerwację {{ desk }} na {{ date }}{% endblocktranslate %}">{% translate "Anuluj" %}</button>
               </form>
             {% elif reservation.status == "confirmed" and reservation.date == today %}
               <form method="post" action="{% url 'reservations:check_out' reservation.pk %}" data-confirm="check-out">
@@ -42,7 +42,7 @@
           </td>
         </tr>
       {% empty %}
-        <tr><td colspan="6">{% translate "Nie masz zaplanowanych rezerwacji." %}</td></tr>
+        <tr><td colspan="6">{% translate "Nie masz zaplanowanych rezerwacji." %} <a href="{% url 'reservations:new' %}">{% translate "Zarezerwuj stanowisko" %}</a></td></tr>
       {% endfor %}
     </tbody>
   </table>

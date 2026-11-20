@@ -15,8 +15,15 @@ Na liście otwartych zgłoszeń (`/maintenance/`) zarządca może:
 - **wyłączyć stanowisko** – stanowisko staje się niedostępne, a jego aktywne
   rezerwacje od dziś są anulowane ze statusem „anulowana – usterka”
   (nie liczą się do KPI-1); właściciele dostają e-mail,
-- **oznaczyć jako naprawione** – stanowisko wraca do puli, gdy nie ma już
-  innych otwartych zgłoszeń.
+- **oznaczyć jako naprawione** (z potwierdzeniem) – stanowisko wraca do puli,
+  gdy nie ma już innych otwartych zgłoszeń; komunikat mówi, czy stanowisko
+  znów można rezerwować, czy zostały inne otwarte zgłoszenia,
+- **przywrócić stanowisko** – stanowisko wraca do rezerwacji bez zamykania
+  zgłoszeń (np. po pomyłce albo gdy usterka nie przeszkadza w pracy).
+
+Przy zgłoszeniach wyłączonego stanowiska widać znacznik „stanowisko wyłączone”,
+a pod listą – wszystkie wyłączone stanowiska z przyciskiem „Przywróć
+stanowisko”. Ten sam przycisk ma zarządca na stronie stanowiska.
 
 Potwierdzone dzisiejsze rezerwacje nie są anulowane – ta osoba już siedzi przy biurku.
 

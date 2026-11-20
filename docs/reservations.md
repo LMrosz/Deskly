@@ -7,8 +7,8 @@ między `DESKLY_ARRIVAL_TIME_EARLIEST` a `DESKLY_ARRIVAL_TIME_LATEST`).
 ## Statusy
 
 ```
-            check-in
-aktywna ───────────────▶ potwierdzona
+            check-in                     „Zwolnij stanowisko”
+aktywna ───────────────▶ potwierdzona ─────────────────────▶ zakończona – stanowisko zwolnione
    │
    ├── anulowanie przed godziną przyjścia ─▶ anulowana w terminie
    ├── anulowanie po godzinie przyjścia ───▶ anulowana po terminie
@@ -18,6 +18,18 @@ aktywna ───────────────▶ potwierdzona
 
 Stanowisko zajmują tylko rezerwacje **aktywne** i **potwierdzone**
 (`Reservation.HOLDING_STATUSES`). Pozostałe statusy są końcowe.
+
+Kto skończył pracę wcześniej, klika w „Moje rezerwacje” **Zwolnij stanowisko**
+(tylko dziś i tylko po check-in). Biurko od razu wraca do puli na resztę dnia.
+Rezerwacja pozostaje wykorzystana (`Reservation.USED_STATUSES`) – nie wpływa
+na KPI-1, profile ani prognozę usterek.
+
+## Wybór dnia i godziny
+
+Lista wolnych stanowisk i plan biura pokazują tylko godziny przyjścia, dla
+których termin potwierdzenia jeszcze nie minął. Gdy na dziś nie zostało już
+żadnej takiej godziny (np. wieczorem), obie strony domyślnie otwierają się na
+jutro; wybranie dzisiejszej daty pokazuje komunikat z linkiem do następnego dnia.
 
 ## Termin potwierdzenia
 

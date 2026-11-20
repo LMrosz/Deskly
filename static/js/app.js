@@ -473,3 +473,28 @@ Deskly.confirmations["object-to-profiling"] = {
   pl: "Wnieść sprzeciw? Twój profil zostanie od razu usunięty, a Twoje rezerwacje przestaną być używane do analiz. Sprzeciw możesz później wycofać.",
   en: "Object to profiling? Your profile will be deleted right away and your reservations will no longer be used for analysis. You can withdraw the objection later."
 };
+
+
+/* Przycisk „Kopiuj”: <button data-copy="#id"> kopiuje tekst wskazanego elementu. */
+Deskly.ready(function () {
+  "use strict";
+
+  document.querySelectorAll("button[data-copy]").forEach(function (button) {
+    var label = button.textContent;
+    button.addEventListener("click", function () {
+      var target = document.querySelector(button.dataset.copy);
+      if (!target || !navigator.clipboard) {
+        return;
+      }
+      var text = Array.prototype.map.call(target.querySelectorAll("li"), function (item) {
+        return item.textContent.trim();
+      }).join("\n") || target.textContent.trim();
+      navigator.clipboard.writeText(text).then(function () {
+        button.textContent = Deskly.text({ pl: "Skopiowano", en: "Copied" });
+        window.setTimeout(function () {
+          button.textContent = label;
+        }, 2000);
+      });
+    });
+  });
+});

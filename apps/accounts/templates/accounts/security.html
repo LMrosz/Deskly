@@ -15,14 +15,16 @@
         <div class="backup-codes">
           <p><strong>{% translate "Zapisz kody zapasowe – zobaczysz je tylko teraz." %}</strong>
           {% translate "Każdy zadziała jeden raz, gdy nie będziesz mieć telefonu." %}</p>
-          <ol>
+          <ol id="backup-codes">
             {% for code in new_backup_codes %}<li><code>{{ code }}</code></li>{% endfor %}
           </ol>
+          <button type="button" data-copy="#backup-codes">{% translate "Kopiuj kody" %}</button>
         </div>
       {% endif %}
       <p>{% blocktranslate count counter=remaining_codes %}Pozostał {{ counter }} niewykorzystany kod zapasowy.{% plural %}Pozostało {{ counter }} niewykorzystanych kodów zapasowych.{% endblocktranslate %}</p>
       <form method="post" action="{% url 'accounts:security_backup_codes' %}" class="inline-form">
         {% csrf_token %}
+        <p>{% translate "Nowe kody zastąpią obecne – poprzednie przestaną działać." %}</p>
         {{ codes_form.as_p }}
         <button type="submit">{% translate "Wygeneruj nowe kody" %}</button>
       </form>
@@ -34,7 +36,7 @@
       <form method="post" action="{% url 'accounts:security_disable' %}" data-confirm="disable-two-factor">
         {% csrf_token %}
         {{ disable_form.as_p }}
-        <button type="submit">{% translate "Wyłącz" %}</button>
+        <button type="submit">{% translate "Wyłącz logowanie dwuetapowe" %}</button>
       </form>
     </section>
   {% else %}
@@ -55,7 +57,7 @@
       <form method="post">
         {% csrf_token %}
         {{ form.as_p }}
-        <button type="submit">{% translate "Włącz" %}</button>
+        <button type="submit">{% translate "Włącz logowanie dwuetapowe" %}</button>
       </form>
     </section>
   {% endif %}

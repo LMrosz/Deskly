@@ -24,6 +24,8 @@ from .models import TwoFactorDevice, User
 
 class LoginView(auth_views.LoginView):
     template_name = "accounts/login.html"
+    # Zalogowany nie ogląda formularza logowania – od razu trafia dalej.
+    redirect_authenticated_user = True
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)

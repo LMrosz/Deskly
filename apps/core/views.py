@@ -10,7 +10,23 @@ from .theme import COOKIE_MAX_AGE, THEME_COOKIE, THEMES
 
 
 def home(request):
-    return render(request, "core/home.html")
+    """Strona startowa: zalogowany od razu widzi swoją najbliższą rezerwację i dni zespołowe."""
+    context = {}
+    if request.user.is_authenticated:
+        import datetime
+
+        from apps.core import clock
+        from apps.reservations.selectors import booking_summary
+        from apps.teams.selectors import upcoming_team_days
+
+        today = clock.today()
+        context = {
+            "summary": booking_summary(request.user, today),
+            "team_days": upcoming_team_days(request.user, today).filter(
+                date__lte=today + datetime.timedelta(days=7)
+            )[:3],
+        }
+    return render(request, "core/home.html", context)
 
 
 def health(request):

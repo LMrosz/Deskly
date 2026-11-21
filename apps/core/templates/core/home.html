@@ -6,7 +6,35 @@
   <h2>{% blocktranslate %}Witaj w {{ site_name }}{% endblocktranslate %}</h2>
   <p>{% translate "Zarezerwuj stanowisko w biurze na wybrany dzień." %}</p>
   {% if user.is_authenticated %}
-    <p><a href="{% url 'reservations:new' %}">{% translate "Znajdź wolne stanowisko" %}</a></p>
+    {% with next=summary.next_reservation %}
+      {% if next %}
+        <section class="home-next">
+          <h3>{% translate "Najbliższa rezerwacja" %}</h3>
+          <p>
+            {% blocktranslate with desk=next.desk.code day=next.date|date:"l, d.m.Y" arrival=next.arrival_time|time:"H:i" %}Stanowisko <strong>{{ desk }}</strong>, {{ day }}, przyjście {{ arrival }}.{% endblocktranslate %}
+            {% if next.status == "active" %}
+              {% blocktranslate with deadline=next.confirmation_deadline|time:"H:i" %}Potwierdź obecność do {{ deadline }}.{% endblocktranslate %}
+            {% else %}
+              {% translate "Obecność potwierdzona." %}
+            {% endif %}
+          </p>
+          <p><a href="{% url 'reservations:mine' %}">{% translate "Moje rezerwacje" %}</a></p>
+        </section>
+      {% else %}
+        <p>{% translate "Nie masz zaplanowanych rezerwacji." %}</p>
+      {% endif %}
+    {% endwith %}
+    {% if team_days %}
+      <section>
+        <h3>{% translate "Dni zespołowe w tym tygodniu" %}</h3>
+        <ul>
+          {% for day in team_days %}
+            <li>{{ day.date|date:"l, d.m" }} – {{ day.team.name }}{% if day.note %}: {{ day.note }}{% endif %}</li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+    <p><a class="button" href="{% url 'reservations:new' %}">{% translate "Znajdź wolne stanowisko" %}</a></p>
   {% else %}
     <p>{% url 'accounts:login' as login_url %}{% blocktranslate %}<a href="{{ login_url }}">Zaloguj się</a>, aby zarezerwować stanowisko.{% endblocktranslate %}</p>
   {% endif %}

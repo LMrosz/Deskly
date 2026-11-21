@@ -208,7 +208,7 @@ def test_desk_list_in_english(employee_client):
     content = employee_client.get(reverse("desks:list")).content.decode()
 
     assert "No desks." in content
-    assert ">Filter<" in content
+    assert ">Show<" in content
 
 
 @pytest.mark.django_db

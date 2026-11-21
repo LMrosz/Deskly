@@ -229,7 +229,7 @@ Deskly.ready(function () {
   "use strict";
 
   document.querySelectorAll(".checklist").forEach(function (list) {
-    var key = "deskly-checklist:" + window.location.pathname + window.location.search;
+    var key = "deskly-checklist:" + window.location.pathname + ":" + (list.dataset.day || window.location.search);
     var done = {};
     try {
       done = JSON.parse(window.localStorage.getItem(key)) || {};
@@ -274,6 +274,20 @@ Deskly.ready(function () {
       });
       render();
     });
+
+    var reset = document.querySelector("[data-checklist-reset]");
+    if (reset) {
+      reset.addEventListener("click", function () {
+        Object.keys(done).forEach(function (id) {
+          delete done[id];
+        });
+        save();
+        list.querySelectorAll("li").forEach(function (item) {
+          item.classList.remove("is-done");
+          item.setAttribute("aria-checked", "false");
+        });
+      });
+    }
   });
 });
 
@@ -302,6 +316,11 @@ Deskly.ready(function () {
     });
   });
 });
+
+Deskly.confirmations["regenerate-qr"] = {
+  pl: "Wygenerować nowy kod QR? Obecna naklejka przestanie działać – trzeba wydrukować i nakleić nową.",
+  en: "Generate a new QR code? The current sticker will stop working – you will need to print and attach a new one."
+};
 
 Deskly.confirmations["cancel-team-day"] = {
   pl: "Odwołać dzień zespołowy? Członkowie zespołu dostaną e-mail; ich rezerwacje zostaną.",
@@ -349,6 +368,16 @@ Deskly.ready(function () {
   }
   var form = svg.closest("form");
   var cell = Number(svg.dataset.cell);
+  var dirty = false;
+  window.addEventListener("beforeunload", function (event) {
+    if (dirty) {
+      event.preventDefault();
+      event.returnValue = "";
+    }
+  });
+  form.addEventListener("submit", function () {
+    dirty = false;
+  });
   var groups = Array.prototype.slice.call(svg.querySelectorAll("[data-desk-id]"));
   var MARGIN = 2;
 
@@ -451,18 +480,21 @@ Deskly.ready(function () {
       });
       setCell(group, to);
       fitCanvas();
+      dirty = true;
     });
 
     group.addEventListener("dblclick", function () {
       var rotation = field(group, "r");
       rotation.value = rotation.value === "90" ? "0" : "90";
       draw(group);
+      dirty = true;
     });
   });
 
   form.addEventListener("change", function (event) {
     var row = event.target.closest("tr[data-desk-id]");
     if (row) {
+      dirty = true;
       draw(svg.querySelector('[data-desk-id="' + row.dataset.deskId + '"]'));
       fitCanvas();
     }

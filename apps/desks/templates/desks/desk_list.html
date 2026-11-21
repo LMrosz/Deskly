@@ -5,6 +5,13 @@
 
 {% block content %}
   <h2>{% translate "Stanowiska" %}</h2>
+  {% if can_manage_office %}
+    <p>
+      <a href="{% url 'desks:layout' %}{% if selected_zone %}?zone={{ selected_zone }}{% endif %}">{% translate "Układ stanowisk" %}</a>
+      · <a href="{% url 'desks:qr_sheet' %}{% if selected_zone %}?zone={{ selected_zone }}{% endif %}">{% translate "Kody QR do druku" %}</a>
+      · <a href="{% url 'maintenance:list' %}">{% translate "Usterki" %}</a>
+    </p>
+  {% endif %}
 
   {% if zones %}
     {% include "desks/includes/zone_filter.html" %}

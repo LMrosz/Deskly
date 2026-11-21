@@ -26,7 +26,7 @@
               {% if report.status == "new" %}
                 <form method="post" action="{% url 'maintenance:order' report.pk %}">
                   {% csrf_token %}
-                  <button type="submit">{% translate "Zleć naprawę" %}</button>
+                  <button type="submit">{% translate "Oznacz naprawę jako zleconą" %}</button>
                 </form>
               {% endif %}
               <form method="post" action="{% url 'maintenance:resolve' report.pk %}" data-confirm="resolve-fault">

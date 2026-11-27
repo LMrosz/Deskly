@@ -19,8 +19,10 @@ Kod sprawdza uprawnienia przez właściwości `user.is_employee`,
 ## Logowanie
 
 Logowanie i wylogowanie to standardowe widoki Django (`/accounts/login/`,
-`/accounts/logout/` – tylko POST). Strony z danymi biura wymagają zalogowania;
-gość jest przekierowywany na formularz logowania.
+`/accounts/logout/` – tylko POST, więc obca strona nie wyloguje nikogo samym
+linkiem). Strony z danymi biura wymagają zalogowania; gość jest przekierowywany
+na formularz logowania, a zalogowany, który otworzy formularz logowania, od razu
+trafia na stronę startową.
 
 ## Panel użytkownika
 

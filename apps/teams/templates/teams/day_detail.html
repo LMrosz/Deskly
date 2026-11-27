@@ -19,6 +19,7 @@
     </tbody>
   </table>
   {% if upcoming %}
+    <p><a href="{% url 'reservations:map' %}?date={{ day.date|date:'Y-m-d' }}">{% translate "Plan biura na ten dzień – zarezerwuj miejsce obok zespołu" %}</a></p>
     <form method="post" action="{% url 'teams:cancel_day' day.pk %}" data-confirm="cancel-team-day">
       {% csrf_token %}
       <button type="submit">{% translate "Odwołaj dzień zespołowy" %}</button>

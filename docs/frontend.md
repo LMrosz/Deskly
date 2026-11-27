@@ -23,7 +23,11 @@ Obiekt `Deskly` udostępnia:
 Usprawnienia są dopisywane jako osobne bloki w `app.js`, np. zamykanie
 komunikatów, blokada podwójnego wysłania formularza, menu na telefonie,
 pytanie o potwierdzenie (`<form data-confirm="klucz">` + `Deskly.confirmations`)
-i odliczanie do terminu (`data-deadline` z datą ISO 8601).
+odliczanie do terminu (`data-deadline` z datą ISO 8601) i kopiowanie do schowka
+(`<button data-copy="#id">`, np. kody zapasowe).
+
+Powtarzające się przyciski w wierszach („Zarezerwuj”, „Anuluj”) mają
+`aria-label` z kodem stanowiska, żeby czytnik ekranu odróżniał je od siebie.
 
 ## Motyw jasny i ciemny
 

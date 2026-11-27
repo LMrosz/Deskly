@@ -11,7 +11,11 @@
   </form>
   {% if desks %}
     <p>{% blocktranslate with count=desks|length %}Używane stanowiska: {{ count }}.{% endblocktranslate %}</p>
-    <ul class="checklist">
+    <p>
+      <button type="button" onclick="window.print()">{% translate "Drukuj" %}</button>
+      <button type="button" data-checklist-reset>{% translate "Wyczyść odhaczenia" %}</button>
+    </p>
+    <ul class="checklist" data-day="{{ day|date:'Y-m-d' }}">
       {% for desk in desks %}
         <li>{{ desk.code }}{% if desk.zone %} ({{ desk.zone }}){% endif %}</li>
       {% endfor %}

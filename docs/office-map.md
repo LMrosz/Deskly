@@ -50,6 +50,9 @@ plan nie może służyć do sprawdzania, kto i kiedy bywa w biurze.
   też na ekranie dotykowym), upuszczenie na zajętą kratkę zamienia stanowiska
   miejscami, dwuklik obraca o 90°. Skrypt tylko wypełnia pola tabeli – zapis
   przechodzi przez tę samą walidację co wersja bez JS.
+- Niezapisane zmiany: przeglądarka pyta przed opuszczeniem strony (także przy
+  zmianie strefy). „Zapisz układ” jest pod planem i pod tabelą.
+- Do edytora prowadzą odnośniki z planu biura, listy stanowisk i strony stanowiska.
 - Formularz odrzuca dwa stanowiska w jednej kratce i kolumnę bez wiersza.
 - „Ułóż automatycznie od nowa” czyści współrzędne całej strefy.
 

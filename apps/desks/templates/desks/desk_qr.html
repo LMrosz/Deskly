@@ -11,4 +11,10 @@
   </figure>
   <p><small>{{ scan_url }}</small></p>
   <button type="button" onclick="window.print()">{% translate "Drukuj" %}</button>
+  <form method="post" action="{% url 'desks:qr_regenerate' desk.code %}" data-confirm="regenerate-qr">
+    {% csrf_token %}
+    <p>{% translate "Naklejka zginęła albo ktoś ją skopiował? Nowy kod unieważni stary." %}</p>
+    <button type="submit">{% translate "Wygeneruj nowy kod" %}</button>
+  </form>
+  <p><a href="{{ desk.get_absolute_url }}">{% translate "Wróć do stanowiska" %}</a></p>
 {% endblock %}

@@ -14,4 +14,5 @@ urlpatterns = [
     path("scan/<uuid:token>/", reservation_views.scan, name="scan"),
     path("<str:code>/", views.desk_detail, name="detail"),
     path("<str:code>/qr/", views.desk_qr, name="qr"),
+    path("<str:code>/qr/regenerate/", views.desk_qr_regenerate, name="qr_regenerate"),
 ]

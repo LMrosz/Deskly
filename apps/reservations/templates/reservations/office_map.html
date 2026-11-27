@@ -21,6 +21,9 @@
     {% if can_manage_office %}<a href="{% url 'desks:layout' %}?zone={{ selected_zone }}">{% translate "Edytuj układ" %}</a>{% endif %}
   </form>
 
+  {% if existing %}
+    <p class="notice">{% blocktranslate with desk=existing.desk.code %}Masz już na ten dzień stanowisko {{ desk }}. Wybranie innego zaproponuje zamianę.{% endblocktranslate %}</p>
+  {% endif %}
   {% if desks %}
     <figure class="office-map">
       <svg viewBox="0 0 {{ plan.width }} {{ plan.height }}" role="img"
@@ -28,12 +31,12 @@
         {% for item in desks %}
           {% with p=item.placement %}
             <g class="map-desk map-desk-{{ item.state }}{% if item == selected %} is-selected{% endif %}" data-desk="{{ item.desk.code }}">
-              {% if item.state == states.FREE %}<a href="?{{ query }}&amp;desk={{ item.desk.code|urlencode }}#booking">{% endif %}
+              {% if item.state == states.FREE or item.state == states.MINE %}<a href="?{{ query }}&amp;desk={{ item.desk.code|urlencode }}#booking">{% endif %}
               <title>{{ item.desk.code }} – {% if item.state == states.FREE %}{% translate "wolne" %}{% elif item.state == states.MINE %}{% translate "Twoja rezerwacja" %}{% elif item.state == states.TEAMMATE %}{{ item.person }}{% elif item.state == states.OUT_OF_ORDER %}{% translate "niedostępne (usterka)" %}{% else %}{% translate "zajęte" %}{% endif %}</title>
               <rect x="{{ p.left }}" y="{{ p.top }}" width="{{ p.width }}" height="{{ p.height }}" rx="6"></rect>
               <text x="{{ p.cx }}" y="{{ p.cy }}">{{ item.desk.code }}</text>
               {% if item.person %}<text class="map-person" x="{{ p.cx }}" y="{{ p.top|add:p.height|add:12 }}">{{ item.person }}</text>{% endif %}
-              {% if item.state == states.FREE %}</a>{% endif %}
+              {% if item.state == states.FREE or item.state == states.MINE %}</a>{% endif %}
             </g>
           {% endwith %}
         {% endfor %}
@@ -61,8 +64,12 @@
             <input type="hidden" name="desk" value="{{ selected.desk.code }}">
             <input type="hidden" name="date" value="{{ day|date:'Y-m-d' }}">
             <label>{{ reservation_form.arrival_time.label }}: {{ reservation_form.arrival_time }}</label>
-            <button type="submit">{% translate "Zarezerwuj" %}</button>
+            <button type="submit" aria-label="{% blocktranslate with desk=selected.desk.code %}Zarezerwuj {{ desk }}{% endblocktranslate %}">{% translate "Zarezerwuj" %}</button>
           </form>
+        {% elif selected.state == states.MINE %}
+          <h3>{% blocktranslate with desk=selected.desk.code day=day|date:"l, d.m.Y" %}Stanowisko {{ desk }} – {{ day }}{% endblocktranslate %}</h3>
+          <p>{% blocktranslate with arrival=existing.arrival_time|time:"H:i" %}To Twoja rezerwacja, przyjście {{ arrival }}.{% endblocktranslate %}</p>
+          <p><a href="{% url 'reservations:mine' %}">{% translate "Zobacz w „Moje rezerwacje” – tam ją anulujesz albo zwolnisz stanowisko" %}</a></p>
         {% else %}
           <p>{% blocktranslate with desk=selected.desk.code %}Stanowiska {{ desk }} nie można zarezerwować w tym dniu.{% endblocktranslate %}</p>
         {% endif %}

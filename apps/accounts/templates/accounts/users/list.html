@@ -25,7 +25,7 @@
     <tbody>
       {% for person in page %}
         <tr{% if not person.is_active %} class="is-inactive"{% endif %}>
-          <td>{{ person.get_full_name|default:"—" }}{% if person.is_staff %} <span class="badge badge-admin">{% translate "admin" %}</span>{% endif %}</td>
+          <td><a href="{% url 'accounts:user_edit' person.pk %}">{{ person.get_full_name|default:"—" }}</a>{% if person.is_staff %} <span class="badge badge-admin">{% translate "admin" %}</span>{% endif %}</td>
           <td><a href="{% url 'accounts:user_edit' person.pk %}">{{ person.username }}</a></td>
           <td>{{ person.email|default:"—" }}</td>
           <td><span class="badge badge-role-{{ person.role }}">{{ person.get_role_display }}</span></td>

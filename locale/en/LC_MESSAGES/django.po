@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 23:49+0100\n"
+"POT-Creation-Date: 2026-12-02 23:58+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -208,9 +208,6 @@ msgstr "Cancel"
 msgid "Zapisz"
 msgstr "Save"
 
-msgid "Wróć do konta"
-msgstr "Back to account"
-
 msgid "Najbliższa rezerwacja"
 msgstr "Next reservation"
 
@@ -261,11 +258,17 @@ msgstr "Save your backup codes – you will only see them now."
 msgid "Każdy zadziała jeden raz, gdy nie będziesz mieć telefonu."
 msgstr "Each one works once, when you don't have your phone."
 
+msgid "Kopiuj kody"
+msgstr "Copy codes"
+
 #, python-format
 msgid "Pozostał %(counter)s niewykorzystany kod zapasowy."
 msgid_plural "Pozostało %(counter)s niewykorzystanych kodów zapasowych."
 msgstr[0] "%(counter)s unused backup code left."
 msgstr[1] "%(counter)s unused backup codes left."
+
+msgid "Nowe kody zastąpią obecne – poprzednie przestaną działać."
+msgstr "New codes replace the current ones – the old codes will stop working."
 
 msgid "Wygeneruj nowe kody"
 msgstr "Generate new codes"
@@ -275,9 +278,6 @@ msgstr "Turn off two-step login"
 
 msgid "Podaj hasło i kod z aplikacji (albo kod zapasowy)."
 msgstr "Enter your password and a code from the app (or a backup code)."
-
-msgid "Wyłącz"
-msgstr "Turn off"
 
 msgid "Włącz logowanie dwuetapowe"
 msgstr "Turn on two-step login"
@@ -300,9 +300,6 @@ msgstr "Enter the 6-digit code shown by the app."
 
 msgid "Klucz:"
 msgstr "Key:"
-
-msgid "Włącz"
-msgstr "Turn on"
 
 #, python-format
 msgid "Login: <strong>%(username)s</strong>, konto od %(joined)s."
@@ -413,6 +410,26 @@ msgstr "Welcome to %(site_name)s"
 
 msgid "Zarezerwuj stanowisko w biurze na wybrany dzień."
 msgstr "Book a desk in the office for the day you choose."
+
+#, python-format
+msgid "Stanowisko <strong>%(desk)s</strong>, %(day)s, przyjście %(arrival)s."
+msgstr "Desk <strong>%(desk)s</strong>, %(day)s, arrival %(arrival)s."
+
+#, python-format
+msgid "Potwierdź obecność do %(deadline)s."
+msgstr "Check in by %(deadline)s."
+
+msgid "Obecność potwierdzona."
+msgstr "Checked in."
+
+msgid "Moje rezerwacje"
+msgstr "My bookings"
+
+msgid "Nie masz zaplanowanych rezerwacji."
+msgstr "You have no upcoming bookings."
+
+msgid "Dni zespołowe w tym tygodniu"
+msgstr "Team days this week"
 
 msgid "Znajdź wolne stanowisko"
 msgstr "Find a free desk"
@@ -528,17 +545,32 @@ msgstr "Status"
 msgid "Opis"
 msgstr "Description"
 
+msgid "Zarezerwuj to stanowisko"
+msgstr "Book this desk"
+
 msgid "Zgłoś usterkę"
 msgstr "Report a fault"
 
 msgid "Kod QR do wydruku"
 msgstr "Printable QR code"
 
+msgid "Edytuj układ"
+msgstr "Edit layout"
+
 msgid "Przywróć stanowisko"
 msgstr "Return desk to service"
 
 msgid "Wróć do listy stanowisk"
 msgstr "Back to desk list"
+
+msgid "Układ stanowisk"
+msgstr "Desk layout"
+
+msgid "Kody QR do druku"
+msgstr "QR codes for printing"
+
+msgid "Usterki"
+msgstr "Faults"
 
 msgid "Brak stanowisk."
 msgstr "No desks."
@@ -556,6 +588,15 @@ msgstr "scan to confirm you are here"
 
 msgid "Drukuj"
 msgstr "Print"
+
+msgid "Naklejka zginęła albo ktoś ją skopiował? Nowy kod unieważni stary."
+msgstr "Sticker lost or copied? A new code invalidates the old one."
+
+msgid "Wygeneruj nowy kod"
+msgstr "Generate a new code"
+
+msgid "Wróć do stanowiska"
+msgstr "Back to the desk"
 
 msgid "Kody QR"
 msgstr "QR codes"
@@ -588,12 +629,6 @@ msgstr[1] "Show all for printing (%(counter)s)"
 msgid "Drukuj tę stronę"
 msgstr "Print this page"
 
-msgid "Filtruj"
-msgstr "Filter"
-
-msgid "Układ stanowisk"
-msgstr "Desk layout"
-
 msgid "Pokaż"
 msgstr "Show"
 
@@ -614,14 +649,14 @@ msgstr ""
 msgid "Plan stanowisk strefy"
 msgstr "Desk plan of the zone"
 
+msgid "Zapisz układ"
+msgstr "Save layout"
+
 msgid "Stanowisko"
 msgstr "Desk"
 
 msgid "auto"
 msgstr "auto"
-
-msgid "Zapisz układ"
-msgstr "Save layout"
 
 msgid "Ułóż automatycznie od nowa"
 msgstr "Reset to automatic grid"
@@ -634,6 +669,14 @@ msgstr "Desks in this zone were put back into the automatic grid."
 
 msgid "Zapisano układ stanowisk."
 msgstr "Desk layout saved."
+
+#, python-format
+msgid ""
+"Nowy kod QR stanowiska %(desk)s gotowy – stary już nie działa. Wydrukuj i "
+"naklej nowy."
+msgstr ""
+"New QR code for desk %(desk)s is ready – the old one no longer works. Print "
+"and attach the new one."
 
 msgid "Analizy AI"
 msgstr "AI insights"
@@ -1026,6 +1069,9 @@ msgstr "I object to profiling"
 msgid "Grupy pracowników"
 msgstr "Employee groups"
 
+msgid "Wróć do statystyk"
+msgstr "Back to statistics"
+
 #, python-format
 msgid ""
 "Zestawienie zbiorcze do planowania biura. Nie pokazuje nazwisk, a grupy "
@@ -1106,9 +1152,6 @@ msgstr ""
 "Objection withdrawn. Your profile will be created during the next nightly "
 "run."
 
-msgid "Usterki"
-msgstr "Faults"
-
 msgid "Nie można wykonać tej operacji na zgłoszeniu."
 msgstr "This action cannot be performed on the report."
 
@@ -1159,6 +1202,9 @@ msgstr "Desks to clean – %(day)s"
 msgid "Używane stanowiska: %(count)s."
 msgstr "Desks used: %(count)s."
 
+msgid "Wyczyść odhaczenia"
+msgstr "Clear ticks"
+
 msgid "Tego dnia nikt nie potwierdził obecności – nie ma czego sprzątać."
 msgstr "Nobody checked in on this day – nothing to clean."
 
@@ -1177,8 +1223,8 @@ msgstr "Reported"
 msgid "stanowisko wyłączone"
 msgstr "desk out of order"
 
-msgid "Zleć naprawę"
-msgstr "Order repair"
+msgid "Oznacz naprawę jako zleconą"
+msgstr "Mark repair as ordered"
 
 msgid "Naprawione"
 msgstr "Fixed"
@@ -1215,8 +1261,8 @@ msgid "Dziękujemy, usterka stanowiska %(desk)s została zgłoszona."
 msgstr "Thank you, the fault at desk %(desk)s has been reported."
 
 #, python-format
-msgid "Zlecono naprawę stanowiska %(desk)s."
-msgstr "Repair ordered for desk %(desk)s."
+msgid "Naprawa stanowiska %(desk)s oznaczona jako zlecona."
+msgstr "Repair of desk %(desk)s marked as ordered."
 
 #, python-format
 msgid ""
@@ -1770,6 +1816,9 @@ msgstr "Booking cancelled"
 msgid "Stanowisko %(code)s na %(date)s jest już wolne dla innych. Dziękujemy!"
 msgstr "Desk %(code)s on %(date)s is now free for others. Thank you!"
 
+msgid "Zarezerwuj inne stanowisko"
+msgstr "Book another desk"
+
 msgid "Nie można anulować"
 msgstr "Cannot cancel"
 
@@ -1799,20 +1848,21 @@ msgstr "List"
 msgid "Plan biura"
 msgstr "Office plan"
 
-msgid "Moje rezerwacje"
-msgstr "My bookings"
-
 msgid "Przyjście"
 msgstr "Arrival"
 
 msgid "Potwierdź do"
 msgstr "Confirm by"
 
+#, python-format
+msgid "Anuluj rezerwację %(desk)s na %(date)s"
+msgstr "Cancel booking of %(desk)s on %(date)s"
+
 msgid "Zwolnij stanowisko"
 msgstr "Free the desk"
 
-msgid "Nie masz zaplanowanych rezerwacji."
-msgstr "You have no upcoming bookings."
+msgid "Zarezerwuj stanowisko"
+msgstr "Book a desk"
 
 msgid "Dni zespołowe"
 msgstr "Team days"
@@ -1820,11 +1870,16 @@ msgstr "Team days"
 msgid "masz rezerwację"
 msgstr "you have a booking"
 
-msgid "Zarezerwuj stanowisko"
-msgstr "Book a desk"
-
 msgid "Pokaż wolne"
 msgstr "Show free desks"
+
+#, python-format
+msgid ""
+"Masz już na ten dzień stanowisko %(desk)s. Wybranie innego zaproponuje "
+"zamianę."
+msgstr ""
+"You already have desk %(desk)s that day. Choosing another one will offer a "
+"swap."
 
 msgid ""
 "Na ten dzień nie można już rezerwować – minął termin potwierdzenia obecności"
@@ -1840,11 +1895,12 @@ msgstr "Show the next day"
 msgid "Wolne stanowiska – %(day)s"
 msgstr "Free desks – %(day)s"
 
+#, python-format
+msgid "Zarezerwuj %(desk)s"
+msgstr "Book %(desk)s"
+
 msgid "Brak wolnych stanowisk w tym dniu."
 msgstr "No free desks on this day."
-
-msgid "Edytuj układ"
-msgstr "Edit layout"
 
 #, python-format
 msgid "Plan stanowisk na %(day)s"
@@ -1865,6 +1921,13 @@ msgstr "someone from your team"
 #, python-format
 msgid "Stanowisko %(desk)s – %(day)s"
 msgstr "Desk %(desk)s – %(day)s"
+
+#, python-format
+msgid "To Twoja rezerwacja, przyjście %(arrival)s."
+msgstr "This is your booking, arrival %(arrival)s."
+
+msgid "Zobacz w „Moje rezerwacje” – tam ją anulujesz albo zwolnisz stanowisko"
+msgstr "Open “My bookings” to cancel it or free the desk"
 
 #, python-format
 msgid "Stanowiska %(desk)s nie można zarezerwować w tym dniu."
@@ -2031,6 +2094,9 @@ msgstr "no booking"
 
 msgid "Osoba"
 msgstr "Person"
+
+msgid "Plan biura na ten dzień – zarezerwuj miejsce obok zespołu"
+msgstr "Office plan for this day – book a desk next to your team"
 
 msgid "Odwołaj dzień zespołowy"
 msgstr "Cancel team day"

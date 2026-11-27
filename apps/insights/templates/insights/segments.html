@@ -5,6 +5,7 @@
 
 {% block content %}
   <h2>{% translate "Grupy pracowników" %}</h2>
+  <p><a href="{% url 'reports:statistics' %}">{% translate "Wróć do statystyk" %}</a></p>
   <p>{% blocktranslate with min=min_group %}Zestawienie zbiorcze do planowania biura. Nie pokazuje nazwisk, a grupy mniejsze niż {{ min }} osób są ukryte. Każdy pracownik widzi swój profil w koncie i może wnieść sprzeciw.{% endblocktranslate %}</p>
 
   {% if not enabled %}

@@ -58,6 +58,14 @@ def my_reservations(request):
     )
 
 
+def _existing_booking(user, day):
+    return (
+        Reservation.objects.filter(user=user, date=day, status__in=Reservation.HOLDING_STATUSES)
+        .select_related("desk")
+        .first()
+    )
+
+
 @login_required
 def new_reservation(request):
     """WF-01: wolne stanowiska na wybrany dzień i wybór godziny przyjścia."""
@@ -79,6 +87,7 @@ def new_reservation(request):
             "selected_zone": selected_zone,
             "query": urlencode({"date": day.isoformat(), "zone": selected_zone}),
             "closed": closed,
+            "existing": _existing_booking(request.user, day),
             "next_day": (day + datetime.timedelta(days=1)).isoformat(),
             "reservation_form": ReservationForm(
                 auto_id=False, preferred_arrival=request.user.preferred_arrival_time, day=day
@@ -112,6 +121,7 @@ def office_map(request):
             "states": MapState,
             "query": urlencode({"date": day.isoformat(), "zone": selected_zone}),
             "closed": closed,
+            "existing": _existing_booking(request.user, day),
             "next_day": (day + datetime.timedelta(days=1)).isoformat(),
             "reservation_form": ReservationForm(
                 auto_id=False, preferred_arrival=request.user.preferred_arrival_time, day=day

@@ -5,6 +5,7 @@ from django.core.paginator import Paginator
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils.translation import gettext as _
+from django.views.decorators.http import require_POST
 
 from apps.accounts.decorators import office_manager_required
 
@@ -123,3 +124,17 @@ def layout_editor(request):
             "canvas_height": (plan.rows + EDITOR_MARGIN) * CELL,
         },
     )
+
+
+@office_manager_required
+@require_POST
+def desk_qr_regenerate(request, code):
+    """Nowy kod QR – stary (np. skopiowany albo zgubiony) przestaje działać."""
+    desk = get_object_or_404(Desk, code=code)
+    desk.regenerate_qr_token()
+    messages.success(
+        request,
+        _("Nowy kod QR stanowiska %(desk)s gotowy – stary już nie działa. Wydrukuj i naklej nowy.")
+        % {"desk": desk.code},
+    )
+    return redirect("desks:qr", code=desk.code)

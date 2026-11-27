@@ -10,6 +10,6 @@
     {% csrf_token %}
     {{ form.as_p }}
     <button type="submit">{% translate "Zapisz" %}</button>
-    <a href="{% url 'accounts:profile' %}">{% translate "Wróć do konta" %}</a>
+    <a href="{% url 'accounts:profile' %}">{% translate "Anuluj" %}</a>
   </form>
 {% endblock %}

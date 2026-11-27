@@ -15,9 +15,13 @@
       <dd>{{ desk.description|linebreaksbr }}</dd>
     {% endif %}
   </dl>
+  {% if desk.is_operational %}
+    <p><a class="button" href="{% url 'reservations:map' %}?desk={{ desk.code|urlencode }}{% if desk.zone_id %}&amp;zone={{ desk.zone_id }}{% endif %}#booking">{% translate "Zarezerwuj to stanowisko" %}</a></p>
+  {% endif %}
   <p><a href="{% url 'maintenance:report' desk.code %}">{% translate "Zgłoś usterkę" %}</a></p>
   {% if can_manage_office %}
-    <p><a href="{% url 'desks:qr' desk.code %}">{% translate "Kod QR do wydruku" %}</a></p>
+    <p><a href="{% url 'desks:qr' desk.code %}">{% translate "Kod QR do wydruku" %}</a>
+      · <a href="{% url 'desks:layout' %}{% if desk.zone_id %}?zone={{ desk.zone_id }}{% endif %}">{% translate "Edytuj układ" %}</a></p>
     {% if not desk.is_operational %}
       <form method="post" action="{% url 'maintenance:enable_desk' desk.code %}">
         {% csrf_token %}

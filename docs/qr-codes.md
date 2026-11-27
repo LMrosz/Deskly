@@ -6,9 +6,10 @@ adresu sąsiedniego biurka i potwierdzić obecności zdalnie.
 
 ## Wymiana kodu
 
-Gdy naklejka zostanie skopiowana albo zniszczona, zarządca generuje nowy token
-w panelu administracyjnym (akcja „wygeneruj nowy kod QR”). Stary kod przestaje
-działać od razu.
+Gdy naklejka zostanie skopiowana albo zniszczona, zarządca klika „Wygeneruj
+nowy kod” na stronie kodu QR stanowiska (z potwierdzeniem) albo używa akcji
+„wygeneruj nowy kod QR” w panelu administracyjnym (wiele stanowisk naraz).
+Stary kod przestaje działać od razu.
 
 ## Druk
 

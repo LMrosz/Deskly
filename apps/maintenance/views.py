@@ -63,7 +63,8 @@ def order(request, pk):
         messages.error(request, str(error))
     else:
         messages.success(
-            request, _("Zlecono naprawę stanowiska %(desk)s.") % {"desk": report.desk.code}
+            request,
+            _("Naprawa stanowiska %(desk)s oznaczona jako zlecona.") % {"desk": report.desk.code},
         )
     return redirect("maintenance:list")
 
@@ -124,7 +125,8 @@ def enable_desk(request, code):
 @office_manager_required
 def cleaning_list(request):
     """Lista dla ekipy sprzątającej: tylko faktycznie używane stanowiska."""
-    form = CleaningDayForm(request.GET or None, initial={"date": clock.today()})
+    # Formularz wiązany tylko, gdy podano dzień – obce parametry nie dają błędu.
+    form = CleaningDayForm(request.GET if "date" in request.GET else None, initial={"date": clock.today()})
     day = form.cleaned_data["date"] if form.is_valid() else clock.today()
     return render(
         request,

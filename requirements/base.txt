@@ -1,7 +1,7 @@
 Django>=5.2,<6.0
 psycopg[binary]>=3.2
 qrcode>=7.4
-celery>=5.4,<5.6
-redis>=5,<6
+celery>=5.7,<5.8
+redis>=8,<9
 pyotp>=2.9,<3
 numpy>=1.26,<2.1

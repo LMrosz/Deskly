@@ -4,4 +4,4 @@ qrcode>=8.2,<9
 celery>=5.7,<5.8
 redis>=8,<9
 pyotp>=2.12,<3
-numpy>=1.26,<2.1
+numpy>=2.3,<3

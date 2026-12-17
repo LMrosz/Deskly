@@ -1,6 +1,5 @@
 from django.contrib.auth import views as auth_views
 from django.urls import path
-from django.views.decorators.http import require_POST
 
 from . import staff_views, views
 
@@ -9,8 +8,8 @@ app_name = "accounts"
 urlpatterns = [
     path("login/", views.LoginView.as_view(), name="login"),
     path("login/verify/", views.login_verify, name="login_verify"),
-    # Tylko POST: link w obcej stronie (np. <img src=".../logout/">) nie wyloguje.
-    path("logout/", require_POST(auth_views.LogoutView.as_view()), name="logout"),
+    # LogoutView od Django 5 przyjmuje tylko POST: link w obcej stronie (np. <img src=".../logout/">) nie wyloguje.
+    path("logout/", auth_views.LogoutView.as_view(), name="logout"),
     path("profile/", views.profile, name="profile"),
     path("profile/edit/", views.profile_edit, name="profile_edit"),
     path("profile/settings/", views.preferences, name="preferences"),

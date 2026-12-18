@@ -83,7 +83,7 @@ Testy:
 docker compose exec web python -m pytest
 ```
 
-Technologie: Python 3.9, Django 4.2 LTS, PostgreSQL 17.
+Technologie: Python 3.14, Django 5.2 LTS, PostgreSQL 17, Celery 5.7 z Redisem.
 
 ## Role
 

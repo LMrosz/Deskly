@@ -5,8 +5,18 @@
 Testy są pisane w `pytest` z wtyczką `pytest-django`. Konfiguracja jest w
 `pytest.ini` (moduł ustawień i wzorce nazw plików).
 
+Najprościej w kontenerze (obraz `python:3.14-slim`, ten sam co na produkcji):
+
 ```
-pip install -r requirements.txt
+docker compose exec web python -m pytest
+```
+
+Lokalnie wystarczy Python 3.11 lub nowszy (tego wymaga numpy 2.3; samo
+Django 5.2 LTS działa od 3.10):
+
+```
+python -m venv .venv
+pip install -r requirements/dev.txt
 pytest
 ```
 

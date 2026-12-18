@@ -30,3 +30,4 @@ Opis działania i budowy aplikacji. Instrukcja uruchomienia jest w [README](../R
 - [ADR 0003: Ewidencja zdarzeń tylko do dopisywania](adr/0003-append-only-event-log.md)
 - [ADR 0004: Zwalnianie rezerwacji wyłączonych kont](adr/0004-release-reservations-of-deactivated-accounts.md)
 - [ADR 0005: Profilowanie pracowników zgodnie z RODO](adr/0005-employee-profiling-under-gdpr.md)
+- [ADR 0006: Python 3.14 i Django 5.2 LTS](adr/0006-python-3-14-and-django-5-2-lts.md)
